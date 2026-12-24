@@ -43,7 +43,7 @@ const CONCEPTS: string[][] = [
   ["現在", "いま", "今の", "至今", "现在", "目前", "current", "currently", "present"],
   ["リード", "リーダー", "技术负责人", "负责人", "带团队", "lead", "leader", "leadership", "テックリード", "テクニカルリード", "チーム", "团队", "team"],
   ["連絡", "連絡先", "メール", "联系", "邮箱", "邮件", "contact", "email", "reach", "hire", "採用", "招聘"],
-  ["資格", "認定", "认证", "证书", "资格", "certificate", "certification", "certified", "jdla"],
+  ["資格", "認定", "认证", "证书", "资格", "certificate", "certification", "certified", "jdla", "e資格", "e资格"],
   ["日本語", "日语", "japanese", "jlpt", "n1"],
   ["学歴", "大学", "大学院", "学历", "学校", "专业", "education", "degree", "university", "school"],
   ["契約", "契約書", "合同", "contract", "contracts"],

@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { HiChevronLeft } from "react-icons/hi"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 
 /**
@@ -23,7 +22,7 @@ export default function BackLink({
       href={href}
       prefetch={true}
       className={cn(
-        fontSourceCodePro.className,
+        "label-mono",
         // 文字は小さいままでいいが、押せる高さは 44px 欲しい。
         // 上下の padding を負の margin で打ち消すので見た目の位置は動かない。
         "inline-flex w-fit items-center gap-1 py-3.5 -my-3.5",

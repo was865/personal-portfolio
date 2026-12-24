@@ -6,8 +6,8 @@ import Image from "next/image"
 import { motion, useScroll, useTransform } from "motion/react"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
-import { fontSourceCodePro } from "@/config/fonts"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
+import Phrase from "@/components/Phrase"
 import { cn } from "@/lib/utils"
 
 type ProjectProps = (typeof projectsData)[number]
@@ -64,7 +64,7 @@ export default function Project({
           {/* 左：見出し・説明・タグ */}
           <div className="flex flex-col items-start">
             <h3 className="text-xl font-semibold leading-snug text-gray-900 transition group-hover:text-[#e9882a] dark:text-white dark:group-hover:text-yellow sm:text-2xl">
-              {localizedTitle}
+              <Phrase>{localizedTitle}</Phrase>
             </h3>
 
             <p className="mt-3 leading-relaxed text-gray-700 dark:text-white/70">
@@ -84,7 +84,7 @@ export default function Project({
 
             <span
               className={cn(
-                fontSourceCodePro.className,
+                "label-mono",
                 "mt-auto pt-5 text-[11px] tracking-[0.14em] text-gray-500 transition",
                 "group-hover:text-[#e9882a] dark:text-white/50 dark:group-hover:text-yellow",
               )}
@@ -114,7 +114,7 @@ export default function Project({
                     {isLast && (
                       <span
                         className={cn(
-                          fontSourceCodePro.className,
+                          "label-mono",
                           "absolute inset-0 flex items-center justify-center bg-black/65 text-sm tracking-[0.1em] text-white",
                         )}
                       >
@@ -124,7 +124,7 @@ export default function Project({
                     {!isLast && !stacked && (
                       <span
                         className={cn(
-                          fontSourceCodePro.className,
+                          "label-mono",
                           "absolute left-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[10px] tabular-nums tracking-[0.1em] text-white/90",
                         )}
                       >

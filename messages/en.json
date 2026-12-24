@@ -6,7 +6,17 @@
     "blog": "Blog",
     "im_a": "I'm a ",
     "role": "Full-stack engineer / AI Engineer",
-    "view_projects": "View projects"
+    "view_projects": "View projects",
+    "name_sub": "",
+    "glance_now": "Now",
+    "glance_now_v": "Technical Lead, TCS Japan",
+    "glance_since": "Building software",
+    "glance_since_v": "Since July 2020",
+    "glance_field": "Focus",
+    "glance_field_v": "RAG, AI agents, business systems",
+    "glance_cert": "Certified",
+    "glance_cert_v": "JDLA Engineer, JLPT N1",
+    "resume": "View résumé (Japanese)"
   },
   "Header": {
     "home": "Home",
@@ -55,7 +65,9 @@
     "details_flow": "How an answer is made",
     "details_eval": "Evaluation",
     "gallery_diagram": "Diagrams",
-    "view_case_diagram": "View {count} diagrams"
+    "view_case_diagram": "View {count} diagrams",
+    "prev": "Previous project",
+    "next": "Next project"
   },
   "Blog": {
     "title": "My Blog",
@@ -156,5 +168,9 @@
     "email": "Send an email",
     "copy": "Copy address",
     "copied": "Copied"
+  },
+  "Footer": {
+    "about": "About this website",
+    "built": "Built with React, Next.js, TypeScript, Tailwind CSS and Motion. Hosted on Vercel."
   }
 }

@@ -15,7 +15,7 @@ import Ask from "@/components/ask/Ask"
 import { AskButton } from "@/components/ask/AskTrigger"
 import { siteUrl } from "@/config/site"
 import { 
-  fontOleoScript, 
+  fontSourceCodePro,
   fontInter, 
   fontUbuntu, 
   fontNotoSansJP, 
@@ -108,7 +108,7 @@ export default function LocaleLayout(
       lang={locale}
       // ルート遷移時は Next.js 側でスムーズスクロールを一時的に切る。
       data-scroll-behavior="smooth"
-      className={`${fontUbuntu.variable} ${fontOleoScript.variable} ${fontInter.variable} ${fontVariables} scroll-smooth! relative`}
+      className={`${fontUbuntu.variable} ${fontSourceCodePro.variable} ${fontInter.variable} ${fontVariables} scroll-smooth! relative`}
       suppressHydrationWarning
     >
       <body

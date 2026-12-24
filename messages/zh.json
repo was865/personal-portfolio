@@ -6,7 +6,17 @@
     "blog": "博客",
     "im_a": "I'm a ",
     "role": "全栈工程师 / AI Engineer",
-    "view_projects": "看项目"
+    "view_projects": "看项目",
+    "name_sub": "Ansen Wang",
+    "glance_now": "现在",
+    "glance_now_v": "日本塔塔咨询服务 技术负责人",
+    "glance_since": "开发经验",
+    "glance_since_v": "2020 年 7 月至今",
+    "glance_field": "方向",
+    "glance_field_v": "RAG、AI 智能体、业务系统",
+    "glance_cert": "资格",
+    "glance_cert_v": "JDLA E 资格、日语 N1",
+    "resume": "查看职务经历书（日语）"
   },
   "Header": {
     "home": "首页",
@@ -55,7 +65,9 @@
     "details_flow": "回答流程",
     "details_eval": "评测",
     "gallery_diagram": "图示",
-    "view_case_diagram": "查看 {count} 张图示"
+    "view_case_diagram": "查看 {count} 张图示",
+    "prev": "上一个项目",
+    "next": "下一个项目"
   },
   "Blog": {
     "title": "My Blog",
@@ -156,5 +168,9 @@
     "email": "发邮件",
     "copy": "复制邮箱",
     "copied": "已复制"
+  },
+  "Footer": {
+    "about": "关于本站",
+    "built": "使用 React、Next.js、TypeScript、Tailwind CSS 和 Motion 构建，部署在 Vercel。"
   }
 }

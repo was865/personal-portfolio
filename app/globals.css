@@ -602,3 +602,56 @@ html[data-theme-transition]::view-transition-new(root) {
 .post-body .n-bg-purple { background: rgb(144 101 176 / 0.15); }
 .post-body .n-bg-pink { background: rgb(193 76 138 / 0.15); }
 .post-body .n-bg-red { background: rgb(212 76 71 / 0.15); }
+
+/* 番号や小見出しに使う等幅の書体。CJK の字形を持たないので、言語ごとに
+   Noto を後ろに置く（無いと OS 任せになり、かな漢字だけ別の書体で描かれる）。 */
+.label-mono {
+  font-family: var(--font-source-code-pro), ui-monospace, monospace;
+}
+.label-mono:lang(ja) {
+  font-family: var(--font-source-code-pro), var(--font-noto-sans-jp), sans-serif;
+}
+.label-mono:lang(zh) {
+  font-family: var(--font-source-code-pro), var(--font-noto-sans-sc), sans-serif;
+}
+/* 10〜11px と広い字間は大文字の欧文向け。漢字は潰れるので 12px まで上げる。 */
+.label-mono:is(.text-\[10px\], .text-\[11px\]):is(:lang(ja), :lang(zh)) {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* 日本語の組版。 */
+:lang(ja) {
+  line-break: strict;
+  /* 和文と欧文の間に、空白を打たなくても少し間を空ける。 */
+  text-autospace: normal;
+}
+:lang(ja):is(h1, h2, h3) {
+  font-feature-settings: "palt";
+}
+p:lang(ja),
+li:lang(ja) {
+  /* 最後の行に 1〜2 文字だけ残るのを避ける。 */
+  text-wrap: pretty;
+}
+
+/* <Phrase>：文節の切れ目（<wbr>）でだけ折り返す。 */
+.phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 印刷（職務経歴書の PDF 保存）。画面用の背景と浮いた部品を外す。 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 15mm;
+  }
+  html body {
+    background: #fff !important;
+  }
+  /* ダーク表示のまま印刷しても読めるようにする。 */
+  html body * {
+    color: #111 !important;
+  }
+}

@@ -7,12 +7,12 @@ import {
   experiencesData,
   experiencesDataZn as experiencesDataZh,
   experiencesDataJa,
+  type ExperienceItem,
 } from "@/lib/data"
 import { useSectionInView } from "@/lib/hooks"
+import Phrase from "./Phrase"
 import { cn } from "@/lib/utils"
 import SectionHeading from "./SectionHeading"
-
-type ExperienceItem = (typeof experiencesData)[number]
 
 /**
  * 1 つのマークアップを CSS だけで 3 通りに見せる。
@@ -63,14 +63,26 @@ function TimelineItem({ item, onLeft }: { item: ExperienceItem; onLeft: boolean 
           <p className="text-[13px] leading-snug tabular-nums text-gray-500 lg:hidden dark:text-white/55">
             {item.date}
           </p>
-          <h3 className="mt-0.5 font-bold leading-snug lg:mt-0">{item.title}</h3>
+          <h3 className="mt-0.5 font-bold leading-snug lg:mt-0"><Phrase>{item.title}</Phrase></h3>
           <p className="mt-0.5 text-sm leading-snug text-gray-700 dark:text-white/75">
-            {item.location}
+            <Phrase>{item.location}</Phrase>
           </p>
         </div>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-gray-700 dark:text-white/75">
           {item.description}
         </p>
+        {item.points && (
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-gray-700 marker:text-[#e9882a] dark:text-white/75">
+            {item.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
+        {item.stack && (
+          <p className="mt-4 border-t border-black/5 pt-3 text-[13px] leading-relaxed text-gray-600 dark:border-white/10 dark:text-white/60">
+            {item.stack}
+          </p>
+        )}
       </div>
     </li>
   )
@@ -81,7 +93,7 @@ export default function Experience() {
   const locale = useLocale()
   const t = useTranslations("SectionName")
 
-  const items =
+  const items: ExperienceItem[] =
     locale === "zh" ? experiencesDataZh : locale === "ja" ? experiencesDataJa : experiencesData
 
   return (

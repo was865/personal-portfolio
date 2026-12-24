@@ -4,7 +4,6 @@ import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 
 import BackLink from "@/components/BackLink";
 import { NotionBlocks } from "@/components/notion/NotionBlocks";
-import { fontSourceCodePro } from "@/config/fonts";
 import type { BlockNode, TocEntry } from "@/lib/notion/blocks";
 import type { Post } from "@/lib/notion/posts";
 import type { ContentLang } from "@/lib/utils";
@@ -83,7 +82,7 @@ export async function PostView({
           </h1>
 
           <div
-            className={`${fontSourceCodePro.className} mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] tracking-[0.12em] text-gray-500 dark:text-white/45`}
+            className={`label-mono mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] tracking-[0.12em] text-gray-500 dark:text-white/45`}
           >
             {formattedDate && <time dateTime={post.publishedAt}>{formattedDate}</time>}
             <span aria-hidden>·</span>
@@ -126,7 +125,7 @@ export async function PostView({
                 aria-label={t("toc")}
               >
                 <p
-                  className={`${fontSourceCodePro.className} mb-3 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45`}
+                  className={`label-mono mb-3 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45`}
                 >
                   {t("toc").toUpperCase()}
                 </p>
@@ -156,7 +155,7 @@ export async function PostView({
                 className="group rounded-xl border border-black/10 p-4 transition hover:border-[#e9882a]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a] dark:border-white/10"
               >
                 <span
-                  className={`${fontSourceCodePro.className} flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45`}
+                  className={`label-mono flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45`}
                 >
                   <HiChevronLeft className="h-3.5 w-3.5" /> PREV
                 </span>
@@ -174,7 +173,7 @@ export async function PostView({
                 className="group rounded-xl border border-black/10 p-4 text-right transition hover:border-[#e9882a]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a] dark:border-white/10"
               >
                 <span
-                  className={`${fontSourceCodePro.className} flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45`}
+                  className={`label-mono flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45`}
                 >
                   NEXT <HiChevronRight className="h-3.5 w-3.5" />
                 </span>

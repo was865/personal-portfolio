@@ -5,11 +5,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
+import Phrase from "@/components/Phrase"
 import BackLink from "@/components/BackLink"
 import { projectsData } from "@/lib/data"
 import ProjectDetails from "@/components/ProjectDetails"
 import Lightbox, { type LightboxItem } from "@/components/Lightbox"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 
 type Project = (typeof projectsData)[number]
@@ -33,7 +33,7 @@ function ShotLabel({ n, caption }: { n: number; caption: string }) {
     <div className="mb-3 flex items-baseline gap-3">
       <span
         className={cn(
-          fontSourceCodePro.className,
+          "label-mono",
           // #e9882a は薄い下地の上で 2.36:1 しかなく読めない
           "shrink-0 text-[11px] tabular-nums tracking-[0.14em]",
           "text-gray-500 dark:text-white/45",
@@ -76,7 +76,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
 
       <header className="mt-6 border-b border-black/10 pb-8 dark:border-white/10">
         <h1 className="max-w-3xl text-2xl font-semibold leading-tight text-gray-900 dark:text-white sm:text-4xl">
-          {title}
+          <Phrase>{title}</Phrase>
         </h1>
 
         <p className="mt-5 max-w-2xl leading-relaxed text-gray-700 dark:text-white/70">
@@ -103,7 +103,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             <div key={label} className="contents">
               <dt
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "text-[11px] tracking-[0.16em] text-gray-500 sm:pt-1 dark:text-white/45",
                 )}
               >
@@ -123,7 +123,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
       <section className="mt-14">
         <h2
           className={cn(
-            fontSourceCodePro.className,
+            "label-mono",
             "mb-8 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45",
           )}
         >
@@ -212,14 +212,14 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             >
               <span
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
                 )}
               >
-                <HiChevronLeft className="h-3.5 w-3.5" /> PREV
+                <HiChevronLeft className="h-3.5 w-3.5" /> {t("prev")}
               </span>
               <span className="mt-1.5 block text-sm text-gray-800 transition group-hover:text-[#e9882a] dark:text-white/80 dark:group-hover:text-yellow">
-                {pick(locale, prev.title, prev.title_ja, prev.title_zh)}
+                <Phrase>{pick(locale, prev.title, prev.title_ja, prev.title_zh)}</Phrase>
               </span>
             </Link>
           ) : (
@@ -233,14 +233,14 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             >
               <span
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
                 )}
               >
-                NEXT <HiChevronRight className="h-3.5 w-3.5" />
+                {t("next")} <HiChevronRight className="h-3.5 w-3.5" />
               </span>
               <span className="mt-1.5 block text-sm text-gray-800 transition group-hover:text-[#e9882a] dark:text-white/80 dark:group-hover:text-yellow">
-                {pick(locale, next.title, next.title_ja, next.title_zh)}
+                <Phrase>{pick(locale, next.title, next.title_ja, next.title_zh)}</Phrase>
               </span>
             </Link>
           )}

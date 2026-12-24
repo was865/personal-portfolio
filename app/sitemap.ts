@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...localized(""),
     ...localized("/blog"),
+    { url: `${siteUrl}/ja/resume` },
     ...projectsData.flatMap((p) => localized(`/projects/${p.slug}`)),
     // 記事は本文の言語の URL だけを載せる（UI の言語違いは中身が同じ）。
     ...unique.map((p) => ({ url: `${siteUrl}/${p.lang}/blog/${p.id.replace(/-/g, "")}`, lastModified: p.publishedAt })),

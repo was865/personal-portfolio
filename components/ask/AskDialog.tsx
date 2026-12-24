@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from "next-intl"
 import { motion } from "motion/react"
 import { HiArrowRight, HiX } from "react-icons/hi"
 import { siteConfig } from "@/config/site"
-import { fontSourceCodePro } from "@/config/fonts"
 import { ask, type AskCitation, type AskDoc, type AskResult } from "@/lib/ask/engine"
 import { MAX_QUESTION } from "@/lib/ask/chat"
 import { highlightWhenReady } from "@/lib/ask/highlight"
@@ -341,7 +340,7 @@ function Answer({ result, onJump }: { result: AskResult; onJump: Jump }) {
       {/* 実際に行った処理と件数をそのまま出す。演出のための待ち時間は入れない。 */}
       <ol
         className={cn(
-          fontSourceCodePro.className,
+          "label-mono",
           "space-y-1 border-l-2 border-[#e9882a]/50 pl-3 text-xs leading-relaxed text-gray-600 dark:text-white/55",
         )}
       >

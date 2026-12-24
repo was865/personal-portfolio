@@ -17,6 +17,8 @@ function Header() {
   const pathname = usePathname()
   // トップ以外（プロジェクト詳細やブログ）では、ハッシュだけではセクションに飛べない。
   const isHome = pathname === `/${locale}` || pathname === "/"
+  // トップ以外では、スクロール位置ではなく今いるページで決める。
+  const current = isHome ? activeSection : pathname.includes("/projects/") ? "Projects" : null
   const hrefFor = (hash: string) => (isHome ? hash : `/${locale}${hash}`)
 
   // 狭い画面ではナビが横にあふれる。選択中の項目が隠れないように寄せる。
@@ -24,13 +26,13 @@ function Header() {
   const listRef = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const list = listRef.current
-    const item = list?.children[links.findIndex((l) => l.name === activeSection)]
+    const item = list?.children[links.findIndex((l) => l.name === current)]
     if (!list || !(item instanceof HTMLElement)) return
     list.scrollTo({
       left: item.offsetLeft - list.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
       behavior: "smooth",
     })
-  }, [activeSection])
+  }, [current])
 
   return (
     <header className="z-999 relative">
@@ -68,7 +70,7 @@ function Header() {
                   // 帯（ほぼ黒）と同じ色になって読めなかった。明暗を反転させる。
                   "flex h-11 w-full items-center justify-center whitespace-nowrap px-2.5 transition hover:text-gray-950 sm:px-3 dark:hover:text-white",
                   {
-                    "text-gray-950 dark:text-gray-50": activeSection === link.name,
+                    "text-gray-950 dark:text-gray-50": current === link.name,
                   }
                 )}
                 onClick={() => {
@@ -77,7 +79,7 @@ function Header() {
                 }}
               >
                 {t(link.name.toLowerCase())}
-                {link.name === activeSection && (
+                {link.name === current && (
                   <motion.span
                     className="absolute inset-0 -z-10 rounded-full bg-gray-100 dark:bg-white/10"
                     layoutId="activeSection"

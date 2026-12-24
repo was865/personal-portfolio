@@ -64,6 +64,15 @@ A dialog (`/`, ⌘K, the hero bar, the floating button) that answers visitors' q
 - Section-scroll state lives in [context/action-section-context.tsx](context/action-section-context.tsx); theme state in [context/theme-context.tsx](context/theme-context.tsx) (an inline script in the locale layout applies the `dark` class before first paint). Both providers wrap the tree in the locale layout.
 - The home page ([app/[locale]/page.tsx](app/[locale]/page.tsx)) is a Server Component that hydrates `AboutArea` with a server-picked random photo set — images are selected per request, not per client.
 
+### Japanese typography and the résumé
+
+Japanese readers are the primary audience.
+
+- Wrap Japanese headings in [components/Phrase.tsx](components/Phrase.tsx) so they break between phrases (`word-break: auto-phrase` doesn't exist in Safari). Don't use it for body text.
+- Use the `label-mono` class for monospace labels, not the font's `className`: the font has no CJK glyphs, so the class adds the right Noto fallback and a readable size.
+- [app/[locale]/resume/page.tsx](app/[locale]/resume/page.tsx) is a printable 職務経歴書, Japanese only, built from `lib/data.ts`. Its summary and certifications are written in the page itself; update them when the career data changes.
+- The Japanese share image uses a font subset in [assets/og](assets/og); regenerate it when the text changes.
+
 ### Touch behaviour
 
 - A vertical swipe must always scroll the page. `AboutArea` stops `touchstart`/`touchmove` in the capture phase on the grid wrapper, because `react-draggable` and TagCanvas both `preventDefault` them. Tiles can only be rearranged with a mouse; don't gate this on viewport width (iPads and landscape phones are touch too).

@@ -8,12 +8,12 @@ import { useLocale, useTranslations } from "next-intl"
 import { useSectionInView } from "@/lib/hooks"
 import { TypeAnimation } from "react-type-animation"
 import useSound from "use-sound"
-import { fontSourceCodePro } from "@/config/fonts"
 
 import DecryptedText from "@/components/reactbits/DecryptedText"
 import { MdVerified } from "react-icons/md"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { siteConfig } from "@/config/site"
+import Phrase from "@/components/Phrase"
 import { AskBar } from "@/components/ask/AskTrigger"
 
 /**
@@ -32,6 +32,14 @@ const PILL =
 /** ページ内で唯一の主ボタン。アクセント色はここだけに使う。 */
 const PILL_PRIMARY =
   PILL_BASE + " bg-[#e9882a] text-white hover:text-white shadow-sm shadow-black/10"
+
+/** くるくる変わる職種。幅は 22ch に収める（全角は 2ch）。 */
+const ROLES = {
+  en: ["Full Stack Developer", "Genshin Impact Player", "Digital Nomad"],
+  ja: ["RAG・AIエージェント", "原神プレイヤー", "趣味は写真"],
+}
+
+const GLANCE = ["now", "since", "field", "cert"] as const
 
 export default function Intro() {
   const { ref } = useSectionInView("Home")
@@ -101,7 +109,7 @@ export default function Intro() {
         initial={{ y: 24 }}
         animate={{ y: 0 }}
       >
-        <span className={`${fontSourceCodePro.className} text-sm tracking-wider `}>
+        <span className={`label-mono text-sm tracking-wider `}>
           {t("hello_im")}
         </span>
         <motion.div
@@ -122,6 +130,9 @@ export default function Intro() {
               animateOn="both"
             />
           </h1>
+          {t("name_sub") && (
+            <p className="mt-2 text-sm tracking-wide text-gray-600 dark:text-white/60">{t("name_sub")}</p>
+          )}
 
           {/* 肩書きと、くるくる変わる職種を同じ行に落とす。
               打字机はそのまま回す（性格として残す）が、主役ではなくなる。 */}
@@ -152,21 +163,14 @@ export default function Intro() {
                 動いてしまう（押そうとすると逃げる）。等幅なので ch で足りる。
                 21ch = "Genshin Impact Player"。カーソル分を足して 22ch。 */}
             <span
-              className={`${fontSourceCodePro.className} block text-sm sm:inline-block sm:min-w-[22ch] sm:text-left sm:align-baseline sm:text-base`}
+              className={`label-mono block text-sm sm:inline-block sm:min-w-[22ch] sm:text-left sm:align-baseline sm:text-base`}
             >
               {/* 無限に動き続けるので、動きを減らす設定では止めた文字を出す。 */}
               {reduceMotion ? (
-                "Full Stack Developer"
+                ROLES[activeLocale === "ja" ? "ja" : "en"][0]
               ) : (
                 <TypeAnimation
-                  sequence={[
-                    "Genshin Impact Player",
-                    1000,
-                    "Full Stack Developer",
-                    1000,
-                    "Digital Nomad",
-                    1000,
-                  ]}
+                  sequence={ROLES[activeLocale === "ja" ? "ja" : "en"].flatMap((role) => [role, 1000])}
                   wrapper="span"
                   speed={50}
                   repeat={Infinity}
@@ -248,6 +252,26 @@ export default function Intro() {
 
       <div className="mt-8 px-4">
         <AskBar />
+      </div>
+
+      {/* 採用担当の人が最初に知りたいことを、スクロールの前に置く。 */}
+      <div className="mt-10 px-4">
+        <dl className="mx-auto grid max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-y border-black/10 py-5 pr-14 text-left sm:grid-cols-4 sm:pr-0 dark:border-white/10">
+          {GLANCE.map((key) => (
+            <div key={key}>
+              <dt className="text-xs text-gray-600 dark:text-white/55">{t(`glance_${key}`)}</dt>
+              <dd className="mt-1 text-sm font-medium leading-snug">
+                <Phrase>{t(`glance_${key}_v`)}</Phrase>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href="/ja/resume"
+          className="mt-1 inline-flex h-11 items-center gap-1 text-sm underline underline-offset-4 transition hover:text-[#b85c0a] focus-visible:outline-2 focus-visible:outline-[#e9882a] dark:hover:text-[#f0a352]"
+        >
+          {t("resume")}
+        </Link>
       </div>
     </section>
   )

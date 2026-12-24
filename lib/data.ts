@@ -165,48 +165,80 @@ export const experiencesDataZn = [
     },
 ]
 
-export const experiencesDataJa = [
+/** points と stack は任意。無い言語は description だけを出す。 */
+export type ExperienceItem = {
+    title: string
+    location: string
+    description: string
+    points?: string[]
+    stack?: string
+    icon: React.ReactElement
+    date: string
+}
+
+export const experiencesDataJa: ExperienceItem[] = [
     {
         "title": "日本タタ・コンサルタンシー・サービシズ株式会社",
         "location": "テクニカルリード / フルスタックエンジニア",
-        "description": "タタ・グループと三菱商事の合弁によるITサービス・コンサルティング企業。テクニカルリードとして、大手toB企業の基幹システムのモダナイゼーションを担当。顧客のビジネスチームと協働しながら、ビジネス要件分析・技術検証・アーキテクチャ策定から設計・開発までをスペック駆動開発（SDD）で推進している。技術スタックは React / Next.js / Node.js / AWS（EC2、S3、Lambda）。",
+        "description": "タタ・グループと三菱商事の合弁によるITサービス・コンサルティング企業。大手企業の基幹システムのモダナイゼーションを、テクニカルリードとして担当。",
+        "points": [
+            "顧客の業務部門と協働し、要件分析、技術検証、アーキテクチャ策定から設計・開発までを推進",
+            "仕様駆動開発（SDD）で進行",
+        ],
+        "stack": "React / Next.js / Node.js / AWS（EC2・S3・Lambda）",
         "icon": React.createElement(FaCode),
-        "date": "2026年8月 - 現在"
+        "date": "2026年8月〜現在"
     },
     {
         "title": "株式会社Sunborn",
         "location": "ソフトウェアエンジニア",
-        "description": "大手商社向けの連結会計システム開発など複数のプロジェクトを担当。詳細設計、開発、テスト、本番運用の責任者として活躍。技術スタックはTypeScript、Python、SQL、React、Django、AWS、dbt、Power BI、Snowflakeデータベースなど。",
+        "description": "大手商社向けの連結会計システムなど、複数のプロジェクトを担当。",
+        "points": [
+            "詳細設計、開発、テスト、本番運用を担当",
+            "読みやすいSQLと、dbtの実行結果の検証を徹底し、保守性を改善",
+        ],
+        "stack": "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         "icon": React.createElement(FaCode),
-        "date": "2023年1月 - 2026年7月"
+        "date": "2023年1月〜2026年7月"
     },
     {
         "title": "株式会社オータス（副業）",
-        "location": "Webデベロッパー",
-        "description": "本業と並行して副業に従事。ガス・電気契約者向けのポータルサイト開発や、基幹システム機能のWebアプリケーション化を担当。PHP/CakePHP、TypeScript/Next.js/Prismaなどの技術を活用。プロジェクト始動期のスプリントを一人で担当し、Atomic design、Storybook、jestの活用により、拡張性、メンテナンス性の高いプロジェクトのベースを構築。後半はインドのオフショアチームのテックリードとして、新規機能の設計開発、仕様共有・コードレビュー、チームのナレッジ共有を担当した。",
+        "location": "Webエンジニア",
+        "description": "本業と並行して参画。ガス・電気の契約者向けポータルサイトの開発と、基幹システム機能のWebアプリケーション化を担当。",
+        "points": [
+            "立ち上げ期のスプリントを一人で担当し、Atomic Design、Storybook、Jest で拡張・保守しやすい土台を構築",
+            "後半はインドのオフショアチームのテックリードとして、新機能の設計・開発、仕様の引き継ぎ、コードレビュー、ナレッジ共有を担当",
+        ],
+        "stack": "PHP / CakePHP / TypeScript / Next.js / Prisma",
         "icon": React.createElement(FaReact),
-        "date": "2022年10月 - 2026年3月"
+        "date": "2022年10月〜2026年3月"
     },
     {
         "title": "株式会社エム・エス・アイ",
         "location": "ソフトウェアエンジニア",
-        "description": "工場向け業務管理システムの開発を担当。また、社員の在席状態管理Webアプリケーションをゼロから開発し、後に自社製品として商品化された。C#、.Net、JavaScript、Express、Node.js、Azureなどを使用し、SQL Server、SQLite、PostgreSQLなどのデータベースでフルスタック開発を担当。業務と並行してAI分野の学習にも取り組み、JDLA Deep Learning for ENGINEER認定を取得した。",
+        "description": "工場向け業務管理システムの開発を担当。",
+        "points": [
+            "社員の在席状況を管理するWebアプリケーションをゼロから開発。後に自社製品として商品化",
+            "画面からデータベースまでフルスタックで担当",
+            "在職中に JDLA Deep Learning for ENGINEER（E資格）に合格",
+        ],
+        "stack": "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
         "icon": React.createElement(FaCode),
-        "date": "2020年7月 - 2022年10月"
+        "date": "2020年7月〜2022年10月"
     },
     {
         "title": "山形大学大学院",
-        "location": "人文社会科学研究科・文化システム専攻",
-        "description": "人文社会科学研究科・文化システム専攻の修士課程を修了。この期間中、株式会社エム・エス・アイでインターンを始め、卒業後に正式入社する。",
+        "location": "人文社会科学研究科 文化システム専攻",
+        "description": "修士課程を修了。在学中に株式会社エム・エス・アイでインターンを始め、修了後に正式入社。",
         "icon": React.createElement(LuGraduationCap),
-        "date": "2019年4月 - 2021年3月"
+        "date": "2019年4月〜2021年3月"
     },
     {
         "title": "成都医学院大学",
-        "location": "臨床医学部リハビリテーション学科",
-        "description": "臨床医学部リハビリテーション学科の学士課程を修了。この期間中、中国の国家公共栄養師（三級）資格を取得し、日本語能力試験（JLPT・N1）にも合格。",
+        "location": "臨床医学部 リハビリテーション学科",
+        "description": "学士課程を修了。在学中に中国の国家公共栄養師（三級）を取得し、日本語能力試験 N1 に合格。",
         "icon": React.createElement(LuGraduationCap),
-        "date": "2013年9月 - 2017年6月"
+        "date": "2013年9月〜2017年6月"
     },
 ]
 
@@ -315,7 +347,7 @@ const aragLgDetails: ProjectDetailsData = {
             },
             "body": {
                 "zh": "在四套题集上分别打开和关闭审核规则做对比，删掉了 6 条看不出效果的规则，保留 7 条。",
-                "ja": "4 つの題集で確認の規則を入れた場合と止めた場合を比べ、効き目の見えない 6 種を消して 7 種を残した。",
+                "ja": "4 つの問題集で、確認の規則を入れた場合と外した場合を比較。効果が見られない 6 種を削除し、7 種を残した。",
                 "en": "Review rules were switched on and off across four question sets. Six that showed no benefit were removed and seven were kept."
             }
         }
@@ -325,7 +357,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.993",
             "label": {
                 "zh": "引用召回率",
-                "ja": "Citation Recall",
+                "ja": "引用の再現率",
                 "en": "Citation recall"
             }
         },
@@ -333,7 +365,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.944",
             "label": {
                 "zh": "引用精确率",
-                "ja": "Citation Precision",
+                "ja": "引用の適合率",
                 "en": "Citation precision"
             }
         },
@@ -341,7 +373,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.964",
             "label": {
                 "zh": "关键事实覆盖率",
-                "ja": "Key-fact Recall",
+                "ja": "重要事実の再現率",
                 "en": "Key-fact recall"
             }
         },
@@ -356,7 +388,7 @@ const aragLgDetails: ProjectDetailsData = {
     ],
     "metricsNote": {
         "zh": "自建的模拟企业文档题集，共 69 题；2026 年 12 月 11 日在一台 MacBook 上用本地模型测得，不是真实业务数据。",
-        "ja": "自作の模擬社内文書による 69 題。2026 年 12 月 11 日、MacBook 1 台とローカルモデルで測定。実業務のデータではない。",
+        "ja": "自作の模擬社内文書による 69 問。2026 年 12 月 11 日に、MacBook 1 台とローカルモデルで測定。実際の業務データではない。",
         "en": "Measured on 11 December 2026 with a local model on one MacBook, using a self-built set of 69 questions over simulated company documents, not production data."
     }
 }
@@ -374,7 +406,7 @@ export const projectsData = [
                   },
                   "decisions": {
                             "zh": "MinerU 做版面解析，BGE-M3 向量配 Qdrant 混合检索（RRF → rerank → 邻近扩展）。Agent 循环在证据不足时自动重新检索，所以多跳问题能一次跨多份文档得出结论。",
-                            "ja": "MinerU でレイアウト解析、BGE-M3 埋め込みと Qdrant のハイブリッド検索（RRF → rerank → 近傍拡張）。根拠不足をエージェントループが検知して再検索するので、多ホップの問いも一度に解ける。",
+                            "ja": "MinerU でレイアウトを解析し、BGE-M3 の埋め込みと Qdrant のハイブリッド検索（RRF → rerank → 近傍拡張）で探す。根拠が足りないことをエージェントが検知して検索し直すので、複数の文書にまたがる質問（マルチホップ）にも一度で答えられる。",
                             "en": "MinerU for layout parsing, BGE-M3 embeddings with Qdrant hybrid search (RRF → rerank → neighbour expansion). The agent loop re-queries when evidence falls short, so multi-hop questions resolve in one pass."
                   },
                   "role": {
@@ -394,14 +426,14 @@ export const projectsData = [
         "description":
             "An agentic RAG assistant that reaches across stamped scans, handwritten notes, flowchart photos and multi-page PDFs, and answers with inline citations. On top of MinerU layout parsing, BGE-M3 embeddings and Qdrant hybrid search (RRF → rerank → neighbour expansion), the agent loop (rewrite → retrieve → grade → answer → verify) re-queries whenever the evidence falls short, so multi-hop questions resolve across several documents at once.",
         "desc_zh": "可跨盖章扫描件、手写批注、流程图照片与多页PDF检索，并生成带引用回答的智能体RAG助手。在 MinerU 版面解析、BGE-M3 向量与 Qdrant 混合检索（RRF → rerank → 邻近扩展）之上，Agent 循环（改写 → 检索 → 相关性判定 → 回答 → 校验）会在证据不足时自动重新检索，因此多跳问题可以一次性跨多份文档得出结论。",
-        "desc_ja": "押印スキャン帳票・手書き注記・フロー図の写真・複数ページPDFまで横断検索し、引用付きで回答するエージェント型RAGアシスタント。MinerUのレイアウト解析、BGE-M3の埋め込み、Qdrantのハイブリッド検索（RRF → rerank → 近傍拡張）の上で、エージェントループ（書き換え → 検索 → 関連性判定 → 回答 → 検証）が根拠不足を検知して再検索するため、多ホップの問いも複数文書をまたいで解ける。",
+        "desc_ja": "押印のあるスキャン帳票、手書きの注記、フロー図の写真、複数ページのPDFまで横断して検索し、出典付きで回答する社内ナレッジアシスタント。根拠が足りなければエージェントが自分で検索し直すため、複数の文書にまたがる質問にも答えられる。",
         "tags": ["Agentic RAG", "LangGraph", "AI SDK", "OpenAI", "Claude", "Qdrant", "BGE-M3", "MinerU", "FastAPI", "Next.js"],
         "shots": [
             {
                 src: arag_answer_multihop,
                 caption: {
                     en: "Multi-hop root-cause analysis across five documents",
-                    ja: "多ホップ根因分析：5文書をまたぐ時系列",
+                    ja: "マルチホップの原因分析：5文書をまたぐ時系列",
                     zh: "多跳根因分析：跨五份文档的时间线",
                 },
             },
@@ -504,12 +536,12 @@ export const projectsData = [
         "caseStudy": {
                   "problem": {
                             "zh": "协商交期要人工在 ERP 里查未出库订单和即时库存，再对着交付周期表和工作日历算，算完还要解释依据。",
-                            "ja": "交渉用の納期を出すのに、ERP で未出荷注文と即時在庫を人手で調べ、リードタイム表と稼働カレンダーを突き合わせて計算し、根拠も説明する必要があった。",
+                            "ja": "交渉に使う納期を出すには、ERP で未出荷の受注と即時在庫を人手で調べ、リードタイム表と稼働カレンダーを突き合わせて計算し、根拠も説明する必要があった。",
                             "en": "Quoting a delivery date meant manually pulling open orders and live stock from the ERP, working it out against lead-time tables and the working calendar, then explaining the reasoning."
                   },
                   "decisions": {
                             "zh": "做成插件式能力包，从金蝶 ERP 取数后自动推算。逐字段展示测算依据，业务人员能核对每一个数字，确认后一键写回销售订单。",
-                            "ja": "プラグイン式の能力パックにし、Kingdee ERP から取得して自動で算出。項目ごとに根拠を出して担当者が数字を確認でき、確定すると受注に書き戻す。",
+                            "ja": "プラグインとして実装し、Kingdee（金蝶）ERP から取得したデータで納期を自動計算。項目ごとに根拠を示して担当者が数字を確かめられるようにし、確定すると受注伝票に書き戻す。",
                             "en": "Built as a plug-in capability pack that reads Kingdee ERP and computes the date. Every field shows its basis so staff can check each number, then write it back to the sales order in one step."
                   },
                   "role": {
@@ -529,7 +561,7 @@ export const projectsData = [
         "description":
             "Plug-in capability packages that turn the assistant into an agent operating the company's ERP (Kingdee). It pulls open orders and live stock, derives a negotiated delivery date from the production cycle table and the working calendar, shows the derivation field by field so a planner can check every number, and writes the agreed date back to the sales order.",
         "desc_zh": "将助手扩展为可操作业务系统的插件式能力包。从金蝶 ERP 取得未出库订单与即时库存，按交付周期表与工作日历推算协商交期；逐字段展示测算依据，业务人员可以核对每一个数字，确认后一键写回销售订单。",
-        "desc_ja": "アシスタントを業務システム操作エージェントに変えるプラグイン型の能力パッケージ。金蝶ERPから受注残と即時在庫を取得し、納期テーブルと稼働カレンダーで協議納期を算出する。根拠をフィールド単位で示すので担当者が数字を検証でき、確定した納期は受注伝票へ書き戻せる。",
+        "desc_ja": "ARag を、業務システムを操作できるエージェントへ拡張するプラグイン。Kingdee（金蝶）ERP から未出荷の受注と即時在庫を取得し、リードタイム表と稼働カレンダーから納期案を算出する。項目ごとに計算の根拠を示すので担当者が数字を確かめられ、確定した納期は受注伝票へ書き戻せる。",
         "tags": ["Business Agent", "Tool Use", "MCP", "Kingdee ERP", "Capability SDK", "AI SDK", "DeepSeek", "TypeScript", "Postgres", "Docker"],
         "shots": [
             {
@@ -595,11 +627,11 @@ export const projectsData = [
         },
         "title": "Contract Analyzer: Analyze contracts with AI",
         "title_zh": "AI合同分析：使用AI分析合同风险并提出修改建议",
-        "title_ja": "AI契約書分析：AIによる契約リスク分析と提案",
+        "title_ja": "AI契約書分析：契約リスクの分析と提案",
         "description":
             "This is a project that analyzes contracts with AI. It is a web application that allows users to upload a contract and analyze it with AI.",
         "desc_zh": "使用AI分析合同风险的Web应用程序。它允许用户上传合同并使用AI分析合同风险并提出修改建议。",
-        "desc_ja": "AIによる契約リスク分析のWebアプリケーションです。ユーザーは契約書をアップロードし、AIによって契約リスクを分析し、分析結果・提案をUIで表示。",
+        "desc_ja": "契約書をアップロードすると、AIが契約リスクを分析し、結果と提案を画面に表示するWebアプリケーション。",
         "tags": ["OpenAI", "GPT-5", "AI", "LLM",  "Prompt Engineering", "Web", "Python", "TypeScript", "Vercel"],
         "shots": [
             {
@@ -657,11 +689,11 @@ export const projectsData = [
         },
         "title": "Employee Management System: Manage employees with Google Calendar API",
         "title_zh": "员工管理系统：使用Google Calendar API实时查看管理员工的日程与目前状态",
-        "title_ja": "従業員管理システム：Google Calendar APIによる従業員の日程と状態をリアルタイムで確認",
+        "title_ja": "従業員管理システム：予定と状態をリアルタイムに確認",
         "description": "This is a project that manages employees with Google Calendar API. It is a web application that allows users to manage employees with Google Calendar API and check the schedule and status of employees in real time.",
         "desc_zh": "使用Google Calendar API管理员工的Web应用程序。它允许用户管理员工并使用Google Calendar API实时查看管理员工的日程与目前状态。",
-        "desc_ja": "Google Calendar APIを使用した従業員管理システムです。従業員の日程と状態をリアルタイムで確認できます。",
-        "tags": ["Google", "Calendar", "API", "WebSockets", "Clerk", "Next.js", "React", "TypeScript", "Tailwind", "Shadcn", "Vercel"],
+        "desc_ja": "Google Calendar API と連携し、従業員の予定と状態をリアルタイムに確認できるWebアプリケーション。",
+        "tags": ["Google Calendar API", "WebSockets", "Clerk", "Next.js", "React", "TypeScript", "Tailwind", "Shadcn", "Vercel"],
         "shots": [
             {
                 src: employee_manager_home,
@@ -826,7 +858,7 @@ export const skillsDataWithIcons = [
   },
   {
     id: "csharp",
-    name: "C sharp",
+    name: "C#",
     icon: React.createElement(TbBrandCSharp, { className: "text-xl" }),
     desc: {
       zh: "C#.net 开发",
