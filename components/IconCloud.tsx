@@ -1,94 +1,83 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
-import {
-  Cloud,
-  fetchSimpleIcons,
-  ICloud,
-  renderSimpleIcon,
-  SimpleIcon,
-} from "react-icon-cloud";
-import { useIsClient } from "@/hooks/use-is-client";
+import { Cloud, renderSimpleIcon, type ICloud } from "react-icon-cloud";
+import { useReducedMotion } from "motion/react";
+import { useTheme } from "@/context/theme-context";
 
-export const cloudProps: Omit<ICloud, "children"> = {
-  containerProps: {
-    style: {
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      width: "100%",
-    },
-  },
-  options: {
-    reverse: true,
-    depth: 1,
-    wheelZoom: false,
-    imageScale: 2,
-    activeCursor: "default",
-    tooltip: "native",
-    initial: [0.1, -0.1],
-    clickToFront: 500,
-    tooltipDelay: 0,
-    outlineColour: "#0000",
-    maxSpeed: 0.04,
-    minSpeed: 0.02,
+// アイコンは config/cloud-icons.json に同梱する（simple-icons 14.0.0 から抽出）。
+// 以前は実行時に cdn.jsdelivr.net から取っていて、つながらない環境では
+// タイルが真っ白のまま例外まで出ていた。
+type CloudIcon = { title: string; slug: string; hex: string; path: string };
+
+const cloudOptions: ICloud["options"] = {
+  reverse: true,
+  depth: 1,
+  wheelZoom: false,
+  imageScale: 2,
+  activeCursor: "default",
+  tooltip: "native",
+  initial: [0.1, -0.1],
+  clickToFront: 500,
+  tooltipDelay: 0,
+  outlineColour: "#0000",
+  maxSpeed: 0.04,
+  minSpeed: 0.02,
+};
+
+const containerProps: ICloud["containerProps"] = {
+  style: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
   },
 };
 
-export const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
-  const bgHex = theme === "light" ? "#f3f2ef" : "#080510";
-  const fallbackHex = theme === "light" ? "#6e6e73" : "#ffffff";
-  const minContrastRatio = theme === "dark" ? 2 : 1.2;
-
-  return renderSimpleIcon({
+const renderCloudIcon = (icon: CloudIcon, theme: string) =>
+  renderSimpleIcon({
     icon,
-    bgHex,
-    fallbackHex,
-    minContrastRatio,
+    bgHex: theme === "light" ? "#ffffff" : "#0f1217",
+    fallbackHex: theme === "light" ? "#6e6e73" : "#ffffff",
+    minContrastRatio: theme === "dark" ? 2 : 1.2,
     size: 42,
     aProps: {
       href: undefined,
       target: undefined,
       rel: undefined,
-      onClick: (e: any) => e.preventDefault(),
+      onClick: (e: React.MouseEvent) => e.preventDefault(),
     },
   });
-};
 
-export type DynamicCloudProps = {
-  iconSlugs: string[];
-};
-
-type IconData = Awaited<ReturnType<typeof fetchSimpleIcons>>;
-
-const IconCloud = ({ iconSlugs }: DynamicCloudProps) => {
-  const isClient = useIsClient();
-  const [data, setData] = useState<IconData | null>(null);
+export default function IconCloud() {
+  const [icons, setIcons] = useState<CloudIcon[] | null>(null);
   const { theme } = useTheme();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (isClient) {
-      fetchSimpleIcons({ slugs: iconSlugs }).then(setData);
-    }
-  }, [iconSlugs, isClient]);
+    let alive = true;
+    import("@/config/cloud-icons.json").then((m) => {
+      if (alive) setIcons(m.default);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  const renderedIcons = useMemo(() => {
-    if (!data) return null;
+  const options = useMemo(
+    () =>
+      reduceMotion
+        ? { ...cloudOptions, initial: [0, 0] as [number, number], minSpeed: 0, maxSpeed: 0 }
+        : cloudOptions,
+    [reduceMotion],
+  );
 
-    return Object.values(data.simpleIcons).map((icon) =>
-      renderCustomIcon(icon, theme || "light"),
-    );
-  }, [data, theme]);
-
-  if (!isClient) {
-    return null; // Do not render anything server-side
-  }
+  if (!icons) return null;
 
   return (
-    // @ts-ignore
-    <Cloud {...cloudProps}>{renderedIcons}</Cloud>
+    // 描画済みの canvas は色を差し替えられないので、テーマごとに作り直す。
+    <Cloud key={theme} options={options} containerProps={containerProps}>
+      {icons.map((icon) => renderCloudIcon(icon, theme))}
+    </Cloud>
   );
-};
-
-export default IconCloud;
+}

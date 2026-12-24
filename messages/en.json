@@ -36,8 +36,9 @@
     "photos_title": "Photos I took",
     "photo_caption": "Photo {n}",
     "photo_open": "Open photo {n}",
-    "photo_hint": "{count} photos · drag to flip · click to zoom",
-    "swap_photo": "Swap photo"
+    "photo_hint": "{count} photos · swipe · tap to zoom",
+    "swap_photo": "Swap photo",
+    "view_blog": "Read the blog"
   },
   "ProjectsSection": {
     "view_all": "View All Projects",
@@ -49,7 +50,12 @@
     "case_role": "Role",
     "case_decision": "Decisions",
     "case_result": "Result",
-    "more_shots": "{count} more"
+    "more_shots": "{count} more",
+    "source": "View source",
+    "details_flow": "How an answer is made",
+    "details_eval": "Evaluation",
+    "gallery_diagram": "Diagrams",
+    "view_case_diagram": "View {count} diagrams"
   },
   "Blog": {
     "title": "My Blog",
@@ -71,7 +77,7 @@
     "title": "OpenBadge",
     "description": "Certified Credential",
     "clickToView": "Click to view details",
-    "viewBadge": "View Certificate",
+    "viewBadge": "Certificate",
     "badgeTitle": "JDLA Deep Learning for ENGINEER",
     "issuer": "Japan Deep Learning Association",
     "issueDate": "Obtained on March 14, 2022"
@@ -81,5 +87,22 @@
     "group_backend": "Backend & data",
     "group_frontend": "Frontend",
     "group_infra": "Infrastructure"
+  },
+  "Lightbox": {
+    "close": "Close viewer",
+    "prev": "Previous image",
+    "next": "Next image",
+    "thumb": "Image {n}: {label}",
+    "hint": "← → move · ESC close",
+    "hint_zoom": "← → move · SPACE zoom · ESC close"
+  },
+  "Metadata": {
+    "title": "Ansen Wang - Full-stack / AI Engineer",
+    "description": "Ansen Wang's portfolio: full-stack and AI engineering projects, skills, work experience and blog."
+  },
+  "Links": {
+    "github": "GitHub",
+    "email": "Send email",
+    "resume": "Resume"
   }
 }

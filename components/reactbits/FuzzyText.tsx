@@ -150,7 +150,6 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 
       const handleTouchMove = (e: TouchEvent) => {
         if (!enableHover) return;
-        e.preventDefault();
         const rect = canvas.getBoundingClientRect();
         const touch = e.touches[0];
         const x = touch.clientX - rect.left;
@@ -166,7 +165,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         canvas.addEventListener("mousemove", handleMouseMove);
         canvas.addEventListener("mouseleave", handleMouseLeave);
         canvas.addEventListener("touchmove", handleTouchMove, {
-          passive: false,
+          passive: true,
         });
         canvas.addEventListener("touchend", handleTouchEnd);
       }

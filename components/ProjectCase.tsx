@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
 import BackLink from "@/components/BackLink"
 import { projectsData } from "@/lib/data"
+import ProjectDetails from "@/components/ProjectDetails"
 import Lightbox, { type LightboxItem } from "@/components/Lightbox"
 import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
@@ -116,6 +117,8 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
         </dl>
       )}
 
+      {project.details && <ProjectDetails details={project.details} />}
+
       {/* 画面：番号・キャプション・大きな図版。クリックでビューア。 */}
       <section className="mt-14">
         <h2
@@ -124,7 +127,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             "mb-8 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45",
           )}
         >
-          {t("gallery")}（{project.shots.length}）
+          {t(project.shotKind === "diagram" ? "gallery_diagram" : "gallery")}（{project.shots.length}）
         </h2>
 
         <ol className="space-y-14">

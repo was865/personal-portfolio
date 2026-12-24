@@ -12,6 +12,9 @@ const CARD_OFFSET = 4
 const ROTATION_FACTOR = 6
 /** これ以上動かしたらドラッグ。以内ならクリックとして扱い、拡大表示を開く。 */
 const CLICK_SLOP_PX = 6
+/** 横にこれだけ動かすか、勢いよく払ったらめくる。 */
+const FLIP_DISTANCE_PX = 48
+const FLIP_VELOCITY = 400
 
 interface Card {
   id: number
@@ -89,19 +92,33 @@ const CardStack: React.FC<CardStackProps> = ({ photos }) => {
               // 幅は li に持たせる。img 側に % 幅を置くと li が親幅まで広がり、
               // 中の画像が左寄せのまま回転して中心がずれる。
               className="rgl-no-drag absolute w-[min(86%,28rem)] origin-center list-none rounded-lg"
-              drag="y"
-              dragConstraints={{ top: 0, bottom: 0 }}
+              // めくるのは横方向だけ。縦にすると touch-action が pan-x になり、
+              // 写真の上から始めた縦スクロールが効かなくなる。
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
               initial={{ rotate: card.rotation }}
               style={{ zIndex: cards.length - index }}
               transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 50 }}
-              onDragEnd={() => moveToEnd(index)}
-              // react-grid-layout（react-draggable）は mouse/touch を見ているので、
+              onDragEnd={(_, info) => {
+                // 縦スクロールの出だしのわずかな横ずれではめくらない。
+                if (
+                  Math.abs(info.offset.x) > FLIP_DISTANCE_PX ||
+                  Math.abs(info.velocity.x) > FLIP_VELOCITY
+                ) {
+                  moveToEnd(index)
+                }
+              }}
+              // react-grid-layout（react-draggable）は mouse を見ているので、
               // pointer だけ止めてもグリッドごと動いてしまう。両方を止める。
+              // （touch は AboutArea がグリッド全体で止めている）
               onMouseDown={(e) => e.stopPropagation()}
-              onTouchStart={(e) => e.stopPropagation()}
               onPointerDown={(e) => {
                 e.stopPropagation()
                 pointerStart.current = { x: e.clientX, y: e.clientY }
+              }}
+              // ブラウザが縦スクロールとして引き取った。タップではない。
+              onPointerCancel={() => {
+                pointerStart.current = null
               }}
               onPointerUp={(e) => {
                 const start = pointerStart.current
@@ -145,12 +162,13 @@ const CardStack: React.FC<CardStackProps> = ({ photos }) => {
         <div
           className={cn(
             fontSourceCodePro.className,
-            // ホバー前提のヒントなので、タッチ環境（sm 未満）では出さない。
+            // マウスではホバーで出す。ホバーの無いタッチ環境では出したままにする
+            // （横に払えばめくれることが、見ただけでは分からないため）。
             // 折り返すとピルの形が崩れるので一行に固定する。
-            "pointer-events-none absolute bottom-3 left-1/2 z-20 hidden -translate-x-1/2 sm:block",
+            "pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2",
             "max-w-[calc(100%-1rem)] truncate whitespace-nowrap rounded-full",
             "bg-black/65 px-3 py-1.5 text-[10px] leading-none tracking-[0.06em] text-white/90 backdrop-blur-sm",
-            "opacity-0 transition group-hover/stack:opacity-100",
+            "opacity-0 transition group-hover/stack:opacity-100 [@media(hover:none)]:opacity-100",
           )}
         >
           {t("photo_hint", { count: cards.length })}

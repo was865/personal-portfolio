@@ -35,7 +35,8 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
     const mouseX = useMotionValue(Infinity);
 
     const renderChildren = () => {
-      return React.Children.map(children, (child: any) => {
+      return React.Children.map(children, (child) => {
+        if (!React.isValidElement<DockIconProps>(child)) return child;
         return React.cloneElement(child, {
           mouseX: mouseX,
           magnification: magnification,
@@ -69,6 +70,8 @@ export interface DockIconProps {
   children?: React.ReactNode;
   props?: PropsWithChildren;
   url: string;
+  /** アイコンだけのリンクなので、読み上げ用の名前を必ず付ける。 */
+  label: string;
 }
 
 const DockIcon = ({
@@ -79,6 +82,7 @@ const DockIcon = ({
   className,
   children,
   url,
+  label,
   ...props
 }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -102,7 +106,12 @@ const DockIcon = ({
   });
 
   return (
-    <Link color="foreground" href={url} prefetch={true}>
+    <Link
+      href={url}
+      aria-label={label}
+      {...(url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+      className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a]"
+    >
       <motion.div
         ref={ref}
         className={cn(

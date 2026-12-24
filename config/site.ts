@@ -4,6 +4,8 @@ export const siteConfig = {
   name: "Ansen Wang - Full Stack Developer",
   description: "Personal website of Ansen Wang",
   links: {
+    // 履歴書の PDF など。入れると自己紹介カードにアイコンが出る。
+    resume: undefined as string | undefined,
     github: "https://github.com/was865",
     email: "mailto:wangansen865@gmail.com",
     // 取得した資格の検証ページ。About のバッジとヒーローの両方から参照する。

@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { motion } from "motion/react"
 import { links } from "@/lib/data"
 import Link from "next/link"
@@ -17,6 +18,19 @@ function Header() {
   // トップ以外（プロジェクト詳細やブログ）では、ハッシュだけではセクションに飛べない。
   const isHome = pathname === `/${locale}` || pathname === "/"
   const hrefFor = (hash: string) => (isHome ? hash : `/${locale}${hash}`)
+
+  // 狭い画面ではナビが横にあふれる。選択中の項目が隠れないように寄せる。
+  // scrollIntoView はページごと縦に動かすことがあるので使わない。
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const list = listRef.current
+    const item = list?.children[links.findIndex((l) => l.name === activeSection)]
+    if (!list || !(item instanceof HTMLElement)) return
+    list.scrollTo({
+      left: item.offsetLeft - list.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
+      behavior: "smooth",
+    })
+  }, [activeSection])
 
   return (
     <header className="z-999 relative">
@@ -36,7 +50,9 @@ function Header() {
         {/* w-max + mx-auto なら、収まるときは中央、あふれるときは左端から
             スクロールできる。justify-center だけだと、あふれた分が左に隠れて
             「首页」に戻れなくなる。 */}
-        <ul className="no-scrollbar mx-auto flex w-max max-w-full flex-nowrap items-center overflow-x-auto overscroll-x-contain text-[0.9rem] font-medium text-gray-500 sm:gap-5 dark:text-gray-400 sm:overflow-visible">
+        <ul
+          ref={listRef}
+          className="no-scrollbar mx-auto flex w-max max-w-full flex-nowrap items-center overflow-x-auto overscroll-x-contain text-[0.9rem] font-medium text-gray-500 sm:gap-5 dark:text-gray-400 sm:overflow-visible">
           {links.map((link) => (
             <motion.li
               key={link.hash}

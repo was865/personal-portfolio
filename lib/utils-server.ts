@@ -1,22 +1,6 @@
-import { headers } from 'next/headers';
-import { UAParser } from 'ua-parser-js';
+import "server-only";
 import fs from "fs";
 import path from "path";
-
-export const isMobileDevice = async () => {
-    if (typeof process === 'undefined') {
-        throw new Error('[Server method] you are importing a server-only module outside of server');
-    }
-
-    const headersInstance = await headers();
-    const ua = headersInstance.get('user-agent');
-
-    const device = new UAParser(ua || '').getDevice();
-
-    const isMobile = device.type === 'mobile';
-
-    return isMobile;
-};
 
 export const getPhotosFromDirectory = () => {
   const photosDirectory = path.join(process.cwd(), 'public/images/photos');

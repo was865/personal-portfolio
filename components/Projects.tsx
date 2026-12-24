@@ -10,7 +10,7 @@ import Link from "next/link"
 import { FaAngleRight } from "react-icons/fa6"
 
 export default function Projects() {
-  const { ref } = useSectionInView("Projects", 0.1)
+  const { ref } = useSectionInView("Projects")
   const sectionT = useTranslations("SectionName")
   const projectsT = useTranslations("ProjectsSection")
 

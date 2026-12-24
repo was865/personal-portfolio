@@ -7,14 +7,15 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react"
 import { createPortal } from "react-dom"
 import Image, { type StaticImageData } from "next/image"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useTranslations } from "next-intl"
 import { FiX, FiMaximize2, FiMinimize2 } from "react-icons/fi"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
 import { fontSourceCodePro } from "@/config/fonts"
+import { useIsClient } from "@/hooks/use-is-client"
 import { cn } from "@/lib/utils"
 
 export type LightboxItem = {
@@ -44,14 +45,10 @@ const MUTED = "#8A9099"
 const FOCUSABLE =
   'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
-/** createPortal はサーバーでは使えないので、クライアントに載ってから描画する。 */
-const noopSubscribe = () => () => {}
-const useIsClient = () =>
-  useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false,
-  )
+/** 横にこれだけ払ったら前後の画像へ送る。 */
+const SWIPE_PX = 48
+/** これ以上動かしたらドラッグ。離したときのクリックで倍率を戻さない。 */
+const PAN_SLOP_PX = 4
 
 export default function Lightbox({
   items,
@@ -70,7 +67,11 @@ export default function Lightbox({
   const openerRef = useRef<HTMLElement | null>(null)
   const reduceMotion = useReducedMotion()
   const labelId = useId()
+  // createPortal はサーバーでは使えないので、クライアントに載ってから描画する。
   const isClient = useIsClient()
+  const t = useTranslations("Lightbox")
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const panned = useRef(false)
 
   const current = items[index]
   const count = items.length
@@ -194,6 +195,9 @@ export default function Lightbox({
     let startLeft = 0
     let startTop = 0
     const down = (e: PointerEvent) => {
+      panned.current = false
+      // 指はブラウザのスクロールに任せる。両方で動かすと取り合いになる。
+      if (e.pointerType !== "mouse") return
       dragging = true
       startX = e.clientX
       startY = e.clientY
@@ -203,10 +207,12 @@ export default function Lightbox({
     }
     const move = (e: PointerEvent) => {
       if (!dragging) return
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > PAN_SLOP_PX) panned.current = true
       stage.scrollLeft = startLeft - (e.clientX - startX)
       stage.scrollTop = startTop - (e.clientY - startY)
     }
     const up = (e: PointerEvent) => {
+      if (!dragging) return
       dragging = false
       stage.releasePointerCapture?.(e.pointerId)
     }
@@ -241,6 +247,9 @@ export default function Lightbox({
           className="fixed inset-0 z-[9999] flex flex-col"
           style={{ backgroundColor: INK }}
           onClick={onClose}
+          // ポータルでも React のイベントは親へ伝わる。止めないと、写真を
+          // ドラッグしたときに後ろの About のタイルが動いてしまう。
+          onMouseDown={(e) => e.stopPropagation()}
         >
           <div
             ref={panelRef}
@@ -304,8 +313,8 @@ export default function Lightbox({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="ビューアを閉じる"
-                className="shrink-0 rounded-md p-2 text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+                aria-label={t("close")}
+                className="-my-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ outlineColor: ACCENT }}
               >
                 <FiX className="h-4 w-4" />
@@ -324,7 +333,34 @@ export default function Lightbox({
                     ? "overflow-auto cursor-grab active:cursor-grabbing"
                     : cn("overflow-hidden", canZoom && "cursor-zoom-in"),
                 )}
-                onClick={() => canZoom && setZoomed((z) => !z)}
+                style={{ touchAction: zoomed ? undefined : "pan-y pinch-zoom" }}
+                onClick={() => {
+                  if (panned.current) {
+                    panned.current = false
+                    return
+                  }
+                  if (canZoom) setZoomed((z) => !z)
+                }}
+                // 拡大していないときは、横に払って前後の画像へ。
+                onTouchStart={(e) => {
+                  touchStart.current =
+                    zoomed || e.touches.length > 1
+                      ? null
+                      : { x: e.touches[0].clientX, y: e.touches[0].clientY }
+                }}
+                onTouchEnd={(e) => {
+                  const start = touchStart.current
+                  touchStart.current = null
+                  if (!start) return
+                  const dx = e.changedTouches[0].clientX - start.x
+                  const dy = e.changedTouches[0].clientY - start.y
+                  if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                    go(dx < 0 ? 1 : -1)
+                  }
+                }}
+                onTouchCancel={() => {
+                  touchStart.current = null
+                }}
               >
                 {zoomed && natural ? (
                   <Image
@@ -375,8 +411,8 @@ export default function Lightbox({
 
               {count > 1 && (
                 <>
-                  <NavButton side="left" onClick={() => go(-1)} />
-                  <NavButton side="right" onClick={() => go(1)} />
+                  <NavButton side="left" label={t("prev")} onClick={() => go(-1)} />
+                  <NavButton side="right" label={t("next")} onClick={() => go(1)} />
                 </>
               )}
             </div>
@@ -403,7 +439,7 @@ export default function Lightbox({
                       <button
                         type="button"
                         onClick={() => select(i)}
-                        aria-label={`${i + 1}枚目：${item.alt ?? item.caption}`}
+                        aria-label={t("thumb", { n: i + 1, label: item.alt ?? item.caption })}
                         aria-current={i === index}
                         className="relative block h-12 w-[5.25rem] overflow-hidden rounded transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-14 sm:w-[6.5rem]"
                         style={{
@@ -436,7 +472,7 @@ export default function Lightbox({
                 )}
                 style={{ color: MUTED }}
               >
-                ← → 移動{canZoom && " · SPACE 拡大"} · ESC 閉じる
+                {t(canZoom ? "hint_zoom" : "hint")}
               </p>
             </footer>
           </div>
@@ -447,7 +483,15 @@ export default function Lightbox({
   )
 }
 
-function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+function NavButton({
+  side,
+  label,
+  onClick,
+}: {
+  side: "left" | "right"
+  label: string
+  onClick: () => void
+}) {
   const Icon = side === "left" ? HiChevronLeft : HiChevronRight
   return (
     <button
@@ -456,9 +500,9 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => v
         e.stopPropagation()
         onClick()
       }}
-      aria-label={side === "left" ? "前の画像" : "次の画像"}
+      aria-label={label}
       className={cn(
-        "absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/55 p-2.5 text-white/85 backdrop-blur-sm transition",
+        "absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/55 p-3 text-white/85 backdrop-blur-sm transition",
         "hover:bg-black/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2",
         // 横向きだとこちら側がノッチや丸角に掛かる。セーフエリアぶん内へ寄せる。
         side === "left"

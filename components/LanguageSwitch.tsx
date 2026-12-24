@@ -13,7 +13,7 @@ export default function LanguageSwitch() {
 
   const onChangeLanguage = (e: React.MouseEvent<HTMLButtonElement>) => {
     const nextLocale = localActive === "en" ? "zh" : localActive === "zh" ? "ja" : "en"
-    const newPath = pathname.replace(/^\/(en|zh|ja)/, `/${nextLocale}/`)
+    const newPath = pathname.replace(/^\/(en|zh|ja)(?=\/|$)/, `/${nextLocale}`)
 
     router.replace(newPath, {
       scroll: false,

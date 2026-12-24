@@ -36,8 +36,9 @@
     "photos_title": "我拍的照片",
     "photo_caption": "照片 {n}",
     "photo_open": "打开照片 {n}",
-    "photo_hint": "{count} 张 · 拖动翻页 · 点击放大",
-    "swap_photo": "换张照片"
+    "photo_hint": "{count} 张 · 左右滑动翻页 · 点击放大",
+    "swap_photo": "换张照片",
+    "view_blog": "看博客"
   },
   "ProjectsSection": {
     "view_all": "查看所有项目",
@@ -49,7 +50,12 @@
     "case_role": "角色",
     "case_decision": "决策",
     "case_result": "结果",
-    "more_shots": "还有 {count} 张"
+    "more_shots": "还有 {count} 张",
+    "source": "查看源码",
+    "details_flow": "回答流程",
+    "details_eval": "评测",
+    "gallery_diagram": "图示",
+    "view_case_diagram": "查看 {count} 张图示"
   },
   "Blog": {
     "title": "My Blog",
@@ -71,7 +77,7 @@
     "title": "OpenBadge",
     "description": "认证资格证书",
     "clickToView": "点击查看详情",
-    "viewBadge": "View Certificate",
+    "viewBadge": "查看证书",
     "badgeTitle": "JDLA Deep Learning for ENGINEER",
     "issuer": "Japan Deep Learning Association",
     "issueDate": "Obtained on March 14, 2022"
@@ -81,5 +87,22 @@
     "group_backend": "后端与数据",
     "group_frontend": "前端",
     "group_infra": "基础设施"
+  },
+  "Lightbox": {
+    "close": "关闭查看器",
+    "prev": "上一张",
+    "next": "下一张",
+    "thumb": "第 {n} 张：{label}",
+    "hint": "← → 切换 · ESC 关闭",
+    "hint_zoom": "← → 切换 · SPACE 放大 · ESC 关闭"
+  },
+  "Metadata": {
+    "title": "汪安森 - 全栈工程师 / AI Engineer",
+    "description": "汪安森的个人网站：全栈与 AI 工程项目、技能、工作经历和技术博客。"
+  },
+  "Links": {
+    "github": "GitHub",
+    "email": "发送邮件",
+    "resume": "简历"
   }
 }

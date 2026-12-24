@@ -20,9 +20,9 @@ export default function NotFound() {
   }, [])
 
   return (
-    <html>
+    <html lang="en">
       <body>
-        <div className="flex h-screen w-full flex-col items-center justify-center bg-gradient-to-b from-gray-950 to-gray-900 text-white">
+        <div className="flex h-screen w-full flex-col items-center overflow-hidden justify-center bg-gradient-to-b from-gray-950 to-gray-900 text-white">
           <div className="relative mx-auto flex w-full max-w-7xl flex-col items-center justify-center px-4 py-20 text-center">
             <div className="mb-6 scale-150 transform">
               <FuzzyText 
@@ -49,6 +49,12 @@ export default function NotFound() {
               not found
             </FuzzyText>
           </div>
+            <Link
+              href="/"
+              className="mt-10 inline-flex h-11 items-center rounded-full bg-[#e9882a] px-5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Back to home
+            </Link>
           </div>
         </div>
     </body>

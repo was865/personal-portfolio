@@ -47,3 +47,11 @@ Built using Next.js 15 and tailwind v4. The website features a blog powered by t
 ## Contributions
 
 Contributions are welcome! Fork the repository and submit a pull request.
+
+## プロジェクトの追加
+
+`lib/data.ts` の `projectsData` に 1 件足すと、トップのカード・詳細ページ・前後リンクがすべて出る。並び順は配列の順。
+
+1. スクリーンショットを `public/images/projects/` に置き（webp 推奨）、`lib/data.ts` の先頭で import する
+2. `slug`、3 言語の `title` / `description`、`tags`、`shots`（最低 1 枚、キャプションも 3 言語）を書く
+3. `caseStudy` は分かるものだけ書く。空欄の行は表示されない

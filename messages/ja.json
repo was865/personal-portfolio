@@ -36,8 +36,9 @@
     "photos_title": "撮影した写真",
     "photo_caption": "写真 {n}",
     "photo_open": "写真 {n} を開く",
-    "photo_hint": "{count}枚 · ドラッグでめくる · クリックで拡大",
-    "swap_photo": "写真を切り替え"
+    "photo_hint": "{count}枚 · 左右にめくる · 押すと拡大",
+    "swap_photo": "写真を切り替え",
+    "view_blog": "ブログを読む"
   },
   "ProjectsSection": {
     "view_all": "全てのプロジェクトを見る",
@@ -49,7 +50,12 @@
     "case_role": "担当",
     "case_decision": "判断",
     "case_result": "結果",
-    "more_shots": "ほか{count}枚"
+    "more_shots": "ほか{count}枚",
+    "source": "ソースを見る",
+    "details_flow": "回答の流れ",
+    "details_eval": "評価",
+    "gallery_diagram": "図",
+    "view_case_diagram": "{count}枚の図を見る"
   },
   "Blog": {
     "title": "My Blog",
@@ -71,15 +77,32 @@
     "title": "OpenBadge",
     "description": "認証された資格証明",
     "clickToView": "クリックして詳細を見る",
-    "viewBadge": "View Certificate",
+    "viewBadge": "認定証を見る",
     "badgeTitle": "JDLA Deep Learning for ENGINEER",
     "issuer": "一般社団法人 日本ディープラーニング協会",
     "issueDate": "2022年3月14日取得"
   },
   "SkillsSection": {
-    "group_ai": "AI & retrieval",
-    "group_backend": "Backend & data",
-    "group_frontend": "Frontend",
-    "group_infra": "Infrastructure"
+    "group_ai": "AI・検索",
+    "group_backend": "バックエンド",
+    "group_frontend": "フロントエンド",
+    "group_infra": "インフラ"
+  },
+  "Lightbox": {
+    "close": "ビューアを閉じる",
+    "prev": "前の画像",
+    "next": "次の画像",
+    "thumb": "{n}枚目：{label}",
+    "hint": "← → 移動 · ESC 閉じる",
+    "hint_zoom": "← → 移動 · SPACE 拡大 · ESC 閉じる"
+  },
+  "Metadata": {
+    "title": "Ansen Wang - フルスタックエンジニア / AI Engineer",
+    "description": "Ansen Wang のポートフォリオ。フルスタック開発と AI エンジニアリングのプロジェクト、スキル、経歴、ブログ。"
+  },
+  "Links": {
+    "github": "GitHub",
+    "email": "メールを送る",
+    "resume": "履歴書"
   }
 }
