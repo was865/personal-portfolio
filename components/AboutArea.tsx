@@ -98,10 +98,12 @@ const AboutArea = ({
       <div className="flex justify-center flex-col items-center w-full">
         {/* グリッドは幅が分かってから描く。それまでの間も高さを確保しておかないと、
             下のセクションが一度上に詰まってから押し下げられる。
-            値は config/layout.ts の行数 ×（rowHeight + margin）+ margin。 */}
+            値は config/layout.ts の行数 ×（rowHeight + margin）+ margin。
+            996px は rem で書く。px だと Tailwind が md（rem）より前に並べてしまい、
+            PC でも md の高さが勝って下に 800px の空白ができる。 */}
         <div
           ref={gridRef}
-          className="min-h-[1365px] md:min-h-[1665px] min-[996px]:min-h-[840px]"
+          className="min-h-[1365px] md:min-h-[1665px] min-[62.25rem]:min-h-[840px]"
           style={{ width: width ? maxWidth : "100%", maxWidth: "100%" }}
         >
           {width !== undefined && (

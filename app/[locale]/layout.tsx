@@ -11,6 +11,9 @@ import { NextIntlClientProvider, useMessages } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { MotionConfig } from "motion/react"
 import WidgetWrapper from "@/components/WidgetWrapper"
+import Ask from "@/components/ask/Ask"
+import { AskButton } from "@/components/ask/AskTrigger"
+import { siteUrl } from "@/config/site"
 import { 
   fontOleoScript, 
   fontInter, 
@@ -18,11 +21,6 @@ import {
   fontNotoSansJP, 
   fontNotoSansSC, 
 } from "@/config/fonts";
-
-/** 共有カードの画像 URL などを絶対 URL にするための基点。 */
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000"
 
 export async function generateMetadata({
   params,
@@ -43,9 +41,8 @@ export async function generateMetadata({
       siteName: "Ansen Wang",
       title,
       description,
-      images: ["/profile-512x512.png"],
     },
-    twitter: { card: "summary" },
+    twitter: { card: "summary_large_image" },
     manifest: "/manifest.json",
     applicationName: "Ansen Portfolio",
     icons: {
@@ -131,9 +128,12 @@ export default function LocaleLayout(
               </div>
               <Footer />
               <WidgetWrapper>
+                <AskButton />
                 <ThemeSwitch />
                 <LanguageSwitch />
               </WidgetWrapper>
+              {/* 鍵が無ければ、原文の引用だけで答える。 */}
+              <Ask ai={Boolean(process.env.ANTHROPIC_API_KEY)} />
             </ActionSectionContextProvider>
           </ThemeContextProvider>
           </MotionConfig>

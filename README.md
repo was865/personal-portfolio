@@ -1,7 +1,7 @@
 ## Portfolio Project
 
 Welcome to my portfolio project! This repository features my personal portfolio website.
-Built using Next.js 15 and tailwind v4. The website features a blog powered by the Notion API, serving as the CMS. The design is inspired by inspired by [ByteGrad](https://www.youtube.com/watch?v=sUKptmUVIBM&t=21888s), focusing on simplicity and user-friendly interfaces.
+Built using Next.js 16 and tailwind v4. The website features a blog powered by the Notion API, serving as the CMS. The design is inspired by inspired by [ByteGrad](https://www.youtube.com/watch?v=sUKptmUVIBM&t=21888s), focusing on simplicity and user-friendly interfaces.
 
 <img width="804" alt="image" src="./public/readme.png">
 <img width="804" alt="image" src="./public/readme-2.png">
@@ -18,6 +18,16 @@ Built using Next.js 15 and tailwind v4. The website features a blog powered by t
 - UX Enhancements: Added animations, and arrow indicators for a more engaging experience.
 - Multilingual Support: Added japanese language options using i18nNext.
 
+
+## このサイトに聞く（AI）
+
+訪問者の質問に、サイトに書いてある内容だけから AI（Claude）が答え、根拠の文へのリンクを付ける。
+
+1. Claude Console でこのサイト専用のワークスペースと API キーを作り、利用上限を設定する（公開の入口なので必ず）
+2. Vercel の環境変数に `ANTHROPIC_API_KEY` を入れて再デプロイする
+3. 任意: `ASK_MODEL` でモデルを変えられる（既定は `claude-opus-5-6`）
+
+キーが無いとき、API が失敗したとき、同じ相手からの質問が続いたときは、AI を使わずサイトの原文を引用して答える。
 
 ## ブログ（Notion）
 

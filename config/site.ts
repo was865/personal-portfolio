@@ -1,3 +1,8 @@
+/** 共有カードや sitemap で使う絶対 URL の基点。 */
+export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {

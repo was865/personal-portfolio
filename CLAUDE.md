@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Package manager: **pnpm** (see `pnpm-lock.yaml`).
 
 - `pnpm dev` — start Next.js dev server (Turbopack is the default in Next.js 16)
-- `pnpm build` — production build, runs with `--webpack` because `next-pwa` injects a webpack config (Turbopack would reject it). Required to exercise service worker generation; PWA is disabled in dev.
+- `pnpm build` — production build (Turbopack)
 - `pnpm start` — serve the production build
 - `pnpm lint` — ESLint flat config via `eslint .` (`next lint` was removed in Next.js 16)
 
@@ -20,6 +20,8 @@ There is no test suite configured in this repo.
 - `NOTION_BLOG_DATA_SOURCE_ID` — data source ID of that database.
 - `NOTION_WEBHOOK_VERIFICATION_TOKEN` — optional; enables `/api/revalidate` for Notion webhooks.
 - `NOTION_API_BASE_URL` — optional; points the client at a mock server for local testing.
+- `ANTHROPIC_API_KEY` — optional; enables AI answers in "Ask this site". Without it the dialog only quotes the site. Static pages read it at build time, so redeploy after changing it.
+- `ASK_MODEL` — optional; defaults to `claude-opus-5-6`.
 
 Blog routes throw at request time if the first two are missing (see [lib/notion/client.ts](lib/notion/client.ts)).
 
@@ -47,6 +49,15 @@ The blog reads a Notion **database** ("Blog Posts") through the **official API**
 - Caching: the list is ISR (`revalidate = 60`), posts `revalidate = 300`; [app/api/revalidate/route.ts](app/api/revalidate/route.ts) handles signed Notion webhooks to purge immediately. Pages call `setRequestLocale` so next-intl doesn't read headers (which would make them dynamic).
 - Post URLs are `/{locale}/blog/{notionPageId}`; links between posts inside Notion are rewritten to these, links to non-public Notion pages are dropped.
 
+### Ask this site
+
+A dialog (`/`, ⌘K, the hero bar, the floating button) that answers visitors' questions from site content only.
+
+- [lib/ask/documents.ts](lib/ask/documents.ts) builds the documents from `lib/data.ts`, the messages and the blog list. New site content must be added here or it can't be answered.
+- [app/api/ask/route.ts](app/api/ask/route.ts) sends them to Claude as custom-content documents with citations, one sentence per block, so every citation is a whole sentence the page can highlight ([lib/ask/highlight.ts](lib/ask/highlight.ts)). The documents come before the first question and carry the cache breakpoint; keep anything that varies per request after them. It streams NDJSON (`ChatEvent` in [lib/ask/chat.ts](lib/ask/chat.ts)).
+- [lib/ask/engine.ts](lib/ask/engine.ts) is the in-browser search that quotes sentences without a model. It is used when there is no API key, and when the API fails or the visitor is rate limited.
+- The endpoint is public. The rate limit in [lib/ask/rate-limit.ts](lib/ask/rate-limit.ts) is per server instance only; the real ceiling is the spend limit in the Claude Console. Questions are not logged.
+
 ### Server vs client boundaries
 
 - [lib/utils-server.ts](lib/utils-server.ts) is server-only (uses `fs`). It reads `public/images/photos/` at request time for `getRandomPhotos`. Do not import this from client components.
@@ -63,5 +74,5 @@ The blog reads a Notion **database** ("Blog Posts") through the **official API**
 
 - Path alias `@/*` maps to the repo root (see [tsconfig.json](tsconfig.json)).
 - Tailwind v4 is configured via `@tailwindcss/postcss` in [postcss.config.js](postcss.config.js) and `app/globals.css` — there is **no `tailwind.config.ts`** despite what `components.json` implies.
-- PWA is wired through `next-pwa` in [next.config.js](next.config.js); the service worker is only emitted on `next build`. The manifest is referenced from `metadata.manifest` in the locale layout.
+- There is no service worker any more. `public/sw.js` is a kill switch that clears the caches and unregisters the old `next-pwa` worker (it precached ~59 MB per visitor); keep it until old visitors have come back. The manifest is still referenced from `metadata.manifest` in the locale layout.
 - `react-icon-cloud`, `gsap`, `motion`, and `react-grid-layout` are all in use — prefer extending existing animation/layout patterns rather than adding another library.

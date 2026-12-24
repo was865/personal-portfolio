@@ -1,5 +1,6 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { verifyWebhookSignature } from "@notionhq/client";
+import { POSTS_TAG } from "@/lib/notion/latest";
 
 /**
  * Notion の Webhook を受けて、ブログの ISR キャッシュを捨てる。
@@ -46,6 +47,8 @@ export async function POST(request: Request) {
   // どの記事が変わったかは見ずに、ブログ配下をまとめて作り直す。
   // 記事数が少ないうちはこれで十分で、取りこぼしも起きない。
   revalidatePath("/[locale]/blog", "layout");
+  // トップの「最近の記事」と「このサイトに聞く」の索引。
+  revalidateTag(POSTS_TAG, { expire: 0 });
   console.info(`[notion-webhook] revalidated blog for ${payload.type ?? "unknown event"}`);
 
   return Response.json({ ok: true });
