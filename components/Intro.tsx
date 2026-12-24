@@ -6,7 +6,6 @@ import { FaGithubSquare, FaEnvelope } from "react-icons/fa"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { useSectionInView } from "@/lib/hooks"
-import { projectsData } from "@/lib/data"
 import { TypeAnimation } from "react-type-animation"
 import useSound from "use-sound"
 import { fontSourceCodePro } from "@/config/fonts"
@@ -15,6 +14,7 @@ import DecryptedText from "@/components/reactbits/DecryptedText"
 import { MdVerified } from "react-icons/md"
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { siteConfig } from "@/config/site"
+import { AskBar } from "@/components/ask/AskTrigger"
 
 /**
  * ヒーローの操作ボタン。高さを 44px で揃え、指で押せる大きさを確保する。
@@ -203,7 +203,7 @@ export default function Intro() {
 
         <Link
           className={`${PILL_PRIMARY} px-4 text-sm sm:px-5 font-semibold`}
-          href={`/${activeLocale}/projects/${projectsData[0].slug}`}
+          href="#projects"
         >
           {t("view_projects")}
         </Link>
@@ -245,6 +245,10 @@ export default function Intro() {
           {t("blog")}
         </Link>
       </motion.div>
+
+      <div className="mt-8 px-4">
+        <AskBar />
+      </div>
     </section>
   )
 }

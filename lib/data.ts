@@ -82,7 +82,7 @@ export const experiencesData = [
         title: "Sunborn Corporation",
         location: "Software Engineer",
         description:
-            "Working on various projects including development of consolidated accounting systems for major trading companies. Responsible for detailed design, development, testing, and production operations. Technical stack includes TypeScript, Python, SQL, React, Django, AWS, DBT, Power BI, and Snowflake databases. Successfully improved code maintainability through readable SQL and thorough DBT execution verification.",
+            "Working on various projects including development of consolidated accounting systems for major trading companies. Responsible for detailed design, development, testing, and production operations. Technical stack includes TypeScript, Python, SQL, React, Django, AWS, dbt, Power BI, and Snowflake databases. Successfully improved code maintainability through readable SQL and thorough dbt execution verification.",
         icon: React.createElement(FaCode),
         date: "2023 Jan - 2026 Jul",
     },
@@ -131,7 +131,7 @@ export const experiencesDataZn = [
     {
         "title": "株式会社Sunborn",
         "location": "软件工程师",
-        "description": "负责多个项目，包括为大型贸易公司开发合并会计系统。担任详细设计、开发、测试和生产运营职责。技术栈包括TypeScript、Python、SQL、React、Django、AWS、DBT、Power BI和Snowflake数据库。通过编写可读性强的SQL和彻底的DBT执行效果验证，成功提高了代码的可维护性。",
+        "description": "负责多个项目，包括为大型贸易公司开发合并会计系统。担任详细设计、开发、测试和生产运营职责。技术栈包括TypeScript、Python、SQL、React、Django、AWS、dbt、Power BI和Snowflake数据库。通过编写可读性强的SQL和彻底的dbt执行效果验证，成功提高了代码的可维护性。",
         icon: React.createElement(FaCode),
         "date": "2023年1月 - 2026年7月"
     },
@@ -176,7 +176,7 @@ export const experiencesDataJa = [
     {
         "title": "株式会社Sunborn",
         "location": "ソフトウェアエンジニア",
-        "description": "大手商社向けの連結会計システム開発など複数のプロジェクトを担当。詳細設計、開発、テスト、本番運用の責任者として活躍。技術スタックはTypeScript、Python、SQL、React、Django、AWS、DBT、Power BI、Snowflakeデータベースなど。",
+        "description": "大手商社向けの連結会計システム開発など複数のプロジェクトを担当。詳細設計、開発、テスト、本番運用の責任者として活躍。技術スタックはTypeScript、Python、SQL、React、Django、AWS、dbt、Power BI、Snowflakeデータベースなど。",
         "icon": React.createElement(FaCode),
         "date": "2023年1月 - 2026年7月"
     },

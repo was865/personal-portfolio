@@ -1,76 +1,48 @@
-// "use client"
-// import React from "react"
-// import SectionHeading from "./SectionHeading"
-// import { motion } from "motion/react"
-// import { useSectionInView } from "@/lib/hooks"
-// import toast, { Toaster } from "react-hot-toast"
-// import SubmitBtn from "./SubmitBtn"
+"use client"
 
-// export default function Contact() {
-//   // const { ref } = useSectionInView("Contact")
-//   return (
-//     <motion.section
-//       id="contact"
-//       // ref={ref}
-//       className="mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
-//       initial={{
-//         opacity: 0,
-//       }}
-//       whileInView={{
-//         opacity: 1,
-//       }}
-//       transition={{
-//         duration: 1,
-//       }}
-//       viewport={{
-//         once: true,
-//       }}
-//     >
-//       <SectionHeading>Contact Me</SectionHeading>
-//       <p className="text-gray-700 -mt-6 dark:text-white/80">
-//         Please contact me directly at{" "}
-//         <a className="underline" href="mailto:joyyujiepeng@gmail.com">
-//           joyyujiepeng@gmail.com
-//         </a>{" "}
-//         or through this form.
-//       </p>
-//       <Toaster />
-//       <form
-//         className="mt-10 flex flex-col dark:text-black"
-//         action={async (formData) => {
-//           const { data, error } = await sendEmail(formData)
-//           if (error) {
-//             toast.error(error)
-//             return
-//           }
-//           toast.success("Email sent successfully!")
-//         }}
-//       >
-//         <input
-//           className="h-14 px-4 rounded-lg border dark:bg-white dark:bg-opacity-90 dark:focus:bg-opacity-100 transition-all outline-hidden"
-//           name="senderEmail"
-//           type="email"
-//           required
-//           maxLength={500}
-//           placeholder="Your email"
-//         />
+import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
+import SectionHeading from "@/components/SectionHeading"
+import { siteConfig } from "@/config/site"
 
-//         <input
-//           className="h-14 border-t border-x mt-3 px-4 rounded-tl-lg rounded-tr-lg  dark:bg-white dark:bg-opacity-90 dark:focus:bg-opacity-100 transition-all outline-hidden "
-//           name="subject"
-//           maxLength={500}
-//           placeholder="Subject (optional)"
-//         />
-//         <textarea
-//           className=" h-52 border-b border-x  p-4 rounded-bl-lg rounded-br-lg  dark:bg-white dark:bg-opacity-90 dark:focus:bg-opacity-100  transition-all outline-hidden max-h-[20rem] resize-none"
-//           name="message"
-//           placeholder="Your message"
-//           required
-//           maxLength={5000}
-//         />
+const button =
+  "inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold transition" +
+  " focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a]"
 
-//         <SubmitBtn className="mt-5" />
-//       </form>
-//     </motion.section>
-//   )
-// }
+/** ページの終わり。最後まで読んだ人の次の一歩を置く。 */
+export default function Contact() {
+  const t = useTranslations("Contact")
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const address = siteConfig.links.email.replace(/^mailto:/, "")
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(address)
+    } catch {
+      // 権限が無いときは、メールソフトを開くほうへ回す。
+      window.location.href = siteConfig.links.email
+      return
+    }
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <section id="contact" className="mb-28 w-full max-w-[40rem] scroll-mt-28 px-4 text-center">
+      <SectionHeading>{t("title")}</SectionHeading>
+      <p className="text-balance leading-relaxed text-gray-700 dark:text-white/70">{t("body")}</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={siteConfig.links.email} className={`${button} bg-gray-900 text-white hover:bg-black dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200`}>
+          {t("email")}
+        </a>
+        {/* メールソフトを使っていない人のため。 */}
+        <button type="button" onClick={copy} className={`${button} border border-black/15 hover:border-[#e9882a] dark:border-white/20`}>
+          <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
+        </button>
+      </div>
+    </section>
+  )
+}

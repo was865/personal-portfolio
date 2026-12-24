@@ -14,7 +14,6 @@ export const fontOleoScript = Oleo_Script({
 });
 
 export const fontInter = Inter({
-  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-inter",
 });
@@ -25,9 +24,9 @@ export const fontSourceCodePro = Source_Code_Pro({
   variable: "--font-source-code-pro",
 });
 
+// 可変フォントで読む。太さごとに分けると、CJK は @font-face だけで 3 倍になる。
 // 日本語フォント
 export const fontNotoSansJP = Noto_Sans_JP({
-  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-noto-sans-jp",
   preload: false, // 必要に応じてロード
@@ -35,7 +34,6 @@ export const fontNotoSansJP = Noto_Sans_JP({
 
 // 簡体字中国語フォント
 export const fontNotoSansSC = Noto_Sans_SC({
-  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-noto-sans-sc",
   preload: false, // 必要に応じてロード

@@ -310,6 +310,12 @@
   display: none;
 }
 
+/* 「このサイトに聞く」の出典から来たとき、根拠の文に付ける印。 */
+::highlight(ask-citation) {
+  background-color: #ffd9ad;
+  color: #14181b;
+}
+
 /* テーマ切り替えの円形の広がり（context/theme-context.tsx）。
    既定のクロスフェードを切り、新しい画面を上に重ねて clip-path で開く。 */
 html[data-theme-transition]::view-transition-old(root),
