@@ -310,6 +310,14 @@
   display: none;
 }
 
+/* テーマ切り替えの円形の広がり（context/theme-context.tsx）。
+   既定のクロスフェードを切り、新しい画面を上に重ねて clip-path で開く。 */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 .react-grid-item.react-grid-placeholder {
   background: gray;
   transition-duration: 300ms;

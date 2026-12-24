@@ -54,25 +54,13 @@ export default function Error({
           </FuzzyText>
         </div>
 
-        {/* <div className="mt-10">
-          <button 
-            onClick={() => reset()} 
-            className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-red-500 to-pink-500 p-0.5 text-sm font-medium text-gray-900 hover:text-white focus:outline-none focus:ring-4 focus:ring-red-300 group-hover:from-red-500 group-hover:to-pink-500"
-          >
-            <span className="relative rounded-md bg-transparent px-5 py-2.5 transition-all duration-75 ease-in">
-              <FuzzyText 
-                baseIntensity={0.1} 
-                hoverIntensity={0.4} 
-                enableHover={true}
-                fontSize="1.2rem"
-                fontWeight={600}
-                color="#ffffff"
-              >
-                Try again
-              </FuzzyText>
-            </span>
-          </button>
-        </div> */}
+        <button
+          type="button"
+          onClick={() => reset()}
+          className="mt-10 inline-flex h-11 cursor-pointer items-center rounded-full bg-[#e9882a] px-5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Try again
+        </button>
       </div>
 
       {error.digest && (

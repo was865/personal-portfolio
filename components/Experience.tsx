@@ -1,116 +1,107 @@
 "use client"
 
-import React from "react"
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component"
-import "react-vertical-timeline-component/style.min.css"
+import { useRef } from "react"
+import { useInView } from "motion/react"
+import { useLocale, useTranslations } from "next-intl"
 import {
   experiencesData,
   experiencesDataZn as experiencesDataZh,
   experiencesDataJa,
 } from "@/lib/data"
+import { useSectionInView } from "@/lib/hooks"
+import { cn } from "@/lib/utils"
 import SectionHeading from "./SectionHeading"
-import { motion } from "motion/react"
-import { useTheme } from "@/context/theme-context"
-import { ExperienceLabel } from "./ExperienceLabel"
-import { useLocale, useTranslations } from "next-intl"
 
-export default function Experience({ isMobile }: { isMobile: boolean }) {
-  const { theme } = useTheme()
-  const variants = {
-    // 左右から滑り込む動きは残す。ただし透明からは始めない
-    // （JS が動くまで経歴が全部消えている状態だった）。振り幅も抑える。
-    left: {
-      hidden: { x: -56 },
-      visible: { x: 0, transition: { duration: 0.5 } },
-    },
-    right: {
-      hidden: { x: 56 },
-      visible: { x: 0, transition: { duration: 0.5 } },
-    },
-  }
+type ExperienceItem = (typeof experiencesData)[number]
 
-  const activeLocale = useLocale()
-  const t = useTranslations("SectionName")
-
-  const experienceDataShown =
-    activeLocale == "zh" ? experiencesDataZh : activeLocale == "ja" ? experiencesDataJa : experiencesData
+/**
+ * 1 つのマークアップを CSS だけで 3 通りに見せる。
+ *   〜sm   : カード。アイコンはカードの左上、見出しの横。
+ *   sm〜lg : 左に 1 本の線、右にカード。
+ *   lg〜   : 中央の線から左右交互。
+ * 以前は User-Agent で出し分けていて、横向きのスマホや、幅を狭めた PC では
+ * アイコンが潰れたり、日付が細切れに折り返したりしていた。
+ */
+function TimelineItem({ item, onLeft }: { item: ExperienceItem; onLeft: boolean }) {
+  const ref = useRef<HTMLLIElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.3 })
 
   return (
-    <section className="sm:mb-40 relative mb-20 px-4">
-      <ExperienceLabel />
-      <SectionHeading>
-        {t("experiences")}
-      </SectionHeading>
-      {!isMobile ? (
-        <VerticalTimeline lineColor={theme == "light" ? "#e9e9ea" : "#3b3d4f"}>
-          {experienceDataShown.map((item, index) => (
-            <motion.div
-              key={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              variants={variants[index % 2 === 0 ? "right" : "left"]}
-              className="mb-20"
-            >
-              <VerticalTimelineElement
-                position={index % 2 === 0 ? "left" : "right"}
-                visible={true}
-                contentStyle={{
-                  background:
-                    theme === "light" ? "#f3f4f6" : "rgba(255, 255, 255, 0.05)",
-                  boxShadow: "none",
-                  border: "1px solid rgba(0, 0, 0, 0.05)",
-                  textAlign: "left",
-                  padding: "1.3rem 2rem",
-                }}
-                contentArrowStyle={{
-                  borderRight:
-                    theme === "light"
-                      ? "0.4rem solid #9ca3af"
-                      : "0.4rem solid rgba(255, 255, 255, 0.5)",
-                }}
-                date={item.date}
-                icon={<>{item.icon}</>}
-                iconStyle={{
-                  background:
-                    theme === "light" ? "white" : "rgba(255, 255, 255, 0.15)",
-                  fontSize: "1.5rem",
-                }}
-              >
-                <h3 className="font-bold capitalize">{item.title}</h3>
-                <p className="font-normal mt-0!">{item.location}</p>
-                <p className="mt-1! font-normal! text-gray-700 dark:text-white/75">
-                  {item.description}
-                </p>
-              </VerticalTimelineElement>
-            </motion.div>
-          ))}
-        </VerticalTimeline>
-      ) : (
-        <div className="flex flex-col gap-6">
-          {experienceDataShown.map((item, index) => (
-            <div
-              key={index}
-              className={`flex dark:bg-slate-800 dark:text-slate-100 bg-slate-100 border-1 border-opacity-80 rounded-lg p-6 pb-8 flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-8 `}
-            >
-              <div className="w-10 h-5 sm:w-24 sm:h-24 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
-                {item.icon}
-              </div>
-              {item.date}
-              <div className="flex flex-col gap-2">
-                <h3 className="font-bold capitalize">{item.title}</h3>
-                <p className="font-normal mt-0!">{item.location}</p>
-                <p className="mt-1! font-normal! text-gray-700 dark:text-white/75">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
+    <li ref={ref} className="relative sm:pl-16 lg:pl-0">
+      <span
+        aria-hidden
+        className={cn(
+          "absolute left-5 top-5 z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl",
+          "border border-black/10 bg-white text-gray-800",
+          // 不透明にする。透けると後ろの線がアイコンを貫いて見える。
+          "dark:border-white/15 dark:bg-[#22272b] dark:text-white/90",
+          "sm:left-0 lg:left-1/2 lg:h-14 lg:w-14 lg:-translate-x-1/2 lg:text-2xl",
+        )}
+      >
+        {item.icon}
+      </span>
+
+      <p
+        className={cn(
+          "absolute top-8 hidden text-sm font-medium tabular-nums text-gray-600 lg:block dark:text-white/65",
+          onLeft ? "left-[calc(50%+3rem)]" : "right-[calc(50%+3rem)]",
+        )}
+      >
+        {item.date}
+      </p>
+
+      <div
+        className={cn(
+          "rounded-2xl border border-black/5 bg-gray-100 p-5 text-left sm:p-6 dark:border-white/10 dark:bg-white/5",
+          "transition-[translate] duration-500 ease-out motion-reduce:transition-none lg:w-[calc(50%-3rem)]",
+          !onLeft && "lg:ml-auto",
+          // 左右から滑り込む動きは広い画面だけ。透明からは始めない。
+          !inView && (onLeft ? "lg:-translate-x-14" : "lg:translate-x-14"),
+        )}
+      >
+        <div className="flex min-h-11 flex-col justify-center pl-14 sm:min-h-0 sm:pl-0">
+          <p className="text-[13px] leading-snug tabular-nums text-gray-500 lg:hidden dark:text-white/55">
+            {item.date}
+          </p>
+          <h3 className="mt-0.5 font-bold leading-snug lg:mt-0">{item.title}</h3>
+          <p className="mt-0.5 text-sm leading-snug text-gray-700 dark:text-white/75">
+            {item.location}
+          </p>
         </div>
-      )}
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-gray-700 dark:text-white/75">
+          {item.description}
+        </p>
+      </div>
+    </li>
+  )
+}
+
+export default function Experience() {
+  const { ref } = useSectionInView("Experiences")
+  const locale = useLocale()
+  const t = useTranslations("SectionName")
+
+  const items =
+    locale === "zh" ? experiencesDataZh : locale === "ja" ? experiencesDataJa : experiencesData
+
+  return (
+    <section
+      ref={ref}
+      id="experience"
+      className="mb-20 w-full max-w-[70rem] scroll-mt-28 px-4 sm:mb-40"
+    >
+      <SectionHeading>{t("experiences")}</SectionHeading>
+      <ol
+        className={cn(
+          "relative flex flex-col gap-4 sm:gap-8 lg:gap-12",
+          "before:absolute before:inset-y-0 before:hidden before:w-0.5 before:bg-black/10 before:content-['']",
+          "sm:before:left-[1.3125rem] sm:before:block lg:before:left-[calc(50%-1px)] dark:before:bg-white/15",
+        )}
+      >
+        {items.map((item, index) => (
+          <TimelineItem key={index} item={item} onLeft={index % 2 === 0} />
+        ))}
+      </ol>
     </section>
   )
 }

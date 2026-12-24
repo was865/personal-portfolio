@@ -1,11 +1,21 @@
 "use client"
 
 import React, { createContext, useContext, useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 import useSound from "use-sound"
+
+// TypeScript の DOM 定義にまだ無い。
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (update: () => void) => {
+    ready: Promise<void>
+    finished: Promise<void>
+  }
+}
 
 type ThemeContextType = {
   theme: string
-  toggleTheme: () => void
+  /** origin は切り替えボタンの中心。そこから円形に広がる。 */
+  toggleTheme: (origin?: { x: number; y: number }) => void
 }
 
 type ThemeContextProviderProp = {
@@ -19,18 +29,48 @@ const ThemeContextProvider = ({ children }: ThemeContextProviderProp) => {
   const [playLight] = useSound("/sounds/light-on.mp3", { volume: 0.2 })
   const [playDark] = useSound("/sounds/light-off.mp3", { volume: 0.2 })
 
-  const toggleTheme = () => {
-    if (theme === "light") {
-      setTheme("dark")
-      playDark()
-      window.localStorage.setItem("theme", "dark")
-      document.documentElement.classList.add("dark")
-    } else {
-      setTheme("light")
-      playLight()
-      window.localStorage.setItem("theme", "light")
-      document.documentElement.classList.remove("dark")
+  const toggleTheme = (origin?: { x: number; y: number }) => {
+    const next = theme === "light" ? "dark" : "light"
+    if (next === "dark") playDark()
+    else playLight()
+    window.localStorage.setItem("theme", next)
+
+    const apply = () => {
+      flushSync(() => setTheme(next))
+      document.documentElement.classList.toggle("dark", next === "dark")
     }
+
+    // 非対応のブラウザと、動きを減らす設定では、そのまま切り替える。
+    const doc = document as DocumentWithViewTransition
+    if (
+      !origin ||
+      !doc.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply()
+      return
+    }
+
+    const radius = Math.hypot(
+      Math.max(origin.x, window.innerWidth - origin.x),
+      Math.max(origin.y, window.innerHeight - origin.y),
+    )
+    const root = document.documentElement
+    root.dataset.themeTransition = ""
+    const transition = doc.startViewTransition(apply)
+    transition.ready
+      .then(() => {
+        const at = `${origin.x}px ${origin.y}px`
+        root.animate(
+          { clipPath: [`circle(0px at ${at})`, `circle(${radius}px at ${at})`] },
+          { duration: 450, easing: "ease-out", pseudoElement: "::view-transition-new(root)" },
+        )
+      })
+      // 連打などで飛ばされたとき。テーマ自体は切り替わっている。
+      .catch(() => {})
+    transition.finished.finally(() => {
+      delete root.dataset.themeTransition
+    })
   }
 
   useEffect(() => {

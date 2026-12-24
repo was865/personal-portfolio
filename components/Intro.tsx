@@ -13,6 +13,7 @@ import { fontSourceCodePro } from "@/config/fonts"
 
 import DecryptedText from "@/components/reactbits/DecryptedText"
 import { MdVerified } from "react-icons/md"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { siteConfig } from "@/config/site"
 
 /**
@@ -22,7 +23,7 @@ import { siteConfig } from "@/config/site"
  */
 const PILL_BASE =
   "inline-flex h-11 items-center justify-center gap-2 rounded-full" +
-  " transition cursor-pointer focus:scale-[1.15] hover:scale-[1.15] active:scale-105"
+  " transition cursor-pointer focus-visible:scale-[1.15] hover:scale-[1.15] active:scale-105"
 
 const PILL =
   PILL_BASE +
@@ -35,8 +36,10 @@ const PILL_PRIMARY =
 export default function Intro() {
   const { ref } = useSectionInView("Home")
   const activeLocale = useLocale()
+  const reduceMotion = usePrefersReducedMotion()
   const t = useTranslations("IntroSection")
   const badge = useTranslations("OpenBadge")
+  const linkLan = useTranslations("Links")
   const [playHover] = useSound("/sounds/bubble.wav", { volume: 0.2 })
 
   return (
@@ -81,7 +84,14 @@ export default function Intro() {
               stiffness: 125,
             }}
           >
-            👋
+            {/* 登場のあと一度だけ手を振る。繰り返すと名前より目立つ。 */}
+            <motion.span
+              className="inline-block origin-[70%_70%]"
+              animate={{ rotate: [0, 16, -10, 16, -6, 10, 0] }}
+              transition={{ duration: 1.4, delay: 0.8, ease: "easeInOut" }}
+            >
+              👋
+            </motion.span>
           </motion.span>
         </div>
       </div>
@@ -108,6 +118,8 @@ export default function Intro() {
               parentClassName="block"
               useOriginalCharsOnly={true}
               speed={80}
+              // ホバーの無いスマホでも一度は見えるように、表示時にも回す。
+              animateOn="both"
             />
           </h1>
 
@@ -132,27 +144,34 @@ export default function Intro() {
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900" />
               </span>
             </Link>
-            <span className="mx-2 text-gray-400 dark:text-white/30">·</span>
+            {/* スマホの幅では職種が次の行に落ちるので、区切りの点は出さない
+                （行末に点だけ残っていた）。 */}
+            <span className="mx-2 hidden text-gray-400 sm:inline dark:text-white/30">·</span>
             {/* 幅を最長の文字列ぶん確保する。中央寄せの行で中身が伸び縮み
                 すると行全体が測り直され、手前にある資格の印まで左右に 75px
                 動いてしまう（押そうとすると逃げる）。等幅なので ch で足りる。
                 21ch = "Genshin Impact Player"。カーソル分を足して 22ch。 */}
             <span
-              className={`${fontSourceCodePro.className} inline-block min-w-[22ch] text-left align-baseline text-sm sm:text-base`}
+              className={`${fontSourceCodePro.className} block text-sm sm:inline-block sm:min-w-[22ch] sm:text-left sm:align-baseline sm:text-base`}
             >
-              <TypeAnimation
-                sequence={[
-                  "Genshin Impact Player",
-                  1000,
-                  "Full Stack Developer",
-                  1000,
-                  "Digital Nomad",
-                  1000,
-                ]}
-                wrapper="span"
-                speed={50}
-                repeat={Infinity}
-              />
+              {/* 無限に動き続けるので、動きを減らす設定では止めた文字を出す。 */}
+              {reduceMotion ? (
+                "Full Stack Developer"
+              ) : (
+                <TypeAnimation
+                  sequence={[
+                    "Genshin Impact Player",
+                    1000,
+                    "Full Stack Developer",
+                    1000,
+                    "Digital Nomad",
+                    1000,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                />
+              )}
             </span>
           </p>
 
@@ -163,7 +182,7 @@ export default function Intro() {
       </motion.div>
 
       <motion.div
-        className="flex flex-wrap items-center justify-center gap-3 px-4 text-lg font-medium"
+        className="flex flex-wrap items-center justify-center gap-2 px-4 text-lg sm:gap-3 font-medium"
         initial={{ y: 24 }}
         animate={{ y: 0 }}
         transition={{
@@ -183,15 +202,17 @@ export default function Intro() {
         </Link> */}
 
         <Link
-          className={`${PILL_PRIMARY} px-5 text-sm font-semibold`}
+          className={`${PILL_PRIMARY} px-4 text-sm sm:px-5 font-semibold`}
           href={`/${activeLocale}/projects/${projectsData[0].slug}`}
         >
           {t("view_projects")}
         </Link>
         <Link
           className={`${PILL} w-11 text-[1.35rem]`}
-          href="https://github.com/was865"
+          href={siteConfig.links.github}
           target="_blank"
+          rel="noopener"
+          aria-label={linkLan("github")}
         >
           <FaGithubSquare />
         </Link>
@@ -204,8 +225,8 @@ export default function Intro() {
         </a> */}
         <Link
           className={`${PILL} w-11 text-[1.35rem]`}
-          href="mailto:wangansen865@gmail.com"
-          target="_blank"
+          href={siteConfig.links.email}
+          aria-label={linkLan("email")}
         >
           <FaEnvelope />
         </Link>

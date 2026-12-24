@@ -3,10 +3,11 @@
 import { useRef } from "react"
 import { projectsData } from "@/lib/data"
 import Image from "next/image"
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { motion, useScroll, useTransform } from "motion/react"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { fontSourceCodePro } from "@/config/fonts"
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { cn } from "@/lib/utils"
 
 type ProjectProps = (typeof projectsData)[number]
@@ -26,8 +27,10 @@ export default function Project({
   shots,
 }: ProjectProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["0 1", "1.33 1"] })
+  const reduceMotion = usePrefersReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["0 1", "0 0.65"] })
+  // カードの上端が画面の下から 1/3 に来たところで等倍にする。カードの高さを基準に
+  // すると、縦に長いスマホでは読んでいる間ずっと縮んだまま（字もにじむ）になる。
   // 拡大の演出は残す。半透明は外す（読む前からカードが褪せて見えていた）。
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1])
   const locale = useLocale()
@@ -37,6 +40,8 @@ export default function Project({
   const localizedDesc = locale === "zh" ? desc_zh : locale === "ja" ? desc_ja : description
   const sheet = shots.slice(0, SHEET_SIZE)
   const overflow = shots.length - sheet.length
+  // 枚数が少ないときは 2 列に割らず、元の比のまま大きく見せる。
+  const stacked = sheet.length <= 2
 
   return (
     <motion.div
@@ -88,17 +93,20 @@ export default function Project({
           </div>
 
           {/* 右：コンタクトシート（証拠の一覧） */}
-          <ul className="grid grid-cols-2 items-start gap-2 sm:self-center">
+          <ul className={cn("grid items-start gap-2 sm:self-center", !stacked && "grid-cols-2")}>
             {sheet.map((shot, i) => {
               const isLast = i === sheet.length - 1 && overflow > 0
               return (
                 <li key={i} className="relative overflow-hidden rounded-lg bg-black/5 dark:bg-black/30">
-                  <div className="relative aspect-[16/10]">
+                  <div
+                    className={cn("relative", !stacked && "aspect-[16/10]")}
+                    style={stacked ? { aspectRatio: shot.src.width / shot.src.height } : undefined}
+                  >
                     <Image
                       src={shot.src}
                       alt={locale === "zh" ? shot.caption.zh : locale === "ja" ? shot.caption.ja : shot.caption.en}
                       fill
-                      sizes="(max-width: 640px) 45vw, 260px"
+                      sizes={stacked ? "(max-width: 640px) 90vw, 400px" : "(max-width: 640px) 45vw, 260px"}
                       quality={70}
                       className="object-cover object-left-top transition duration-300 group-hover:scale-[1.03]"
                     />
@@ -112,7 +120,7 @@ export default function Project({
                         +{overflow}
                       </span>
                     )}
-                    {!isLast && (
+                    {!isLast && !stacked && (
                       <span
                         className={cn(
                           fontSourceCodePro.className,

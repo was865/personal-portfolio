@@ -12,7 +12,8 @@ interface DecryptedTextProps {
     className?: string
     encryptedClassName?: string
     parentClassName?: string
-    animateOn?: 'view' | 'hover'
+    /** both は、最初に見えたときに一度と、以降ホバーのたび。 */
+    animateOn?: 'view' | 'hover' | 'both'
     [key: string]: any
 }
 
@@ -160,7 +161,8 @@ export default function DecryptedText({
     ])
 
     useEffect(() => {
-        if (animateOn !== 'view') return
+        if (animateOn === 'hover') return
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
         const observerCallback = (entries: IntersectionObserverEntry[]) => {
             entries.forEach((entry) => {
@@ -189,7 +191,7 @@ export default function DecryptedText({
     }, [animateOn, hasAnimated])
 
     const hoverProps =
-        animateOn === 'hover'
+        animateOn !== 'view'
             ? {
                 onMouseEnter: () => setIsHovering(true),
                 onMouseLeave: () => setIsHovering(false),
@@ -206,7 +208,7 @@ export default function DecryptedText({
             {/* 読み上げ用の控え。select-none を付けないと、目に見える方と
                二重に選択され、コピーすると「名前名前」のように重複する。
                user-select は読み上げには影響しない。 */}
-            <span className="sr-only select-none">{displayText}</span>
+            <span className="sr-only select-none">{text}</span>
 
             <span aria-hidden="true">
                 {displayText.split('').map((char, index) => {

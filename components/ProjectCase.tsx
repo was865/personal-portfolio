@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
+import { FaGithub } from "react-icons/fa"
 import BackLink from "@/components/BackLink"
 import { projectsData } from "@/lib/data"
 import Lightbox, { type LightboxItem } from "@/components/Lightbox"
@@ -92,6 +93,18 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             </li>
           ))}
         </ul>
+
+        {"repoUrl" in project && project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 bg-white px-4 text-sm font-medium text-gray-800 transition hover:border-[#e9882a]/60 hover:text-[#e9882a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a] dark:border-white/10 dark:bg-white/10 dark:text-white/80 dark:hover:text-yellow"
+          >
+            <FaGithub aria-hidden />
+            {t("source")}
+          </a>
+        )}
       </header>
 
       {/* スクリーンショットだけでは「何を解いたのか」「結果どうだったか」が

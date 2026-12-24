@@ -1,7 +1,7 @@
 "use client";
 
 import { Responsive } from "react-grid-layout";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // import { AnimationSwitch } from "./animation-swith";
 // import MiniPic from "./mini-pic";
@@ -20,7 +20,6 @@ import IconCloud from "@/components/IconCloud";
 // import Actions from "@/components/actions";
 import { OpenBadge } from "@/components/OpenBadge";
 import { layouts, selectedCard } from "@/config/layout";
-import { icons } from "@/config/icons";
 import useWindowWidth from "@/hooks/use-window-width";
 import Paper from "@/components/Paper";
 import SectionHeading from "@/components/SectionHeading";
@@ -34,7 +33,8 @@ interface HomeProps {
   avatarUrl: string;
   dogUrl: string;
   actionImageUrl: string;
-  resumeUrl: string;
+  /** 履歴書の URL。未設定ならアイコンごと出さない。 */
+  resumeUrl?: string;
   webagentUrl: string;
   chatbotUrl: string;
   paperUrl: string;
@@ -59,17 +59,34 @@ const AboutArea = ({
   const aboutLan = useTranslations("AboutSection");
   const { ref } = useSectionInView("About");
 
-  if (!width) {
-    return null;
-  }
+  // 指でなぞったときは、必ずページのスクロールにする。
+  // react-draggable は各タイルの touchstart を、アイコン球（TagCanvas）は canvas の
+  // touchstart / touchmove を preventDefault し、その上から始めたスクロールを
+  // 止めてしまう。画面幅では判定できない（iPad や横向きのスマホも指で触る）ので、
+  // タッチだけを手前で止める。マウスでの並べ替えには影響しない。
+  // React の onTouchStartCapture では止められない相手（ネイティブの
+  // リスナー）なので、自分もネイティブで受ける。
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => e.stopPropagation();
+    const options = { capture: true, passive: true };
+    el.addEventListener("touchstart", stop, options);
+    el.addEventListener("touchmove", stop, options);
+    return () => {
+      el.removeEventListener("touchstart", stop, options);
+      el.removeEventListener("touchmove", stop, options);
+    };
+  }, []);
 
   // 画面幅に基づいて最大幅を計算
-  const maxWidth = Math.min(width, 1200);
+  const maxWidth = Math.min(width ?? 0, 1200);
 
   return (
     <motion.section
       ref={ref}
-      className="mb-50 text-start leading-8 sm:mb-40 scroll-mt-28"
+      className="mb-28 w-full text-start leading-8 sm:mb-40 scroll-mt-28"
       // 動きは残すが、透明からは始めない。静止状態＝読める状態にする。
       initial={{ y: 24 }}
       animate={{ y: 0 }}
@@ -79,7 +96,15 @@ const AboutArea = ({
       <SectionHeading>{sectionLan("about")}</SectionHeading>
 
       <div className="flex justify-center flex-col items-center w-full">
-        <div style={{ width: maxWidth, maxWidth: '100%' }}>
+        {/* グリッドは幅が分かってから描く。それまでの間も高さを確保しておかないと、
+            下のセクションが一度上に詰まってから押し下げられる。
+            値は config/layout.ts の行数 ×（rowHeight + margin）+ margin。 */}
+        <div
+          ref={gridRef}
+          className="min-h-[1365px] md:min-h-[1665px] min-[996px]:min-h-[840px]"
+          style={{ width: width ? maxWidth : "100%", maxWidth: "100%" }}
+        >
+          {width !== undefined && (
           <Responsive
             breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
             className="layout w-full h-full"
@@ -184,13 +209,13 @@ const AboutArea = ({
             <div
               key="iconCloud"
               className={cn(
-                "bg-white dark:bg-[#0f1217] border-2 border-transparent dark:border-gray-700 cursor-grab active:cursor-grabbing rounded-[2rem] flex justify-center items-center relative overflow-hidden p-10 md:p-8 z-[1]",
+                "bg-white dark:bg-[#0f1217] border-2 border-transparent dark:border-gray-700 cursor-grab active:cursor-grabbing rounded-[2rem] flex justify-center items-center relative overflow-hidden p-3 md:p-6 z-[1]",
                 selectedCard[tabSelected]["iconCloud"]
                   ? "opacity-100"
                   : "opacity-50"
               )}
             >
-              <IconCloud iconSlugs={icons} />
+              <IconCloud />
             </div>
             {/* <div
               key="webAgent"
@@ -236,6 +261,7 @@ const AboutArea = ({
               <Actions photoUrl={actionImageUrl} />
             </div> */}
           </Responsive>
+          )}
         </div>
       </div>
     </motion.section>

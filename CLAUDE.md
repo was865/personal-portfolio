@@ -49,9 +49,15 @@ The blog reads a Notion **database** ("Blog Posts") through the **official API**
 
 ### Server vs client boundaries
 
-- [lib/utils-server.ts](lib/utils-server.ts) is server-only (uses `fs`, `next/headers`). It reads `public/images/photos/` at request time for `getRandomPhotos` and parses the UA for `isMobileDevice`. Do not import this from client components.
-- Section-scroll state lives in [context/action-section-context.tsx](context/action-section-context.tsx); theme state in [context/theme-context.tsx](context/theme-context.tsx) (also uses `next-themes` elsewhere). Both providers wrap the tree in the locale layout.
+- [lib/utils-server.ts](lib/utils-server.ts) is server-only (uses `fs`). It reads `public/images/photos/` at request time for `getRandomPhotos`. Do not import this from client components.
+- Section-scroll state lives in [context/action-section-context.tsx](context/action-section-context.tsx); theme state in [context/theme-context.tsx](context/theme-context.tsx) (an inline script in the locale layout applies the `dark` class before first paint). Both providers wrap the tree in the locale layout.
 - The home page ([app/[locale]/page.tsx](app/[locale]/page.tsx)) is a Server Component that hydrates `AboutArea` with a server-picked random photo set — images are selected per request, not per client.
+
+### Touch behaviour
+
+- A vertical swipe must always scroll the page. `AboutArea` stops `touchstart`/`touchmove` in the capture phase on the grid wrapper, because `react-draggable` and TagCanvas both `preventDefault` them. Tiles can only be rearranged with a mouse; don't gate this on viewport width (iPads and landscape phones are touch too).
+- Draggable content inside a tile must drag horizontally (`drag="x"`), so the browser keeps vertical panning.
+- Don't switch layouts by User-Agent; use CSS breakpoints.
 
 ### Other conventions
 

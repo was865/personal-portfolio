@@ -40,6 +40,8 @@ import employee_manager_dashboard from "@/public/images/projects/employee-manage
 import employee_manager_leave from "@/public/images/projects/employee-manager-leave.webp";
 import employee_manager_responsive from "@/public/images/projects/employee-manager-responsive.webp";
 import employee_manager_schedule from "@/public/images/projects/employee-manager-schedule.webp";
+import usage_band_dark from "@/public/images/projects/usage-band-dark.webp";
+import usage_band_light from "@/public/images/projects/usage-band-light.webp";
 import gemini from "@/public/ai-images/gemini.jpg";
 import midjourney from "@/public/ai-images/midjourney.jpg";
 import dalle from "@/public/ai-images/dalle.jpg";
@@ -383,6 +385,52 @@ export const projectsData = [
         "demoUrl": "#"
     },
     {
+        "slug": "usage-band",
+        // 内容は公開リポジトリ was865/usage-band の README から。
+        // role と result は本人しか書けないので空のまま。
+        "caseStudy": {
+            "problem": {
+                "zh": "用 Claude Code 时，上下文占用、缓存是否还热、限额剩多少、花了多少钱，这些信息不在眼前。",
+                "ja": "Claude Code を使っている間、コンテキストの残り、キャッシュが温かいか、利用上限、費用がひと目では分からない。",
+                "en": "While working in Claude Code, context usage, cache warmth, rate limits and cost are not visible at a glance."
+            },
+            "decisions": {
+                "zh": "全部收进输入框上方的一行 SVG。60% 起变黄，85% 起变红。只读取 Claude Code 自身的会话数据，不额外请求 API，也不消耗 token。缓存的真实过期时间拿不到，所以倒计时明确标为估算，有效期可配置。",
+                "ja": "すべてを入力欄の上の 1 行の SVG にまとめ、60% で黄、85% で赤に変える。Claude Code 自身のセッション情報だけを読むので、追加の API 呼び出しもトークン消費もない。キャッシュの正確な期限は取得できないため、カウントダウンは推定と明記し、有効時間を設定できるようにした。",
+                "en": "Everything sits in one SVG row above the prompt, turning amber from 60% and red from 85%. It reads only Claude Code's own session data, so it makes no extra API calls and costs no tokens. The cache's real expiry is not exposed, so the countdown is documented as an estimate with a configurable lifetime."
+            },
+            "role": { "zh": "", "ja": "", "en": "" },
+            "result": { "zh": "", "ja": "", "en": "" }
+        },
+        "title": "usage-band: session usage at a glance in Claude Code",
+        "title_zh": "usage-band：在 Claude Code 里一眼看清会话用量",
+        "title_ja": "usage-band：Claude Code の利用状況をひと目で",
+        "description": "A Claude Code mod that puts context usage, prompt cache hit rate and countdown, rate limits and session cost in one band above the prompt. It follows light and dark mode and respects reduced motion.",
+        "desc_zh": "Claude Code 扩展，把上下文占用、提示缓存命中率与倒计时、限额和会话费用集中显示在输入框上方的一行里。跟随深浅色模式，并尊重“减弱动态效果”设置。",
+        "desc_ja": "コンテキスト使用量、プロンプトキャッシュのヒット率と残り時間、利用上限、セッション費用を、入力欄の上の 1 行に表示する Claude Code 拡張。ライト／ダークに追従し、視差効果を減らす設定にも対応。",
+        "tags": ["Claude Code", "Plugin", "TypeScript", "SVG"],
+        "shots": [
+            {
+                src: usage_band_dark,
+                caption: {
+                    en: "Dark mode: normal, near the limits, and a 1M context window",
+                    ja: "ダークモード：通常時、上限間近、1M コンテキスト",
+                    zh: "深色模式：正常、接近限额、1M 上下文窗口",
+                },
+            },
+            {
+                src: usage_band_light,
+                caption: {
+                    en: "The same three states in light mode",
+                    ja: "同じ 3 つの状態のライトモード表示",
+                    zh: "同样三种状态的浅色模式",
+                },
+            },
+        ] satisfies ProjectShot[],
+        "repoUrl": "https://github.com/was865/usage-band",
+        "demoUrl": "#"
+    },
+    {
         "slug": "contract-analyzer",
         // 事例の骨格。問題と判断は既存の説明文から要約したもの。
         // role と result は本人しか書けないので空のまま。空欄は描画しない。
@@ -470,7 +518,7 @@ export const projectsData = [
                             "en": ""
                   }
         },
-        "title": "Employee Management System: Manage employees with Goolge Calendar API",
+        "title": "Employee Management System: Manage employees with Google Calendar API",
         "title_zh": "员工管理系统：使用Google Calendar API实时查看管理员工的日程与目前状态",
         "title_ja": "従業員管理システム：Google Calendar APIによる従業員の日程と状態をリアルタイムで確認",
         "description": "This is a project that manages employees with Google Calendar API. It is a web application that allows users to manage employees with Google Calendar API and check the schedule and status of employees in real time.",
@@ -711,7 +759,7 @@ export const skillsDataWithIcons = [
   },
   {
     id: "dbt",
-    name: "DBT",
+    name: "dbt",
     icon: React.createElement(SiDbt, { className: "text-xl" }),
     desc: {
       zh: "数据仓库",

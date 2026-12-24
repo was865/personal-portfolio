@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { use } from "react";
 import Header from "@/components/Header"
 import ThemeContextProvider from "@/context/theme-context"
@@ -7,7 +8,7 @@ import ThemeSwitch from "@/components/ThemeTwich"
 // import { usePathname } from "next/navigation"
 import LanguageSwitch from "@/components/LanguageSwitch"
 import { NextIntlClientProvider, useMessages } from "next-intl"
-import { setRequestLocale } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { MotionConfig } from "motion/react"
 import WidgetWrapper from "@/components/WidgetWrapper"
 import { 
@@ -18,24 +19,53 @@ import {
   fontNotoSansSC, 
 } from "@/config/fonts";
 
-export const metadata = {
-  title: 'Ansen Wang - Portfolio',
-  description: "Ansen Wang's portfolio site",
-  manifest: '/manifest.json',
-  applicationName: 'Ansen Portfolio',
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/profile-512x512.png',
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Ansen Portfolio',
-  },
-  other: {
-    'mobile-web-app-capable': 'yes',
-  },
-};
+/** 共有カードの画像 URL などを絶対 URL にするための基点。 */
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "Metadata" })
+  const title = t("title")
+  const description = t("description")
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: "Ansen Wang",
+      title,
+      description,
+      images: ["/profile-512x512.png"],
+    },
+    twitter: { card: "summary" },
+    manifest: "/manifest.json",
+    applicationName: "Ansen Portfolio",
+    icons: {
+      icon: "/favicon.ico",
+      apple: "/profile-512x512.png",
+    },
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "black-translucent",
+      title: "Ansen Portfolio",
+    },
+    other: {
+      "mobile-web-app-capable": "yes",
+    },
+  }
+}
+
+/** 最初の描画より前にテーマを当てる。React を待つと、ダークの人には毎回一瞬白く光る。 */
+const themeScript =
+  'try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}'
 
 export const viewport = {
   themeColor: '#000000',
@@ -87,6 +117,7 @@ export default function LocaleLayout(
       <body
         className="bg-[#f6f2f2] text-gray-950 relative dark:bg-[#0b0f11] dark:text-gray-50 dark:text-opacity-90"
       >
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* 背景の淡い光は body の background-image（app/globals.css）にある。
             以前はここに blur を掛けた div を 2 枚置いていたが、iPad Safari で
             合成レイヤの下に潜ると描かれず、四角い抜けになっていた。 */}
