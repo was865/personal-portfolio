@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react"
 import { flushSync } from "react-dom"
-import useSound from "use-sound"
+import { useLazySound } from "@/hooks/use-lazy-sound"
 
 // TypeScript の DOM 定義にまだ無い。
 type DocumentWithViewTransition = Document & {
@@ -26,8 +26,8 @@ const ThemeContext = createContext<ThemeContextType | null>(null)
 
 const ThemeContextProvider = ({ children }: ThemeContextProviderProp) => {
   const [theme, setTheme] = useState("light")
-  const [playLight] = useSound("/sounds/light-on.mp3", { volume: 0.2 })
-  const [playDark] = useSound("/sounds/light-off.mp3", { volume: 0.2 })
+  const playLight = useLazySound("/sounds/light-on.mp3")
+  const playDark = useLazySound("/sounds/light-off.mp3")
 
   const toggleTheme = (origin?: { x: number; y: number }) => {
     const next = theme === "light" ? "dark" : "light"

@@ -629,10 +629,13 @@ html[data-theme-transition]::view-transition-new(root) {
 :lang(ja):is(h1, h2, h3) {
   font-feature-settings: "palt";
 }
-p:lang(ja),
-li:lang(ja) {
-  /* 最後の行に 1〜2 文字だけ残るのを避ける。 */
-  text-wrap: pretty;
+/* base に置く。外に出すと text-balance などのユーティリティより強くなる。 */
+@layer base {
+  p:lang(ja),
+  li:lang(ja) {
+    /* 最後の行に 1〜2 文字だけ残るのを避ける。 */
+    text-wrap: pretty;
+  }
 }
 
 /* <Phrase>：文節の切れ目（<wbr>）でだけ折り返す。 */

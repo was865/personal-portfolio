@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description,
+    // 本文は 1 言語だけ。UI の言語違いの URL は、記事の言語の URL にまとめる。
+    alternates: { canonical: `/${post.lang}/blog/${post.id.replace(/-/g, "")}` },
     openGraph: {
       type: "article",
       title: post.title,

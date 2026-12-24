@@ -27,7 +27,7 @@ function Header() {
   useEffect(() => {
     const list = listRef.current
     const item = list?.children[links.findIndex((l) => l.name === current)]
-    if (!list || !(item instanceof HTMLElement)) return
+    if (!list || !(item instanceof HTMLElement) || !item.offsetWidth) return
     list.scrollTo({
       left: item.offsetLeft - list.offsetLeft - (list.clientWidth - item.offsetWidth) / 2,
       behavior: "smooth",
@@ -40,7 +40,7 @@ function Header() {
           流れていくので、そこに背当てを置く。中身はセーフエリアと --nav-top-gap
           のぶん下げる。横幅の丸いバーになるのは sm から。 */}
       <motion.div
-        className="fixed inset-x-0 top-0 mx-auto h-[calc(3.5rem+var(--safe-top)+var(--nav-top-gap))] w-full rounded-none border-0 border-b border-white/50 bg-white/80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.65rem] sm:top-[calc(var(--safe-top)+1.5rem)] sm:h-[3.25rem] sm:w-[30rem] sm:rounded-full sm:border dark:border-black/40 dark:bg-gray-950/85"
+        className="fixed inset-x-0 top-0 mx-auto h-[calc(3.5rem+var(--safe-top)+var(--nav-top-gap))] w-full rounded-none border-0 border-b border-white/50 bg-white/80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.65rem] sm:top-[calc(var(--safe-top)+1.5rem)] sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full sm:border dark:border-black/40 dark:bg-gray-950/85"
         initial={{ y: -16 }}
         animate={{ y: 0 }}
       ></motion.div>
@@ -48,17 +48,21 @@ function Header() {
           中央寄せに translate を使わない。画面幅が奇数（iPhone は 393px）だと
           left:50% が 196.667px になり、それを打ち消す小数の translate が残る。
           iOS はこの層を一度描いてから小数ぶんずらすので、文字がぼやける。 */}
-      <nav className="fixed inset-x-0 top-[calc(var(--safe-top)+var(--nav-top-gap))] mx-auto flex h-[3.5rem] w-full max-w-[30rem] items-center pl-[max(0.5rem,var(--safe-left))] pr-[max(0.5rem,var(--safe-right))] sm:top-[calc(var(--safe-top)+1.7rem)] sm:h-[initial] sm:w-[initial] sm:px-0">
+      <nav aria-label={t("nav")} className="fixed inset-x-0 top-[calc(var(--safe-top)+var(--nav-top-gap))] mx-auto flex h-[3.5rem] w-full max-w-[36rem] items-center pl-[max(0.5rem,var(--safe-left))] pr-[max(0.5rem,var(--safe-right))] sm:top-[calc(var(--safe-top)+1.7rem)] sm:h-[initial] sm:w-[initial] sm:px-0">
         {/* w-max + mx-auto なら、収まるときは中央、あふれるときは左端から
             スクロールできる。justify-center だけだと、あふれた分が左に隠れて
             「首页」に戻れなくなる。 */}
         <ul
           ref={listRef}
-          className="no-scrollbar mx-auto flex w-max max-w-full flex-nowrap items-center overflow-x-auto overscroll-x-contain text-[0.9rem] font-medium text-gray-500 sm:gap-5 dark:text-gray-400 sm:overflow-visible">
+          className="no-scrollbar mx-auto flex w-max max-w-full flex-nowrap items-center overflow-x-auto overscroll-x-contain text-[0.9rem] font-medium text-gray-500 sm:gap-2 dark:text-gray-400 sm:overflow-visible">
           {links.map((link) => (
             <motion.li
               key={link.hash}
-              className="relative flex shrink-0 items-center justify-center break-keep"
+              // 6 項目はスマホの幅に収まらない。連絡先はページの終わりにあり、最後まで読めば着く。
+              className={clsx(
+                "relative shrink-0 items-center justify-center break-keep",
+                link.name === "Contact" ? "hidden sm:flex" : "flex",
+              )}
               initial={{ y: -12 }}
               animate={{ y: 0 }}
             >

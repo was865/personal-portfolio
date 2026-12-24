@@ -8,11 +8,10 @@ import Contact from "@/components/Contact"
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { connection } from "next/server"
-import { locales } from "@/i18n/routing"
 import { getRandomPhotos } from "@/lib/utils-server"
 import Header from "@/components/Header"
 import AboutArea from "@/components/AboutArea"
-import { siteConfig, siteUrl } from "@/config/site"
+import { localizedAlternates, siteConfig, siteUrl } from "@/config/site"
 
 // 3 言語が互いの翻訳版であることを検索エンジンに伝える。
 export async function generateMetadata({
@@ -22,10 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   return {
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/en" },
-    },
+    alternates: localizedAlternates(locale),
   }
 }
 

@@ -51,7 +51,7 @@ export default function NotFound() {
           </div>
             <Link
               href="/"
-              className="mt-10 inline-flex h-11 items-center rounded-full bg-[#e9882a] px-5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-10 inline-flex h-11 items-center rounded-full bg-[#e9882a] px-5 text-sm font-semibold text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Back to home
             </Link>

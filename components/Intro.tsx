@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { useSectionInView } from "@/lib/hooks"
 import { TypeAnimation } from "react-type-animation"
-import useSound from "use-sound"
+import { useLazySound } from "@/hooks/use-lazy-sound"
 
 import DecryptedText from "@/components/reactbits/DecryptedText"
 import { MdVerified } from "react-icons/md"
@@ -31,11 +31,12 @@ const PILL =
 
 /** ページ内で唯一の主ボタン。アクセント色はここだけに使う。 */
 const PILL_PRIMARY =
-  PILL_BASE + " bg-[#e9882a] text-white hover:text-white shadow-sm shadow-black/10"
+  PILL_BASE + " bg-[#e9882a] text-gray-950 hover:text-gray-950 shadow-sm shadow-black/10"
 
 /** くるくる変わる職種。幅は 22ch に収める（全角は 2ch）。 */
 const ROLES = {
   en: ["Full Stack Developer", "Genshin Impact Player", "Digital Nomad"],
+  zh: ["RAG 与 AI 智能体", "原神玩家", "爱好摄影"],
   ja: ["RAG・AIエージェント", "原神プレイヤー", "趣味は写真"],
 }
 
@@ -44,11 +45,12 @@ const GLANCE = ["now", "since", "field", "cert"] as const
 export default function Intro() {
   const { ref } = useSectionInView("Home")
   const activeLocale = useLocale()
+  const roles = ROLES[activeLocale as keyof typeof ROLES] ?? ROLES.en
   const reduceMotion = usePrefersReducedMotion()
   const t = useTranslations("IntroSection")
   const badge = useTranslations("OpenBadge")
   const linkLan = useTranslations("Links")
-  const [playHover] = useSound("/sounds/bubble.wav", { volume: 0.2 })
+  const playHover = useLazySound("/sounds/bubble.mp3")
 
   return (
     <section
@@ -167,10 +169,10 @@ export default function Intro() {
             >
               {/* 無限に動き続けるので、動きを減らす設定では止めた文字を出す。 */}
               {reduceMotion ? (
-                ROLES[activeLocale === "ja" ? "ja" : "en"][0]
+                roles[0]
               ) : (
                 <TypeAnimation
-                  sequence={ROLES[activeLocale === "ja" ? "ja" : "en"].flatMap((role) => [role, 1000])}
+                  sequence={roles.flatMap((role) => [role, 1000])}
                   wrapper="span"
                   speed={50}
                   repeat={Infinity}

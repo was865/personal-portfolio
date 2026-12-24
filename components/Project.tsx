@@ -85,8 +85,8 @@ export default function Project({
             <span
               className={cn(
                 "label-mono",
-                "mt-auto pt-5 text-[11px] tracking-[0.14em] text-gray-500 transition",
-                "group-hover:text-[#e9882a] dark:text-white/50 dark:group-hover:text-yellow",
+                "mt-auto pt-5 text-[11px] tracking-[0.14em] text-gray-600 transition",
+                "group-hover:text-[#e9882a] dark:text-white/60 dark:group-hover:text-yellow",
               )}
             >
               {t(shotKind === "diagram" ? "view_case_diagram" : "view_case", { count: shots.length })} →

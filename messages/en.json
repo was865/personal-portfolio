@@ -5,7 +5,7 @@
     "download_cv": "Download CV",
     "blog": "Blog",
     "im_a": "I'm a ",
-    "role": "Full-stack engineer / AI Engineer",
+    "role": "Full-stack engineer / AI engineer",
     "view_projects": "View projects",
     "name_sub": "",
     "glance_now": "Now",
@@ -19,6 +19,7 @@
     "resume": "View résumé (Japanese)"
   },
   "Header": {
+    "nav": "Main menu",
     "home": "Home",
     "about": "About",
     "projects": "Projects",
@@ -51,6 +52,7 @@
     "view_blog": "Read the blog"
   },
   "ProjectsSection": {
+    "more": "More projects",
     "view_all": "View All Projects",
     "view_case": "View {count} screens",
     "back": "All projects",
@@ -70,8 +72,9 @@
     "next": "Next project"
   },
   "Blog": {
-    "title": "My Blog",
-    "description": "powered by Notion API",
+    "more": "More posts",
+    "title": "Blog",
+    "description": "Notes on AI development and engineering.",
     "tags": "Tags",
     "back": "Home",
     "filter_label": "Filter by article language",
@@ -109,7 +112,7 @@
     "hint_zoom": "← → move · SPACE zoom · ESC close"
   },
   "Metadata": {
-    "title": "Ansen Wang - Full-stack / AI Engineer",
+    "title": "Ansen Wang - Full-stack / AI engineer",
     "description": "Ansen Wang's portfolio: full-stack and AI engineering projects, skills, work experience and blog."
   },
   "Links": {
@@ -172,5 +175,14 @@
   "Footer": {
     "about": "About this website",
     "built": "Built with React, Next.js, TypeScript, Tailwind CSS and Motion. Hosted on Vercel."
+  },
+  "ErrorPage": {
+    "nf_title": "Page not found",
+    "nf_body": "The address may have changed, or the page was removed.",
+    "err_title": "Something went wrong",
+    "err_body": "If reloading does not help, please try again later.",
+    "retry": "Reload",
+    "home": "Go to home",
+    "blog": "Read the blog"
   }
 }

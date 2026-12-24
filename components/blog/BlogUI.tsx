@@ -97,7 +97,7 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                   "inline-flex h-11 items-center rounded-full px-4 text-[11px] tracking-[0.1em] transition",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a]",
                   active
-                    ? "bg-[#e9882a] text-white"
+                    ? "bg-[#e9882a] text-gray-950"
                     : "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/10 dark:text-white/60 dark:hover:bg-white/20",
                 )}
               >
@@ -149,7 +149,7 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                     aria-hidden
                     className={cn(
                       "label-mono",
-                      "absolute inset-0 flex items-end p-4 text-[12px] tracking-[0.08em] text-black/45",
+                      "absolute inset-0 flex items-end p-4 text-[12px] tracking-[0.08em] text-black/65",
                     )}
                   >
                     {post.tags[0] ?? ""}
@@ -163,7 +163,7 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                   dateTime={post.publishedAt}
                   className={cn(
                     "label-mono",
-                    "text-[11px] tracking-[0.12em] text-gray-500 dark:text-white/45",
+                    "text-[11px] tracking-[0.12em] text-gray-600 dark:text-white/55",
                   )}
                 >
                   {formatDate(post.publishedAt, locale)}

@@ -5,7 +5,7 @@ import Phrase from "@/components/Phrase"
 import type { LocalizedText, ProjectDetailsData } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
-const label = "text-[11px] tracking-[0.16em] text-gray-500 dark:text-white/45"
+const label = "text-[11px] tracking-[0.16em] text-gray-600 dark:text-white/55"
 
 /** 画面だけでは伝わらない事例の補足（流れ・要点・評価・ソース）。 */
 export default function ProjectDetails({ details }: { details: ProjectDetailsData }) {

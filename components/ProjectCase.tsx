@@ -36,7 +36,7 @@ function ShotLabel({ n, caption }: { n: number; caption: string }) {
           "label-mono",
           // #e9882a は薄い下地の上で 2.36:1 しかなく読めない
           "shrink-0 text-[11px] tabular-nums tracking-[0.14em]",
-          "text-gray-500 dark:text-white/45",
+          "text-gray-600 dark:text-white/55",
         )}
       >
         {String(n).padStart(2, "0")}
@@ -104,7 +104,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
               <dt
                 className={cn(
                   "label-mono",
-                  "text-[11px] tracking-[0.16em] text-gray-500 sm:pt-1 dark:text-white/45",
+                  "text-[11px] tracking-[0.16em] text-gray-600 sm:pt-1 dark:text-white/55",
                 )}
               >
                 {label}
@@ -124,7 +124,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
         <h2
           className={cn(
             "label-mono",
-            "mb-8 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45",
+            "mb-8 text-[11px] tracking-[0.18em] text-gray-600 dark:text-white/55",
           )}
         >
           {t(project.shotKind === "diagram" ? "gallery_diagram" : "gallery")}（{project.shots.length}）
@@ -136,7 +136,6 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
               <button
                 type="button"
                 onClick={() => setOpenAt(i)}
-                aria-label={`${t("open_viewer")}：${item.caption}`}
                 className={cn(
                   "group block w-full cursor-zoom-in text-left",
                   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9882a]",
@@ -147,7 +146,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                 <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_10px_40px_-28px_rgba(0,0,0,0.6)] transition group-hover:border-[#e9882a]/60 dark:border-white/10 dark:bg-white/5">
                   <Image
                     src={item.src}
-                    alt={item.caption}
+                    alt={t("open_viewer")}
                     sizes="(max-width: 1024px) 100vw, 1024px"
                     quality={80}
                     placeholder="blur"
@@ -174,7 +173,6 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                   <button
                     type="button"
                     onClick={() => setOpenAt(index)}
-                    aria-label={`${t("open_viewer")}：${item.caption}`}
                     className={cn(
                       "group block w-full cursor-zoom-in text-left",
                       "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9882a]",
@@ -188,7 +186,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                     >
                       <Image
                         src={item.src}
-                        alt={item.caption}
+                        alt={t("open_viewer")}
                         fill
                         sizes="(max-width: 640px) 100vw, 480px"
                         quality={75}
@@ -204,7 +202,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
       </section>
 
       {(prev || next) && (
-        <nav className="mt-20 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
+        <nav aria-label={t("more")} className="mt-20 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
           {prev ? (
             <Link
               href={`/${locale}/projects/${prev.slug}`}
@@ -213,7 +211,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
               <span
                 className={cn(
                   "label-mono",
-                  "flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
+                  "flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-600 dark:text-white/55",
                 )}
               >
                 <HiChevronLeft className="h-3.5 w-3.5" /> {t("prev")}
@@ -234,7 +232,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
               <span
                 className={cn(
                   "label-mono",
-                  "flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
+                  "flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-600 dark:text-white/55",
                 )}
               >
                 {t("next")} <HiChevronRight className="h-3.5 w-3.5" />

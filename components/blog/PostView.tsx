@@ -148,7 +148,7 @@ export async function PostView({
         </div>
 
         {(prev || next) && (
-          <nav className="mt-16 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
+          <nav aria-label={t("more")} className="mt-16 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
             {prev ? (
               <Link
                 href={`/${locale}/blog/${prev.id.replace(/-/g, "")}`}

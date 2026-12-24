@@ -19,12 +19,13 @@
     "resume": "職務経歴書を見る"
   },
   "Header": {
+    "nav": "メインメニュー",
     "home": "ホーム",
     "about": "自己紹介",
     "projects": "プロジェクト",
     "skills": "スキル",
     "experiences": "経歴",
-    "contact": "連絡先"
+    "contact": "お問い合わせ"
   },
   "SectionName": {
     "home": "ホーム",
@@ -51,6 +52,7 @@
     "view_blog": "ブログを読む"
   },
   "ProjectsSection": {
+    "more": "ほかのプロジェクト",
     "view_all": "すべてのプロジェクトを見る",
     "view_case": "{count}枚の画面を見る",
     "back": "プロジェクト一覧",
@@ -70,6 +72,7 @@
     "next": "次のプロジェクト"
   },
   "Blog": {
+    "more": "ほかの記事",
     "title": "ブログ",
     "description": "AI開発とエンジニアリングについて書いています。",
     "tags": "タグ",
@@ -172,5 +175,14 @@
   "Footer": {
     "about": "このサイトについて",
     "built": "React と Next.js、TypeScript、Tailwind CSS、Motion で作り、Vercel で公開しています。"
+  },
+  "ErrorPage": {
+    "nf_title": "ページが見つかりません",
+    "nf_body": "URL が変わったか、削除された可能性があります。",
+    "err_title": "エラーが発生しました",
+    "err_body": "もう一度読み込んでも直らないときは、時間をおいてお試しください。",
+    "retry": "再読み込み",
+    "home": "ホームへ",
+    "blog": "ブログを見る"
   }
 }

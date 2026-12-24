@@ -1,7 +1,7 @@
 import React from "react";
 import type { StaticImageData } from "next/image";
 import { FaReact, FaGithub, FaPython, FaGitlab, FaNodeJs } from "react-icons/fa";
-import { LuGraduationCap, LuMusic } from "react-icons/lu";
+import { LuGraduationCap } from "react-icons/lu";
 import { BiLogoGit } from "react-icons/bi";
 import { FaCode, FaAws, FaDatabase, FaRobot } from "react-icons/fa6";
 import {
@@ -42,9 +42,6 @@ import employee_manager_dashboard from "@/public/images/projects/employee-manage
 import employee_manager_leave from "@/public/images/projects/employee-manager-leave.webp";
 import employee_manager_responsive from "@/public/images/projects/employee-manager-responsive.webp";
 import employee_manager_schedule from "@/public/images/projects/employee-manager-schedule.webp";
-import gemini from "@/public/ai-images/gemini.jpg";
-import midjourney from "@/public/ai-images/midjourney.jpg";
-import dalle from "@/public/ai-images/dalle.jpg";
 
 export const links = [
     {
@@ -67,105 +64,145 @@ export const links = [
         name: "Experiences",
         hash: "#experience",
     },
+    {
+        name: "Contact",
+        hash: "#contact",
+    },
 ] as const;
 
-export const experiencesData = [
+export const experiencesData: ExperienceItem[] = [
     {
         title: "Tata Consultancy Services Japan",
-        location: "Technical Lead / Fullstack Engineer",
-        description:
-            "IT services and consulting company, a joint venture between the Tata Group and Mitsubishi Corporation. As a technical lead, I drive the modernization of core business systems for large B2B enterprises — requirement analysis, technical validation, architecture definition, design and development — working alongside client business teams under a spec-driven development (SDD) process. Tech stack: React, Next.js, Node.js and AWS (EC2, S3, Lambda).",
+        location: "Technical Lead / Full-stack Engineer",
+        description: "IT services and consulting company, a joint venture between the Tata Group and Mitsubishi Corporation. Technical lead on the modernization of core business systems for large enterprises.",
+        points: [
+            "Work with client business teams from requirement analysis, technical validation and architecture through to design and development",
+            "Run the work with spec-driven development (SDD)",
+        ],
+        stack: "React / Next.js / Node.js / AWS (EC2, S3, Lambda)",
         icon: React.createElement(FaCode),
-        date: "2026 Aug - Present",
+        date: "Aug 2026 – Present",
     },
     {
         title: "Sunborn Corporation",
         location: "Software Engineer",
-        description:
-            "Working on various projects including development of consolidated accounting systems for major trading companies. Responsible for detailed design, development, testing, and production operations. Technical stack includes TypeScript, Python, SQL, React, Django, AWS, dbt, Power BI, and Snowflake databases. Successfully improved code maintainability through readable SQL and thorough dbt execution verification.",
+        description: "Several projects, including a consolidated accounting system for major trading companies.",
+        points: [
+            "Detailed design, development, testing and production operations",
+            "Improved maintainability with readable SQL and thorough checks of dbt runs",
+        ],
+        stack: "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         icon: React.createElement(FaCode),
-        date: "2023 Jan - 2026 Jul",
+        date: "Jan 2023 – Jul 2026",
     },
     {
-        title: "Otus Corporation (Part-time)",
-        location: "Web Developer",
-        description:
-            "Side job while working full-time. Developing portal sites for gas and electricity contractors and converting core system functions to web applications. Using technologies like PHP/CakePHP, TypeScript/Next.js/Prisma. Successfully led initial sprints of a project alone, building a highly extensible project base with component development focused on reusability (Atomic design, Storybook). Later served as tech lead for the India offshore team — designing and developing new features, handing over specifications, reviewing code, and sharing knowledge across the team.",
+        title: "Otus Corporation (side job)",
+        location: "Web Engineer",
+        description: "Alongside full-time work: a portal site for gas and electricity customers, and web versions of core system functions.",
+        points: [
+            "Handled the first sprints alone and built an extensible, reusable base with Atomic Design and Storybook",
+            "Later tech lead for the offshore team in India: designed and built new features, handed over specifications, reviewed code and shared knowledge",
+        ],
+        stack: "PHP / CakePHP / TypeScript / Next.js / Prisma",
         icon: React.createElement(FaReact),
-        date: "2022 Oct - 2026 Mar",
+        date: "Oct 2022 – Mar 2026",
     },
     {
         title: "M.S.I Corporation",
         location: "Software Engineer",
-        description:
-            "Developed business management systems for factory operations and created a staff location management web application from scratch that was later commercialized. Worked on full-stack development using C#, JavaScript, .Net, Azure, Express, Node.js, and databases like SQL Server, SQLite, and PostgreSQL. During this period, passed the JDLA Deep Learning for ENGINEER certification.",
+        description: "Business management systems for factories.",
+        points: [
+            "Built a web app that shows where staff are from scratch; it later became a commercial product",
+            "Full-stack work, from the UI to the database",
+            "Passed JDLA Deep Learning for ENGINEER while working here",
+        ],
+        stack: "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
         icon: React.createElement(FaCode),
-        date: "2020 Jul - 2022 Oct",
+        date: "Jul 2020 – Oct 2022",
     },
     {
         title: "Graduate School, Yamagata University",
         location: "Master's in Cultural Systems",
-        description:
-            "Completed graduate studies in the Faculty of Humanities and Social Sciences, Cultural Systems program. During this period, began working part-time at M.S.I Corporation, which led to full-time employment after graduation.",
+        description: "Graduate School of Humanities and Social Sciences. Started at M.S.I Corporation as an intern and joined full-time after graduating.",
         icon: React.createElement(LuGraduationCap),
-        date: "2019 Apr - 2021 Mar",
+        date: "Apr 2019 – Mar 2021",
     },
     {
         title: "Chengdu Medical College University",
         location: "Bachelor's in Rehabilitation Medicine",
-        description:
-            "Completed undergraduate studies in the Faculty of Clinical Medicine, Department of Rehabilitation. Also obtained Level 3 National Public Nutritionist certification in China and passed the Japanese Language Proficiency Test (JLPT N1) during this period.",
+        description: "Faculty of Clinical Medicine, Department of Rehabilitation. Also earned China's Level 3 National Public Nutritionist certificate and passed JLPT N1.",
         icon: React.createElement(LuGraduationCap),
-        date: "2013 Sep - 2017 Jun",
+        date: "Sep 2013 – Jun 2017",
     },
 ]
 
-export const experiencesDataZn = [
+export const experiencesDataZn: ExperienceItem[] = [
     {
-        "title": "日本塔塔咨询服务有限公司（TCS Japan）",
-        "location": "技术负责人 / 全栈工程师",
-        "description": "塔塔集团与三菱商事合资的IT服务与咨询公司。作为技术负责人（Technical Lead），负责大型toB企业基干系统的现代化改造（Modernization）。与客户业务团队协作，以规范驱动开发（SDD）推进业务需求分析、技术验证、架构制定与设计开发。技术栈为React、Next.js、Node.js与AWS（EC2、S3、Lambda）。",
+        title: "日本塔塔咨询服务有限公司（TCS Japan）",
+        location: "技术负责人 / 全栈工程师",
+        description: "塔塔集团与三菱商事合资的 IT 服务与咨询公司。作为技术负责人，负责大型企业核心业务系统的现代化改造。",
+        points: [
+            "与客户业务团队协作，推进需求分析、技术验证、架构制定，直到设计与开发",
+            "以规范驱动开发（SDD）的方式进行",
+        ],
+        stack: "React / Next.js / Node.js / AWS（EC2、S3、Lambda）",
         icon: React.createElement(FaCode),
-        "date": "2026年8月 - 至今"
+        date: "2026年8月 – 至今",
     },
     {
-        "title": "株式会社Sunborn",
-        "location": "软件工程师",
-        "description": "负责多个项目，包括为大型贸易公司开发合并会计系统。担任详细设计、开发、测试和生产运营职责。技术栈包括TypeScript、Python、SQL、React、Django、AWS、dbt、Power BI和Snowflake数据库。通过编写可读性强的SQL和彻底的dbt执行效果验证，成功提高了代码的可维护性。",
+        title: "株式会社Sunborn",
+        location: "软件工程师",
+        description: "负责多个项目，包括面向大型商社的合并会计系统。",
+        points: [
+            "负责详细设计、开发、测试和生产环境运维",
+            "编写可读性强的 SQL，并彻底验证 dbt 的执行结果，提高了可维护性",
+        ],
+        stack: "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         icon: React.createElement(FaCode),
-        "date": "2023年1月 - 2026年7月"
+        date: "2023年1月 – 2026年7月",
     },
     {
-        "title": "株式会社Otus（兼职）",
-        "location": "Web开发工程师",
-        "description": "全职工作的同时进行兼职。为燃气和电力承包商开发门户网站，并将核心系统功能转换为Web应用程序。使用PHP/CakePHP、TypeScript/Next.js/Prisma等技术。成功独自领导项目的初始冲刺阶段，构建了高度可扩展的项目基础，组件开发注重重用性（原子设计、Storybook）。后期作为印度离岸（offshore）团队的技术负责人（Tech Lead），负责新功能的设计开发、规格交接与代码评审，以及团队知识共享。",
-        "icon": React.createElement(FaReact),
-        "date": "2022年10月 - 2026年3月"
+        title: "株式会社Otus（副业）",
+        location: "Web 开发工程师",
+        description: "在本职工作之外参与。开发面向燃气和电力签约用户的门户网站，并把核心系统的功能改造为 Web 应用。",
+        points: [
+            "独自承担项目初期的冲刺，用 Atomic Design 和 Storybook 搭建了易扩展、可复用的基础",
+            "后期担任印度离岸团队的技术负责人，负责新功能的设计开发、规格交接、代码评审和知识共享",
+        ],
+        stack: "PHP / CakePHP / TypeScript / Next.js / Prisma",
+        icon: React.createElement(FaReact),
+        date: "2022年10月 – 2026年3月",
     },
     {
-        "title": "株式会社M.S.I",
-        "location": "软件工程师",
-        "description": "为工厂运营开发业务管理系统，并从零开始创建了员工位置管理Web应用程序，该应用后来实现了商业化。进行全栈开发，使用C#、JavaScript、.Net、Azure、Express、Node.js和SQL Server、SQLite、PostgreSQL等数据库。在职期间通过了JDLA Deep Learning for ENGINEER认证。",
-        "icon": React.createElement(FaCode),
-        "date": "2020年7月 - 2022年10月"
+        title: "株式会社M.S.I",
+        location: "软件工程师",
+        description: "为工厂开发业务管理系统。",
+        points: [
+            "从零开发员工在岗状态管理 Web 应用，后来成为公司对外销售的产品",
+            "从界面到数据库的全栈开发",
+            "在职期间通过 JDLA Deep Learning for ENGINEER（E 资格）认证",
+        ],
+        stack: "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
+        icon: React.createElement(FaCode),
+        date: "2020年7月 – 2022年10月",
     },
     {
-        "title": "山形大学研究生院",
-        "location": "文化系统专业硕士",
-        "description": "完成了人文社会科学研究科文化系统专业的研究生学习。在此期间，开始在M.S.I公司实习，毕业后正式入职。",
-        "icon": React.createElement(LuGraduationCap),
-        "date": "2019年4月 - 2021年3月"
+        title: "山形大学研究生院",
+        location: "人文社会科学研究科 文化系统专业 硕士",
+        description: "硕士毕业。在读期间开始在 M.S.I 公司实习，毕业后正式入职。",
+        icon: React.createElement(LuGraduationCap),
+        date: "2019年4月 – 2021年3月",
     },
     {
-        "title": "成都医学院大学",
-        "location": "康复医学学士",
-        "description": "完成了临床医学系康复学专业的本科学习。在此期间，还取得了中国三级国家公共营养师资格证书，并通过了日语能力测试（JLPT N1）。",
-        "icon": React.createElement(LuGraduationCap),
-        "date": "2013年9月 - 2017年6月"
+        title: "成都医学院大学",
+        location: "临床医学系 康复医学 学士",
+        description: "本科毕业。在读期间取得国家三级公共营养师资格，并通过日语能力考试 N1。",
+        icon: React.createElement(LuGraduationCap),
+        date: "2013年9月 – 2017年6月",
     },
 ]
 
-/** points と stack は任意。無い言語は description だけを出す。 */
+/** points と stack は任意（学歴には無い）。 */
 export type ExperienceItem = {
     title: string
     location: string

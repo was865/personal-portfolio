@@ -5,7 +5,7 @@
     "download_cv": "下载简历",
     "blog": "博客",
     "im_a": "I'm a ",
-    "role": "全栈工程师 / AI Engineer",
+    "role": "全栈工程师 / AI 工程师",
     "view_projects": "看项目",
     "name_sub": "Ansen Wang",
     "glance_now": "现在",
@@ -19,6 +19,7 @@
     "resume": "查看职务经历书（日语）"
   },
   "Header": {
+    "nav": "主菜单",
     "home": "首页",
     "about": "关于我",
     "projects": "我的项目",
@@ -51,6 +52,7 @@
     "view_blog": "看博客"
   },
   "ProjectsSection": {
+    "more": "其他项目",
     "view_all": "查看所有项目",
     "view_case": "查看 {count} 张界面",
     "back": "全部项目",
@@ -70,8 +72,9 @@
     "next": "下一个项目"
   },
   "Blog": {
-    "title": "My Blog",
-    "description": "powered by Notion API",
+    "more": "其他文章",
+    "title": "博客",
+    "description": "写一些 AI 开发与工程方面的内容。",
     "tags": "标签",
     "back": "返回首页",
     "filter_label": "按文章语言筛选",
@@ -92,7 +95,7 @@
     "viewBadge": "查看证书",
     "badgeTitle": "JDLA Deep Learning for ENGINEER",
     "issuer": "Japan Deep Learning Association",
-    "issueDate": "Obtained on March 14, 2022"
+    "issueDate": "2022年3月14日取得"
   },
   "SkillsSection": {
     "group_ai": "AI 与检索",
@@ -109,7 +112,7 @@
     "hint_zoom": "← → 切换 · SPACE 放大 · ESC 关闭"
   },
   "Metadata": {
-    "title": "汪安森 - 全栈工程师 / AI Engineer",
+    "title": "汪安森 - 全栈工程师 / AI 工程师",
     "description": "汪安森的个人网站：全栈与 AI 工程项目、技能、工作经历和技术博客。"
   },
   "Links": {
@@ -172,5 +175,14 @@
   "Footer": {
     "about": "关于本站",
     "built": "使用 React、Next.js、TypeScript、Tailwind CSS 和 Motion 构建，部署在 Vercel。"
+  },
+  "ErrorPage": {
+    "nf_title": "找不到这个页面",
+    "nf_body": "网址可能已更改，或页面已被删除。",
+    "err_title": "出错了",
+    "err_body": "如果重新加载后仍有问题，请稍后再试。",
+    "retry": "重新加载",
+    "home": "返回首页",
+    "blog": "看博客"
   }
 }
