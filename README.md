@@ -55,4 +55,3 @@ Contributions are welcome! Fork the repository and submit a pull request.
 1. スクリーンショットを `public/images/projects/` に置き（webp 推奨）、`lib/data.ts` の先頭で import する
 2. `slug`、3 言語の `title` / `description`、`tags`、`shots`（最低 1 枚、キャプションも 3 言語）を書く
 3. `caseStudy` は分かるものだけ書く。空欄の行は表示されない
-4. 公開リポジトリがあれば `repoUrl` を入れる。詳細ページにボタンが出る

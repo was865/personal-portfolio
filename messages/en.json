@@ -50,8 +50,7 @@
     "case_role": "Role",
     "case_decision": "Decisions",
     "case_result": "Result",
-    "more_shots": "{count} more",
-    "source": "Source code"
+    "more_shots": "{count} more"
   },
   "Blog": {
     "title": "My Blog",

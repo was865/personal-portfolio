@@ -50,8 +50,7 @@
     "case_role": "担当",
     "case_decision": "判断",
     "case_result": "結果",
-    "more_shots": "ほか{count}枚",
-    "source": "ソースコード"
+    "more_shots": "ほか{count}枚"
   },
   "Blog": {
     "title": "My Blog",
