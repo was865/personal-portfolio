@@ -50,7 +50,12 @@
     "case_role": "Role",
     "case_decision": "Decisions",
     "case_result": "Result",
-    "more_shots": "{count} more"
+    "more_shots": "{count} more",
+    "source": "View source",
+    "details_flow": "How an answer is made",
+    "details_eval": "Evaluation",
+    "gallery_diagram": "Diagrams",
+    "view_case_diagram": "View {count} diagrams"
   },
   "Blog": {
     "title": "My Blog",

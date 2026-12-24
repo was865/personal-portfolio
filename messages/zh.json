@@ -50,7 +50,12 @@
     "case_role": "角色",
     "case_decision": "决策",
     "case_result": "结果",
-    "more_shots": "还有 {count} 张"
+    "more_shots": "还有 {count} 张",
+    "source": "查看源码",
+    "details_flow": "回答流程",
+    "details_eval": "评测",
+    "gallery_diagram": "图示",
+    "view_case_diagram": "查看 {count} 张图示"
   },
   "Blog": {
     "title": "My Blog",

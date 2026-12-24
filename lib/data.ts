@@ -20,6 +20,8 @@ import {
 } from "react-icons/si";
 import { RiNextjsFill } from "react-icons/ri";
 import { TbBrandCSharp } from "react-icons/tb";
+import arag_lg_flow from "@/public/images/projects/arag-lg-flow.webp";
+import arag_lg_architecture from "@/public/images/projects/arag-lg-architecture.webp";
 import arag_answer_multihop from "@/public/images/projects/arag-answer-multihop.webp";
 import arag_agent_steps from "@/public/images/projects/arag-agent-steps.webp";
 import arag_image_understanding from "@/public/images/projects/arag-image-understanding.webp";
@@ -217,6 +219,148 @@ export type ProjectShot = {
 
 export type ProjectTags = typeof projectsData[number]["tags"];
 
+export type LocalizedText = { en: string; ja: string; zh: string }
+
+export type ProjectDetailsData = {
+    repoUrl: string
+    flow: LocalizedText[]
+    flowNote: LocalizedText
+    points: { title: LocalizedText; body: LocalizedText }[]
+    metrics: { value: string; label: LocalizedText }[]
+    metricsNote: LocalizedText
+}
+
+// 数値の出典: arag-lg の specs/041-mac-standalone/trial.md（評価）と specs/048-review-ablation/report.md（規則の比較）
+const aragLgDetails: ProjectDetailsData = {
+    "repoUrl": "https://github.com/was865/arag-lg",
+    "flow": [
+        {
+            "zh": "理解问题",
+            "ja": "理解",
+            "en": "Understand"
+        },
+        {
+            "zh": "首次检索",
+            "ja": "最初の検索",
+            "en": "First search"
+        },
+        {
+            "zh": "调查",
+            "ja": "調査",
+            "en": "Investigate"
+        },
+        {
+            "zh": "看守",
+            "ja": "見張り",
+            "en": "Guard"
+        },
+        {
+            "zh": "确认",
+            "ja": "確認",
+            "en": "Review"
+        },
+        {
+            "zh": "定稿",
+            "ja": "確定",
+            "en": "Finalize"
+        }
+    ],
+    "flowNote": {
+        "zh": "草稿没通过“确认”会退回“调查”重做。每一步都有记录，可以在回答的详情里查看。",
+        "ja": "「確認」を通らない下書きは「調査」へ差し戻す。各段階は記録され、回答の詳細から追える。",
+        "en": "A draft that fails review goes back to investigation. Every step is recorded and can be inspected from the answer."
+    },
+    "points": [
+        {
+            "title": {
+                "zh": "引用标到原文的行和数值",
+                "ja": "引用した行と値を原本に示す",
+                "en": "Citations marked on the original"
+            },
+            "body": {
+                "zh": "回答旁边直接打开原件（PDF、图片、Office 文档），标出引用的那一行和那个数值。",
+                "ja": "回答の横に原本（PDF・画像・Office 文書）を開き、引用した行と値に印を付ける。",
+                "en": "The source file (PDF, image or Office document) opens beside the answer with the cited line and value highlighted."
+            }
+        },
+        {
+            "title": {
+                "zh": "逐个核对数字",
+                "ja": "数字を一つずつ照合",
+                "en": "Every number is checked"
+            },
+            "body": {
+                "zh": "小模型最危险的错误，是给看似合理的数字配上看似正确的出处。系统会把回答里的数字与资料和计算结果对照，对不上的直接在正文里标出来。",
+                "ja": "小さいモデルで最も危ないのは、もっともらしい数字に正しく見える出典を付ける誤り。回答の数字を資料と計算結果に照合し、確認できないものは本文の中で示す。",
+                "en": "A small model's most dangerous mistake is a plausible number with a convincing citation. Numbers are matched against the sources and calculations, and any that cannot be confirmed are flagged in the text."
+            }
+        },
+        {
+            "title": {
+                "zh": "文档改版后提醒旧回答",
+                "ja": "改訂を過去の回答に知らせる",
+                "en": "Old answers learn about revisions"
+            },
+            "body": {
+                "zh": "登记新版后，旧版不再被检索。如果过去的回答引用了改动过的地方，会显示提醒。",
+                "ja": "改訂版を登録すると古い版は検索から外れ、変わった箇所を引用していた過去の回答に知らせが出る。",
+                "en": "Registering a new version removes the old one from search, and past answers that cited a changed passage show a notice."
+            }
+        },
+        {
+            "title": {
+                "zh": "用实验决定保留哪些规则",
+                "ja": "残す規則は実験で決める",
+                "en": "Rules kept only if they earn it"
+            },
+            "body": {
+                "zh": "在四套题集上分别打开和关闭审核规则做对比，删掉了 6 条看不出效果的规则，保留 7 条。",
+                "ja": "4 つの題集で確認の規則を入れた場合と止めた場合を比べ、効き目の見えない 6 種を消して 7 種を残した。",
+                "en": "Review rules were switched on and off across four question sets. Six that showed no benefit were removed and seven were kept."
+            }
+        }
+    ],
+    "metrics": [
+        {
+            "value": "0.993",
+            "label": {
+                "zh": "引用召回率",
+                "ja": "Citation Recall",
+                "en": "Citation recall"
+            }
+        },
+        {
+            "value": "0.944",
+            "label": {
+                "zh": "引用精确率",
+                "ja": "Citation Precision",
+                "en": "Citation precision"
+            }
+        },
+        {
+            "value": "0.964",
+            "label": {
+                "zh": "关键事实覆盖率",
+                "ja": "Key-fact Recall",
+                "en": "Key-fact recall"
+            }
+        },
+        {
+            "value": "8.0 s",
+            "label": {
+                "zh": "回答耗时中位数",
+                "ja": "回答時間の中央値",
+                "en": "Median answer time"
+            }
+        }
+    ],
+    "metricsNote": {
+        "zh": "自建的模拟企业文档题集，共 69 题；2026 年 12 月 11 日在一台 MacBook 上用本地模型测得，不是真实业务数据。",
+        "ja": "自作の模擬社内文書による 69 題。2026 年 12 月 11 日、MacBook 1 台とローカルモデルで測定。実業務のデータではない。",
+        "en": "Measured on 11 December 2026 with a local model on one MacBook, using a self-built set of 69 questions over simulated company documents, not production data."
+    }
+}
+
 export const projectsData = [
     {
         "slug": "arag",
@@ -309,6 +453,47 @@ export const projectsData = [
                     zh: "文档库与逐个文件的解析状态",
                 },
             },
+        ] satisfies ProjectShot[],
+        "demoUrl": "#"
+    },
+    {
+        "slug": "arag-lg",
+        // role と result は本人しか書けないので空のまま。空欄は描画しない。
+        "caseStudy": {
+            "problem": {
+                "zh": "回答带了出处，也不等于正确：数字可能抄错，引用的文档可能已经改版，而核对只能靠人翻原件。",
+                "ja": "出典が付いていても正しいとは限らない。数字の写し間違いや、引用した文書の改訂があっても、確かめるには人が原本を開くしかなかった。",
+                "en": "A cited answer is not necessarily a correct one. A number may be miscopied or the cited document revised, and checking meant opening the originals by hand."
+            },
+            "role": {
+                "zh": "",
+                "ja": "",
+                "en": ""
+            },
+            "decisions": {
+                "zh": "把回答流程写成明确的 LangGraph 图，审核不通过就退回重查，每一步都留下记录。解析用 Docling，检索用 Qdrant 混合检索加重排序，推理通过统一入口调用，可以在 Mac 和 GPU 机之间切换。",
+                "ja": "回答の流れを明示的な LangGraph のグラフにし、確認を通らなければ調べ直し、各段階を記録に残す。解析は Docling、検索は Qdrant のハイブリッド検索と rerank。推論は共通の入口から呼び、Mac と GPU 機を切り替えられる。",
+                "en": "The answer flow is an explicit LangGraph graph: a draft that fails review is investigated again, and every step is recorded. Docling parses, Qdrant hybrid search plus reranking retrieves, and inference sits behind one endpoint that can switch between a Mac and a GPU machine."
+            },
+            "result": {
+                "zh": "",
+                "ja": "",
+                "en": ""
+            }
+        },
+        "title": "arag-lg: RAG answers you can check",
+        "title_zh": "arag-lg：答案可核对的企业知识助手",
+        "title_ja": "arag-lg：答えを確かめられる社内ナレッジ検索",
+        "description": "ARag rebuilt from scratch on LangChain / LangGraph for Japanese company documents. The focus moved from producing an answer to being able to check it: citations are marked on the original line and value, every number is checked, and past answers are notified when a document is revised. Every model can run on your own machine, with cloud APIs optional.",
+        "desc_zh": "面向日语企业文档，用 LangChain / LangGraph 从头重做的 ARag。重点从“能答出来”转到“答案能核对”：引用标到原文的行和数值，回答里的数字逐个对照，资料改版后还会提醒旧回答。模型可以全部在自己的机器上运行，云端 API 只是可选项。",
+        "desc_ja": "日本語の社内文書に向けて、ARag を LangChain / LangGraph で一から作り直した版。重点を「答えられる」から「答えを確かめられる」へ移した。引用は原本の行と値に印を付け、回答の数字は一つずつ照合し、文書が改訂されると過去の回答に知らせる。モデルはすべて手元のマシンで動かせ、クラウド API は任意。",
+        "tags": ["LangGraph", "LangChain", "Local LLM", "Qdrant", "Docling", "MCP", "FastAPI", "Next.js", "Postgres", "Redis"],
+        "details": aragLgDetails,
+        // 画面の写真ではなく図。スクリーンショットに差し替えたら、この行を消す。
+        "shotKind": "diagram",
+        "shots": [
+            { src: arag_lg_flow, caption: {"zh": "回答流程：审核不通过会退回重查", "ja": "回答の流れ：確認を通らなければ調査へ差し戻す", "en": "Answer flow: drafts that fail review go back to investigation"} },
+            { src: arag_lg_architecture, caption: {"zh": "系统架构：应用与本地推理分离", "ja": "構成：アプリとローカル推論を分離", "en": "Architecture: the app and local inference are separate"} },
         ] satisfies ProjectShot[],
         "demoUrl": "#"
     },

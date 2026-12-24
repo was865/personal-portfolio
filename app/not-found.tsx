@@ -22,7 +22,7 @@ export default function NotFound() {
   return (
     <html lang="en">
       <body>
-        <div className="flex h-screen w-full flex-col items-center justify-center bg-gradient-to-b from-gray-950 to-gray-900 text-white">
+        <div className="flex h-screen w-full flex-col items-center overflow-hidden justify-center bg-gradient-to-b from-gray-950 to-gray-900 text-white">
           <div className="relative mx-auto flex w-full max-w-7xl flex-col items-center justify-center px-4 py-20 text-center">
             <div className="mb-6 scale-150 transform">
               <FuzzyText 

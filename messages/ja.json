@@ -50,7 +50,12 @@
     "case_role": "担当",
     "case_decision": "判断",
     "case_result": "結果",
-    "more_shots": "ほか{count}枚"
+    "more_shots": "ほか{count}枚",
+    "source": "ソースを見る",
+    "details_flow": "回答の流れ",
+    "details_eval": "評価",
+    "gallery_diagram": "図",
+    "view_case_diagram": "{count}枚の図を見る"
   },
   "Blog": {
     "title": "My Blog",

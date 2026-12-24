@@ -25,6 +25,7 @@ export default function Project({
   desc_ja,
   tags,
   shots,
+  shotKind,
 }: ProjectProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = usePrefersReducedMotion()
@@ -88,7 +89,7 @@ export default function Project({
                 "group-hover:text-[#e9882a] dark:text-white/50 dark:group-hover:text-yellow",
               )}
             >
-              {t("view_case", { count: shots.length })} →
+              {t(shotKind === "diagram" ? "view_case_diagram" : "view_case", { count: shots.length })} →
             </span>
           </div>
 
