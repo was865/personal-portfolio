@@ -14,7 +14,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useTranslations } from "next-intl"
 import { FiX, FiMaximize2, FiMinimize2 } from "react-icons/fi"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
-import { fontSourceCodePro } from "@/config/fonts"
 import { useIsClient } from "@/hooks/use-is-client"
 import { cn } from "@/lib/utils"
 
@@ -281,7 +280,7 @@ export default function Lightbox({
 
               <span
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "shrink-0 text-[12px] tabular-nums tracking-[0.14em]",
                 )}
                 style={{ color: MUTED }}
@@ -295,7 +294,7 @@ export default function Lightbox({
                 onClick={() => setZoomed((z) => !z)}
                 aria-pressed={zoomed}
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] tracking-[0.14em] transition",
                   "focus-visible:outline-2 focus-visible:outline-offset-2",
                 )}
@@ -467,7 +466,7 @@ export default function Lightbox({
 
               <p
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "mt-1.5 hidden text-[10px] tracking-[0.12em] sm:block",
                 )}
                 style={{ color: MUTED }}

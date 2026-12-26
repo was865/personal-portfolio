@@ -5,11 +5,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi"
+import Phrase from "@/components/Phrase"
 import BackLink from "@/components/BackLink"
 import { projectsData } from "@/lib/data"
 import ProjectDetails from "@/components/ProjectDetails"
 import Lightbox, { type LightboxItem } from "@/components/Lightbox"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 
 type Project = (typeof projectsData)[number]
@@ -33,10 +33,10 @@ function ShotLabel({ n, caption }: { n: number; caption: string }) {
     <div className="mb-3 flex items-baseline gap-3">
       <span
         className={cn(
-          fontSourceCodePro.className,
+          "label-mono",
           // #e9882a は薄い下地の上で 2.36:1 しかなく読めない
           "shrink-0 text-[11px] tabular-nums tracking-[0.14em]",
-          "text-gray-500 dark:text-white/45",
+          "text-gray-600 dark:text-white/55",
         )}
       >
         {String(n).padStart(2, "0")}
@@ -76,7 +76,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
 
       <header className="mt-6 border-b border-black/10 pb-8 dark:border-white/10">
         <h1 className="max-w-3xl text-2xl font-semibold leading-tight text-gray-900 dark:text-white sm:text-4xl">
-          {title}
+          <Phrase>{title}</Phrase>
         </h1>
 
         <p className="mt-5 max-w-2xl leading-relaxed text-gray-700 dark:text-white/70">
@@ -103,8 +103,8 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             <div key={label} className="contents">
               <dt
                 className={cn(
-                  fontSourceCodePro.className,
-                  "text-[11px] tracking-[0.16em] text-gray-500 sm:pt-1 dark:text-white/45",
+                  "label-mono",
+                  "text-[11px] tracking-[0.16em] text-gray-600 sm:pt-1 dark:text-white/55",
                 )}
               >
                 {label}
@@ -123,8 +123,8 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
       <section className="mt-14">
         <h2
           className={cn(
-            fontSourceCodePro.className,
-            "mb-8 text-[11px] tracking-[0.18em] text-gray-500 dark:text-white/45",
+            "label-mono",
+            "mb-8 text-[11px] tracking-[0.18em] text-gray-600 dark:text-white/55",
           )}
         >
           {t(project.shotKind === "diagram" ? "gallery_diagram" : "gallery")}（{project.shots.length}）
@@ -136,7 +136,6 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
               <button
                 type="button"
                 onClick={() => setOpenAt(i)}
-                aria-label={`${t("open_viewer")}：${item.caption}`}
                 className={cn(
                   "group block w-full cursor-zoom-in text-left",
                   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9882a]",
@@ -147,7 +146,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                 <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_10px_40px_-28px_rgba(0,0,0,0.6)] transition group-hover:border-[#e9882a]/60 dark:border-white/10 dark:bg-white/5">
                   <Image
                     src={item.src}
-                    alt={item.caption}
+                    alt={t("open_viewer")}
                     sizes="(max-width: 1024px) 100vw, 1024px"
                     quality={80}
                     placeholder="blur"
@@ -174,7 +173,6 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                   <button
                     type="button"
                     onClick={() => setOpenAt(index)}
-                    aria-label={`${t("open_viewer")}：${item.caption}`}
                     className={cn(
                       "group block w-full cursor-zoom-in text-left",
                       "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e9882a]",
@@ -188,7 +186,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
                     >
                       <Image
                         src={item.src}
-                        alt={item.caption}
+                        alt={t("open_viewer")}
                         fill
                         sizes="(max-width: 640px) 100vw, 480px"
                         quality={75}
@@ -204,7 +202,7 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
       </section>
 
       {(prev || next) && (
-        <nav className="mt-20 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
+        <nav aria-label={t("more")} className="mt-20 grid gap-3 border-t border-black/10 pt-8 sm:grid-cols-2 dark:border-white/10">
           {prev ? (
             <Link
               href={`/${locale}/projects/${prev.slug}`}
@@ -212,14 +210,14 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             >
               <span
                 className={cn(
-                  fontSourceCodePro.className,
-                  "flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
+                  "label-mono",
+                  "flex items-center gap-1 text-[10px] tracking-[0.14em] text-gray-600 dark:text-white/55",
                 )}
               >
-                <HiChevronLeft className="h-3.5 w-3.5" /> PREV
+                <HiChevronLeft className="h-3.5 w-3.5" /> {t("prev")}
               </span>
               <span className="mt-1.5 block text-sm text-gray-800 transition group-hover:text-[#e9882a] dark:text-white/80 dark:group-hover:text-yellow">
-                {pick(locale, prev.title, prev.title_ja, prev.title_zh)}
+                <Phrase>{pick(locale, prev.title, prev.title_ja, prev.title_zh)}</Phrase>
               </span>
             </Link>
           ) : (
@@ -233,14 +231,14 @@ export default function ProjectCase({ project, prev, next }: ProjectCaseProps) {
             >
               <span
                 className={cn(
-                  fontSourceCodePro.className,
-                  "flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-500 dark:text-white/45",
+                  "label-mono",
+                  "flex items-center justify-end gap-1 text-[10px] tracking-[0.14em] text-gray-600 dark:text-white/55",
                 )}
               >
-                NEXT <HiChevronRight className="h-3.5 w-3.5" />
+                {t("next")} <HiChevronRight className="h-3.5 w-3.5" />
               </span>
               <span className="mt-1.5 block text-sm text-gray-800 transition group-hover:text-[#e9882a] dark:text-white/80 dark:group-hover:text-yellow">
-                {pick(locale, next.title, next.title_ja, next.title_zh)}
+                <Phrase>{pick(locale, next.title, next.title_ja, next.title_zh)}</Phrase>
               </span>
             </Link>
           )}

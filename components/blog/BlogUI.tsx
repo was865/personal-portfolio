@@ -8,7 +8,6 @@ import BackLink from "@/components/BackLink"
 import { useTranslations } from "next-intl"
 import type { ContentLang } from "@/lib/utils"
 import type { Post } from "@/lib/notion/posts"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 
 interface BlogUIProps {
@@ -94,11 +93,11 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                 onClick={() => setFilter(f)}
                 aria-pressed={active}
                 className={cn(
-                  fontSourceCodePro.className,
+                  "label-mono",
                   "inline-flex h-11 items-center rounded-full px-4 text-[11px] tracking-[0.1em] transition",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9882a]",
                   active
-                    ? "bg-[#e9882a] text-white"
+                    ? "bg-[#e9882a] text-gray-950"
                     : "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/10 dark:text-white/60 dark:hover:bg-white/20",
                 )}
               >
@@ -149,8 +148,8 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                   <span
                     aria-hidden
                     className={cn(
-                      fontSourceCodePro.className,
-                      "absolute inset-0 flex items-end p-4 text-[12px] tracking-[0.08em] text-black/45",
+                      "label-mono",
+                      "absolute inset-0 flex items-end p-4 text-[12px] tracking-[0.08em] text-black/65",
                     )}
                   >
                     {post.tags[0] ?? ""}
@@ -163,8 +162,8 @@ const BlogUI = ({ posts, locale }: BlogUIProps) => {
                 <time
                   dateTime={post.publishedAt}
                   className={cn(
-                    fontSourceCodePro.className,
-                    "text-[11px] tracking-[0.12em] text-gray-500 dark:text-white/45",
+                    "label-mono",
+                    "text-[11px] tracking-[0.12em] text-gray-600 dark:text-white/55",
                   )}
                 >
                   {formatDate(post.publishedAt, locale)}

@@ -65,7 +65,7 @@ export default function WidgetWrapper({
       // キーボードで辿り着いたときは、隠れていても必ず出す。
       onFocusCapture={() => setHidden(false)}
       className={cn(
-        "fixed z-[100] flex flex-col items-center justify-between rounded-lg border border-white/40 bg-white/70 p-1 shadow-2xl backdrop-blur-[0.5rem] dark:border-slate-700 dark:bg-gray-950/50",
+        "fixed z-[100] print:hidden flex flex-col items-center justify-between rounded-lg border border-white/40 bg-white/70 p-1 shadow-2xl backdrop-blur-[0.5rem] dark:border-slate-700 dark:bg-gray-950/50",
         // 横向きだと右端が切り欠きや丸角に掛かる。セーフエリアと大きい方を取る。
         "bottom-[calc(var(--safe-bottom)+1.25rem)] right-[max(0.75rem,var(--safe-right))]",
         "sm:bottom-[calc(var(--safe-bottom)+3rem)] sm:right-[max(3rem,var(--safe-right))]",

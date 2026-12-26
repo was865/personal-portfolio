@@ -5,7 +5,6 @@ import React, { useMemo, useState, useRef } from "react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import Lightbox, { type LightboxItem } from "@/components/Lightbox"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 
 const CARD_OFFSET = 4
@@ -161,7 +160,7 @@ const CardStack: React.FC<CardStackProps> = ({ photos }) => {
         {/* 何枚あって、何ができるのか。ホバーで前に出す。 */}
         <div
           className={cn(
-            fontSourceCodePro.className,
+            "label-mono",
             // マウスではホバーで出す。ホバーの無いタッチ環境では出したままにする
             // （横に払えばめくれることが、見ただけでは分からないため）。
             // 折り返すとピルの形が崩れるので一行に固定する。

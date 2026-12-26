@@ -1,11 +1,11 @@
 import { useLocale, useTranslations } from "next-intl"
 import { FaGithub } from "react-icons/fa"
 import { HiArrowRight } from "react-icons/hi"
-import { fontSourceCodePro } from "@/config/fonts"
+import Phrase from "@/components/Phrase"
 import type { LocalizedText, ProjectDetailsData } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
-const label = "text-[11px] tracking-[0.16em] text-gray-500 dark:text-white/45"
+const label = "text-[11px] tracking-[0.16em] text-gray-600 dark:text-white/55"
 
 /** 画面だけでは伝わらない事例の補足（流れ・要点・評価・ソース）。 */
 export default function ProjectDetails({ details }: { details: ProjectDetailsData }) {
@@ -16,7 +16,7 @@ export default function ProjectDetails({ details }: { details: ProjectDetailsDat
   return (
     <section className="mt-14">
       {/* 回答の流れ。戻りの矢印は線で描かず、下の一文で説明する（狭い画面で折り返すため）。 */}
-      <h2 className={cn(fontSourceCodePro.className, label)}>{t("details_flow")}</h2>
+      <h2 className={cn("label-mono", label)}>{t("details_flow")}</h2>
       <ol className="mt-4 flex flex-wrap items-center gap-y-3">
         {details.flow.map((step, i) => (
           <li key={step.en} className="flex items-center">
@@ -36,7 +36,7 @@ export default function ProjectDetails({ details }: { details: ProjectDetailsDat
       <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {details.points.map((point) => (
           <li key={point.title.en}>
-            <h3 className="font-medium text-gray-900 dark:text-white">{tr(point.title)}</h3>
+            <h3 className="font-medium text-gray-900 dark:text-white"><Phrase>{tr(point.title)}</Phrase></h3>
             <p className="mt-2 text-sm leading-relaxed text-gray-700 dark:text-white/70">
               {tr(point.body)}
             </p>
@@ -44,7 +44,7 @@ export default function ProjectDetails({ details }: { details: ProjectDetailsDat
         ))}
       </ul>
 
-      <h2 className={cn(fontSourceCodePro.className, label, "mt-10")}>{t("details_eval")}</h2>
+      <h2 className={cn("label-mono", label, "mt-10")}>{t("details_eval")}</h2>
       <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
         {details.metrics.map((metric) => (
           <div key={metric.label.en} className="flex flex-col-reverse justify-end">

@@ -1,28 +1,39 @@
 {
   "IntroSection": {
-    "hello_im": "こんにちは、私は",
+    "hello_im": "はじめまして",
     "name": "オウ アンシン",
     "download_cv": "履歴書をダウンロード",
     "blog": "ブログ",
     "im_a": "I'm a ",
-    "role": "フルスタックエンジニア / AI Engineer",
-    "view_projects": "プロジェクトを見る"
+    "role": "フルスタックエンジニア / AIエンジニア",
+    "view_projects": "プロジェクトを見る",
+    "name_sub": "汪 安森 / Ansen Wang",
+    "glance_now": "現在",
+    "glance_now_v": "日本TCS テクニカルリード",
+    "glance_since": "開発経験",
+    "glance_since_v": "2020年7月から",
+    "glance_field": "専門",
+    "glance_field_v": "RAG・AIエージェント、業務システム",
+    "glance_cert": "資格",
+    "glance_cert_v": "E資格、JLPT N1",
+    "resume": "職務経歴書を見る"
   },
   "Header": {
+    "nav": "メインメニュー",
     "home": "ホーム",
     "about": "自己紹介",
     "projects": "プロジェクト",
     "skills": "スキル",
     "experiences": "経歴",
-    "contact": "連絡先"
+    "contact": "お問い合わせ"
   },
   "SectionName": {
     "home": "ホーム",
-    "about": "私について",
+    "about": "自己紹介",
     "projects": "主なプロジェクト",
     "skills": "スキル",
     "experiences": "経歴",
-    "contact": "連絡先"
+    "contact": "お問い合わせ"
   },
   "AboutSection": {
     "desc": "皆さん、こんにちは。私はWebアプリケーション開発とビジネスシステムの経験を持つソフトウェアエンジニアです。山形大学文化システム専攻の修士号と成都医学院大学臨床医学院リハビリテーション学科の学士号を取得しています。多様な学術的背景にもかかわらず、TypeScript、JavaScript、React、Pythonなどの技術を活用したフルスタック開発に特化したソフトウェア開発のキャリアを築いてきました。",
@@ -32,7 +43,7 @@
     "para4": "開発者としてさらに成長するための新しい挑戦と機会を常に探しています。協力に興味がある方や、私の仕事について質問がある方は、お気軽にご連絡ください！",
     "intro_start": "こんにちは！私は",
     "intro_name": "アンシン",
-    "intro_end": "です。ソフトウェアエンジニアとして、Web開発とAI開発応用に注力しています。趣味はゲームと撮影です。",
+    "intro_end": "です。業務システムのWeb開発と、RAG・AIエージェントの開発に取り組んでいます。趣味はゲームと写真です。",
     "photos_title": "撮影した写真",
     "photo_caption": "写真 {n}",
     "photo_open": "写真 {n} を開く",
@@ -41,7 +52,8 @@
     "view_blog": "ブログを読む"
   },
   "ProjectsSection": {
-    "view_all": "全てのプロジェクトを見る",
+    "more": "ほかのプロジェクト",
+    "view_all": "すべてのプロジェクトを見る",
     "view_case": "{count}枚の画面を見る",
     "back": "プロジェクト一覧",
     "gallery": "画面",
@@ -55,11 +67,14 @@
     "details_flow": "回答の流れ",
     "details_eval": "評価",
     "gallery_diagram": "図",
-    "view_case_diagram": "{count}枚の図を見る"
+    "view_case_diagram": "{count}枚の図を見る",
+    "prev": "前のプロジェクト",
+    "next": "次のプロジェクト"
   },
   "Blog": {
-    "title": "My Blog",
-    "description": "powered by Notion API",
+    "more": "ほかの記事",
+    "title": "ブログ",
+    "description": "AI開発とエンジニアリングについて書いています。",
     "tags": "タグ",
     "back": "ホームへ",
     "filter_label": "記事の言語で絞り込む",
@@ -74,8 +89,8 @@
     "translations": "この記事の他の言語版"
   },
   "OpenBadge": {
-    "title": "OpenBadge",
-    "description": "認証された資格証明",
+    "title": "オープンバッジ",
+    "description": "検証できる資格証明",
     "clickToView": "クリックして詳細を見る",
     "viewBadge": "認定証を見る",
     "badgeTitle": "JDLA Deep Learning for ENGINEER",
@@ -97,8 +112,8 @@
     "hint_zoom": "← → 移動 · SPACE 拡大 · ESC 閉じる"
   },
   "Metadata": {
-    "title": "Ansen Wang - フルスタックエンジニア / AI Engineer",
-    "description": "Ansen Wang のポートフォリオ。フルスタック開発と AI エンジニアリングのプロジェクト、スキル、経歴、ブログ。"
+    "title": "オウ アンシン（Ansen Wang）｜フルスタックエンジニア / AIエンジニア",
+    "description": "フルスタックエンジニア / AIエンジニア、オウ アンシンのポートフォリオ。出典を確かめられるRAGやAIエージェントの開発事例、職務経歴、技術ブログを掲載しています。"
   },
   "Links": {
     "github": "GitHub",
@@ -156,5 +171,18 @@
     "email": "メールを送る",
     "copy": "アドレスをコピー",
     "copied": "コピーしました"
+  },
+  "Footer": {
+    "about": "このサイトについて",
+    "built": "React と Next.js、TypeScript、Tailwind CSS、Motion で作り、Vercel で公開しています。"
+  },
+  "ErrorPage": {
+    "nf_title": "ページが見つかりません",
+    "nf_body": "URL が変わったか、削除された可能性があります。",
+    "err_title": "エラーが発生しました",
+    "err_body": "もう一度読み込んでも直らないときは、時間をおいてお試しください。",
+    "retry": "再読み込み",
+    "home": "ホームへ",
+    "blog": "ブログを見る"
   }
 }

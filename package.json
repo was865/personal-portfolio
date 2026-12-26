@@ -31,8 +31,7 @@
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4.0.12",
-    "typescript": "^5.4.5",
-    "use-sound": "^4.0.1"
+    "typescript": "^5.4.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

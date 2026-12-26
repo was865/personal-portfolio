@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl"
 import { HiOutlineSearch } from "react-icons/hi"
-import { fontSourceCodePro } from "@/config/fonts"
 import { cn } from "@/lib/utils"
 import { ASK_OPEN_EVENT } from "./Ask"
 
@@ -27,7 +26,7 @@ export function AskBar() {
       <kbd
         aria-hidden
         className={cn(
-          fontSourceCodePro.className,
+          "label-mono",
           "hidden rounded-md border border-black/10 px-1.5 py-0.5 text-[11px] text-gray-500 sm:block dark:border-white/15 dark:text-white/50",
         )}
       >

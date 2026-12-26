@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import SectionHeading from "@/components/SectionHeading"
+import { useSectionInView } from "@/lib/hooks"
 import { siteConfig } from "@/config/site"
 
 const button =
@@ -12,6 +13,7 @@ const button =
 /** ページの終わり。最後まで読んだ人の次の一歩を置く。 */
 export default function Contact() {
   const t = useTranslations("Contact")
+  const { ref } = useSectionInView("Contact")
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -31,7 +33,8 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="mb-28 w-full max-w-[40rem] scroll-mt-28 px-4 text-center">
+    // 高さが足りないと、ページの下端まで来ても画面の中ほどに届かず、ナビが切り替わらない。
+    <section ref={ref} id="contact" className="mb-16 flex min-h-[60svh] w-full max-w-[40rem] scroll-mt-28 flex-col justify-center px-4 text-center">
       <SectionHeading>{t("title")}</SectionHeading>
       <p className="text-balance leading-relaxed text-gray-700 dark:text-white/70">{t("body")}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import Header from "@/components/Header"
 import ProjectCase from "@/components/ProjectCase"
 import { projectsData } from "@/lib/data"
+import { localizedAlternates } from "@/config/site"
 import { locales } from "@/i18n/routing"
 
 type Props = {
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props) {
     locale === "zh" ? project.desc_zh : locale === "ja" ? project.desc_ja : project.description
 
   return {
-    title: `${title} — Ansen Wang`,
+    title: `${title} — ${locale === "ja" ? "オウ アンシン" : "Ansen Wang"}`,
+    alternates: localizedAlternates(locale, `/projects/${slug}`),
     description,
     openGraph: { title, description, images: [project.shots[0].src.src] },
   }

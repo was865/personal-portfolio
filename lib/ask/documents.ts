@@ -4,6 +4,7 @@ import {
   experiencesData,
   experiencesDataJa,
   experiencesDataZn,
+  type ExperienceItem,
   projectsData,
   skillGroups,
   skillsDataWithIcons,
@@ -52,13 +53,13 @@ export async function buildAskDocuments(locale: Locale): Promise<AskDoc[]> {
     })
   }
 
-  const experiences = { en: experiencesData, ja: experiencesDataJa, zh: experiencesDataZn }[locale]
+  const experiences: ExperienceItem[] = { en: experiencesData, ja: experiencesDataJa, zh: experiencesDataZn }[locale]
   experiences.forEach((e, i) => {
     docs.push({
       id: `experience-${i}`,
       kind: "experience",
       title: `${e.title} · ${e.location}`,
-      sentences: toSentences(e.description),
+      sentences: [...toSentences(e.description), ...(e.points ?? []), ...(e.stack ? [e.stack] : [])],
       // 日付（「現在」「至今」を含む）と、職歴か学歴か。
       keywords: `${e.date} ${/大学|大学院|university|研究生院|学院/i.test(e.title) ? "education" : "experience company"}`,
       href: `/${locale}#experience`,

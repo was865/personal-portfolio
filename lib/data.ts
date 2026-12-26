@@ -1,7 +1,7 @@
 import React from "react";
 import type { StaticImageData } from "next/image";
 import { FaReact, FaGithub, FaPython, FaGitlab, FaNodeJs } from "react-icons/fa";
-import { LuGraduationCap, LuMusic } from "react-icons/lu";
+import { LuGraduationCap } from "react-icons/lu";
 import { BiLogoGit } from "react-icons/bi";
 import { FaCode, FaAws, FaDatabase, FaRobot } from "react-icons/fa6";
 import {
@@ -42,9 +42,6 @@ import employee_manager_dashboard from "@/public/images/projects/employee-manage
 import employee_manager_leave from "@/public/images/projects/employee-manager-leave.webp";
 import employee_manager_responsive from "@/public/images/projects/employee-manager-responsive.webp";
 import employee_manager_schedule from "@/public/images/projects/employee-manager-schedule.webp";
-import gemini from "@/public/ai-images/gemini.jpg";
-import midjourney from "@/public/ai-images/midjourney.jpg";
-import dalle from "@/public/ai-images/dalle.jpg";
 
 export const links = [
     {
@@ -67,146 +64,218 @@ export const links = [
         name: "Experiences",
         hash: "#experience",
     },
+    {
+        name: "Contact",
+        hash: "#contact",
+    },
 ] as const;
 
-export const experiencesData = [
+export const experiencesData: ExperienceItem[] = [
     {
         title: "Tata Consultancy Services Japan",
-        location: "Technical Lead / Fullstack Engineer",
-        description:
-            "IT services and consulting company, a joint venture between the Tata Group and Mitsubishi Corporation. As a technical lead, I drive the modernization of core business systems for large B2B enterprises — requirement analysis, technical validation, architecture definition, design and development — working alongside client business teams under a spec-driven development (SDD) process. Tech stack: React, Next.js, Node.js and AWS (EC2, S3, Lambda).",
+        location: "Technical Lead / Full-stack Engineer",
+        description: "IT services and consulting company, a joint venture between the Tata Group and Mitsubishi Corporation. Technical lead on the modernization of core business systems for large enterprises.",
+        points: [
+            "Work with client business teams from requirement analysis, technical validation and architecture through to design and development",
+            "Run the work with spec-driven development (SDD)",
+        ],
+        stack: "React / Next.js / Node.js / AWS (EC2, S3, Lambda)",
         icon: React.createElement(FaCode),
-        date: "2026 Aug - Present",
+        date: "Aug 2026 – Present",
     },
     {
         title: "Sunborn Corporation",
         location: "Software Engineer",
-        description:
-            "Working on various projects including development of consolidated accounting systems for major trading companies. Responsible for detailed design, development, testing, and production operations. Technical stack includes TypeScript, Python, SQL, React, Django, AWS, dbt, Power BI, and Snowflake databases. Successfully improved code maintainability through readable SQL and thorough dbt execution verification.",
+        description: "Several projects, including a consolidated accounting system for major trading companies.",
+        points: [
+            "Detailed design, development, testing and production operations",
+            "Improved maintainability with readable SQL and thorough checks of dbt runs",
+        ],
+        stack: "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         icon: React.createElement(FaCode),
-        date: "2023 Jan - 2026 Jul",
+        date: "Jan 2023 – Jul 2026",
     },
     {
-        title: "Otus Corporation (Part-time)",
-        location: "Web Developer",
-        description:
-            "Side job while working full-time. Developing portal sites for gas and electricity contractors and converting core system functions to web applications. Using technologies like PHP/CakePHP, TypeScript/Next.js/Prisma. Successfully led initial sprints of a project alone, building a highly extensible project base with component development focused on reusability (Atomic design, Storybook). Later served as tech lead for the India offshore team — designing and developing new features, handing over specifications, reviewing code, and sharing knowledge across the team.",
+        title: "Otus Corporation (side job)",
+        location: "Web Engineer",
+        description: "Alongside full-time work: a portal site for gas and electricity customers, and web versions of core system functions.",
+        points: [
+            "Handled the first sprints alone and built an extensible, reusable base with Atomic Design and Storybook",
+            "Later tech lead for the offshore team in India: designed and built new features, handed over specifications, reviewed code and shared knowledge",
+        ],
+        stack: "PHP / CakePHP / TypeScript / Next.js / Prisma",
         icon: React.createElement(FaReact),
-        date: "2022 Oct - 2026 Mar",
+        date: "Oct 2022 – Mar 2026",
     },
     {
         title: "M.S.I Corporation",
         location: "Software Engineer",
-        description:
-            "Developed business management systems for factory operations and created a staff location management web application from scratch that was later commercialized. Worked on full-stack development using C#, JavaScript, .Net, Azure, Express, Node.js, and databases like SQL Server, SQLite, and PostgreSQL. During this period, passed the JDLA Deep Learning for ENGINEER certification.",
+        description: "Business management systems for factories.",
+        points: [
+            "Built a web app that shows where staff are from scratch; it later became a commercial product",
+            "Full-stack work, from the UI to the database",
+            "Passed JDLA Deep Learning for ENGINEER while working here",
+        ],
+        stack: "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
         icon: React.createElement(FaCode),
-        date: "2020 Jul - 2022 Oct",
+        date: "Jul 2020 – Oct 2022",
     },
     {
         title: "Graduate School, Yamagata University",
         location: "Master's in Cultural Systems",
-        description:
-            "Completed graduate studies in the Faculty of Humanities and Social Sciences, Cultural Systems program. During this period, began working part-time at M.S.I Corporation, which led to full-time employment after graduation.",
+        description: "Graduate School of Humanities and Social Sciences. Started at M.S.I Corporation as an intern and joined full-time after graduating.",
         icon: React.createElement(LuGraduationCap),
-        date: "2019 Apr - 2021 Mar",
+        date: "Apr 2019 – Mar 2021",
     },
     {
         title: "Chengdu Medical College University",
         location: "Bachelor's in Rehabilitation Medicine",
-        description:
-            "Completed undergraduate studies in the Faculty of Clinical Medicine, Department of Rehabilitation. Also obtained Level 3 National Public Nutritionist certification in China and passed the Japanese Language Proficiency Test (JLPT N1) during this period.",
+        description: "Faculty of Clinical Medicine, Department of Rehabilitation. Also earned China's Level 3 National Public Nutritionist certificate and passed JLPT N1.",
         icon: React.createElement(LuGraduationCap),
-        date: "2013 Sep - 2017 Jun",
+        date: "Sep 2013 – Jun 2017",
     },
 ]
 
-export const experiencesDataZn = [
+export const experiencesDataZn: ExperienceItem[] = [
     {
-        "title": "日本塔塔咨询服务有限公司（TCS Japan）",
-        "location": "技术负责人 / 全栈工程师",
-        "description": "塔塔集团与三菱商事合资的IT服务与咨询公司。作为技术负责人（Technical Lead），负责大型toB企业基干系统的现代化改造（Modernization）。与客户业务团队协作，以规范驱动开发（SDD）推进业务需求分析、技术验证、架构制定与设计开发。技术栈为React、Next.js、Node.js与AWS（EC2、S3、Lambda）。",
+        title: "日本塔塔咨询服务有限公司（TCS Japan）",
+        location: "技术负责人 / 全栈工程师",
+        description: "塔塔集团与三菱商事合资的 IT 服务与咨询公司。作为技术负责人，负责大型企业核心业务系统的现代化改造。",
+        points: [
+            "与客户业务团队协作，推进需求分析、技术验证、架构制定，直到设计与开发",
+            "以规范驱动开发（SDD）的方式进行",
+        ],
+        stack: "React / Next.js / Node.js / AWS（EC2、S3、Lambda）",
         icon: React.createElement(FaCode),
-        "date": "2026年8月 - 至今"
+        date: "2026年8月 – 至今",
     },
     {
-        "title": "株式会社Sunborn",
-        "location": "软件工程师",
-        "description": "负责多个项目，包括为大型贸易公司开发合并会计系统。担任详细设计、开发、测试和生产运营职责。技术栈包括TypeScript、Python、SQL、React、Django、AWS、dbt、Power BI和Snowflake数据库。通过编写可读性强的SQL和彻底的dbt执行效果验证，成功提高了代码的可维护性。",
+        title: "株式会社Sunborn",
+        location: "软件工程师",
+        description: "负责多个项目，包括面向大型商社的合并会计系统。",
+        points: [
+            "负责详细设计、开发、测试和生产环境运维",
+            "编写可读性强的 SQL，并彻底验证 dbt 的执行结果，提高了可维护性",
+        ],
+        stack: "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         icon: React.createElement(FaCode),
-        "date": "2023年1月 - 2026年7月"
+        date: "2023年1月 – 2026年7月",
     },
     {
-        "title": "株式会社Otus（兼职）",
-        "location": "Web开发工程师",
-        "description": "全职工作的同时进行兼职。为燃气和电力承包商开发门户网站，并将核心系统功能转换为Web应用程序。使用PHP/CakePHP、TypeScript/Next.js/Prisma等技术。成功独自领导项目的初始冲刺阶段，构建了高度可扩展的项目基础，组件开发注重重用性（原子设计、Storybook）。后期作为印度离岸（offshore）团队的技术负责人（Tech Lead），负责新功能的设计开发、规格交接与代码评审，以及团队知识共享。",
-        "icon": React.createElement(FaReact),
-        "date": "2022年10月 - 2026年3月"
+        title: "株式会社Otus（副业）",
+        location: "Web 开发工程师",
+        description: "在本职工作之外参与。开发面向燃气和电力签约用户的门户网站，并把核心系统的功能改造为 Web 应用。",
+        points: [
+            "独自承担项目初期的冲刺，用 Atomic Design 和 Storybook 搭建了易扩展、可复用的基础",
+            "后期担任印度离岸团队的技术负责人，负责新功能的设计开发、规格交接、代码评审和知识共享",
+        ],
+        stack: "PHP / CakePHP / TypeScript / Next.js / Prisma",
+        icon: React.createElement(FaReact),
+        date: "2022年10月 – 2026年3月",
     },
     {
-        "title": "株式会社M.S.I",
-        "location": "软件工程师",
-        "description": "为工厂运营开发业务管理系统，并从零开始创建了员工位置管理Web应用程序，该应用后来实现了商业化。进行全栈开发，使用C#、JavaScript、.Net、Azure、Express、Node.js和SQL Server、SQLite、PostgreSQL等数据库。在职期间通过了JDLA Deep Learning for ENGINEER认证。",
-        "icon": React.createElement(FaCode),
-        "date": "2020年7月 - 2022年10月"
+        title: "株式会社M.S.I",
+        location: "软件工程师",
+        description: "为工厂开发业务管理系统。",
+        points: [
+            "从零开发员工在岗状态管理 Web 应用，后来成为公司对外销售的产品",
+            "从界面到数据库的全栈开发",
+            "在职期间通过 JDLA Deep Learning for ENGINEER（E 资格）认证",
+        ],
+        stack: "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
+        icon: React.createElement(FaCode),
+        date: "2020年7月 – 2022年10月",
     },
     {
-        "title": "山形大学研究生院",
-        "location": "文化系统专业硕士",
-        "description": "完成了人文社会科学研究科文化系统专业的研究生学习。在此期间，开始在M.S.I公司实习，毕业后正式入职。",
-        "icon": React.createElement(LuGraduationCap),
-        "date": "2019年4月 - 2021年3月"
+        title: "山形大学研究生院",
+        location: "人文社会科学研究科 文化系统专业 硕士",
+        description: "硕士毕业。在读期间开始在 M.S.I 公司实习，毕业后正式入职。",
+        icon: React.createElement(LuGraduationCap),
+        date: "2019年4月 – 2021年3月",
     },
     {
-        "title": "成都医学院大学",
-        "location": "康复医学学士",
-        "description": "完成了临床医学系康复学专业的本科学习。在此期间，还取得了中国三级国家公共营养师资格证书，并通过了日语能力测试（JLPT N1）。",
-        "icon": React.createElement(LuGraduationCap),
-        "date": "2013年9月 - 2017年6月"
+        title: "成都医学院大学",
+        location: "临床医学系 康复医学 学士",
+        description: "本科毕业。在读期间取得国家三级公共营养师资格，并通过日语能力考试 N1。",
+        icon: React.createElement(LuGraduationCap),
+        date: "2013年9月 – 2017年6月",
     },
 ]
 
-export const experiencesDataJa = [
+/** points と stack は任意（学歴には無い）。 */
+export type ExperienceItem = {
+    title: string
+    location: string
+    description: string
+    points?: string[]
+    stack?: string
+    icon: React.ReactElement
+    date: string
+}
+
+export const experiencesDataJa: ExperienceItem[] = [
     {
         "title": "日本タタ・コンサルタンシー・サービシズ株式会社",
         "location": "テクニカルリード / フルスタックエンジニア",
-        "description": "タタ・グループと三菱商事の合弁によるITサービス・コンサルティング企業。テクニカルリードとして、大手toB企業の基幹システムのモダナイゼーションを担当。顧客のビジネスチームと協働しながら、ビジネス要件分析・技術検証・アーキテクチャ策定から設計・開発までをスペック駆動開発（SDD）で推進している。技術スタックは React / Next.js / Node.js / AWS（EC2、S3、Lambda）。",
+        "description": "タタ・グループと三菱商事の合弁によるITサービス・コンサルティング企業。大手企業の基幹システムのモダナイゼーションを、テクニカルリードとして担当。",
+        "points": [
+            "顧客の業務部門と協働し、要件分析、技術検証、アーキテクチャ策定から設計・開発までを推進",
+            "仕様駆動開発（SDD）で進行",
+        ],
+        "stack": "React / Next.js / Node.js / AWS（EC2・S3・Lambda）",
         "icon": React.createElement(FaCode),
-        "date": "2026年8月 - 現在"
+        "date": "2026年8月〜現在"
     },
     {
         "title": "株式会社Sunborn",
         "location": "ソフトウェアエンジニア",
-        "description": "大手商社向けの連結会計システム開発など複数のプロジェクトを担当。詳細設計、開発、テスト、本番運用の責任者として活躍。技術スタックはTypeScript、Python、SQL、React、Django、AWS、dbt、Power BI、Snowflakeデータベースなど。",
+        "description": "大手商社向けの連結会計システムなど、複数のプロジェクトを担当。",
+        "points": [
+            "詳細設計、開発、テスト、本番運用を担当",
+            "読みやすいSQLと、dbtの実行結果の検証を徹底し、保守性を改善",
+        ],
+        "stack": "TypeScript / Python / SQL / React / Django / AWS / dbt / Power BI / Snowflake",
         "icon": React.createElement(FaCode),
-        "date": "2023年1月 - 2026年7月"
+        "date": "2023年1月〜2026年7月"
     },
     {
         "title": "株式会社オータス（副業）",
-        "location": "Webデベロッパー",
-        "description": "本業と並行して副業に従事。ガス・電気契約者向けのポータルサイト開発や、基幹システム機能のWebアプリケーション化を担当。PHP/CakePHP、TypeScript/Next.js/Prismaなどの技術を活用。プロジェクト始動期のスプリントを一人で担当し、Atomic design、Storybook、jestの活用により、拡張性、メンテナンス性の高いプロジェクトのベースを構築。後半はインドのオフショアチームのテックリードとして、新規機能の設計開発、仕様共有・コードレビュー、チームのナレッジ共有を担当した。",
+        "location": "Webエンジニア",
+        "description": "本業と並行して参画。ガス・電気の契約者向けポータルサイトの開発と、基幹システム機能のWebアプリケーション化を担当。",
+        "points": [
+            "立ち上げ期のスプリントを一人で担当し、Atomic Design、Storybook、Jest で拡張・保守しやすい土台を構築",
+            "後半はインドのオフショアチームのテックリードとして、新機能の設計・開発、仕様の引き継ぎ、コードレビュー、ナレッジ共有を担当",
+        ],
+        "stack": "PHP / CakePHP / TypeScript / Next.js / Prisma",
         "icon": React.createElement(FaReact),
-        "date": "2022年10月 - 2026年3月"
+        "date": "2022年10月〜2026年3月"
     },
     {
         "title": "株式会社エム・エス・アイ",
         "location": "ソフトウェアエンジニア",
-        "description": "工場向け業務管理システムの開発を担当。また、社員の在席状態管理Webアプリケーションをゼロから開発し、後に自社製品として商品化された。C#、.Net、JavaScript、Express、Node.js、Azureなどを使用し、SQL Server、SQLite、PostgreSQLなどのデータベースでフルスタック開発を担当。業務と並行してAI分野の学習にも取り組み、JDLA Deep Learning for ENGINEER認定を取得した。",
+        "description": "工場向け業務管理システムの開発を担当。",
+        "points": [
+            "社員の在席状況を管理するWebアプリケーションをゼロから開発。後に自社製品として商品化",
+            "画面からデータベースまでフルスタックで担当",
+            "在職中に JDLA Deep Learning for ENGINEER（E資格）に合格",
+        ],
+        "stack": "C# / .NET / JavaScript / Express / Node.js / Azure / SQL Server / SQLite / PostgreSQL",
         "icon": React.createElement(FaCode),
-        "date": "2020年7月 - 2022年10月"
+        "date": "2020年7月〜2022年10月"
     },
     {
         "title": "山形大学大学院",
-        "location": "人文社会科学研究科・文化システム専攻",
-        "description": "人文社会科学研究科・文化システム専攻の修士課程を修了。この期間中、株式会社エム・エス・アイでインターンを始め、卒業後に正式入社する。",
+        "location": "人文社会科学研究科 文化システム専攻",
+        "description": "修士課程を修了。在学中に株式会社エム・エス・アイでインターンを始め、修了後に正式入社。",
         "icon": React.createElement(LuGraduationCap),
-        "date": "2019年4月 - 2021年3月"
+        "date": "2019年4月〜2021年3月"
     },
     {
         "title": "成都医学院大学",
-        "location": "臨床医学部リハビリテーション学科",
-        "description": "臨床医学部リハビリテーション学科の学士課程を修了。この期間中、中国の国家公共栄養師（三級）資格を取得し、日本語能力試験（JLPT・N1）にも合格。",
+        "location": "臨床医学部 リハビリテーション学科",
+        "description": "学士課程を修了。在学中に中国の国家公共栄養師（三級）を取得し、日本語能力試験 N1 に合格。",
         "icon": React.createElement(LuGraduationCap),
-        "date": "2013年9月 - 2017年6月"
+        "date": "2013年9月〜2017年6月"
     },
 ]
 
@@ -315,7 +384,7 @@ const aragLgDetails: ProjectDetailsData = {
             },
             "body": {
                 "zh": "在四套题集上分别打开和关闭审核规则做对比，删掉了 6 条看不出效果的规则，保留 7 条。",
-                "ja": "4 つの題集で確認の規則を入れた場合と止めた場合を比べ、効き目の見えない 6 種を消して 7 種を残した。",
+                "ja": "4 つの問題集で、確認の規則を入れた場合と外した場合を比較。効果が見られない 6 種を削除し、7 種を残した。",
                 "en": "Review rules were switched on and off across four question sets. Six that showed no benefit were removed and seven were kept."
             }
         }
@@ -325,7 +394,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.993",
             "label": {
                 "zh": "引用召回率",
-                "ja": "Citation Recall",
+                "ja": "引用の再現率",
                 "en": "Citation recall"
             }
         },
@@ -333,7 +402,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.944",
             "label": {
                 "zh": "引用精确率",
-                "ja": "Citation Precision",
+                "ja": "引用の適合率",
                 "en": "Citation precision"
             }
         },
@@ -341,7 +410,7 @@ const aragLgDetails: ProjectDetailsData = {
             "value": "0.964",
             "label": {
                 "zh": "关键事实覆盖率",
-                "ja": "Key-fact Recall",
+                "ja": "重要事実の再現率",
                 "en": "Key-fact recall"
             }
         },
@@ -356,7 +425,7 @@ const aragLgDetails: ProjectDetailsData = {
     ],
     "metricsNote": {
         "zh": "自建的模拟企业文档题集，共 69 题；2026 年 12 月 11 日在一台 MacBook 上用本地模型测得，不是真实业务数据。",
-        "ja": "自作の模擬社内文書による 69 題。2026 年 12 月 11 日、MacBook 1 台とローカルモデルで測定。実業務のデータではない。",
+        "ja": "自作の模擬社内文書による 69 問。2026 年 12 月 11 日に、MacBook 1 台とローカルモデルで測定。実際の業務データではない。",
         "en": "Measured on 11 December 2026 with a local model on one MacBook, using a self-built set of 69 questions over simulated company documents, not production data."
     }
 }
@@ -374,7 +443,7 @@ export const projectsData = [
                   },
                   "decisions": {
                             "zh": "MinerU 做版面解析，BGE-M3 向量配 Qdrant 混合检索（RRF → rerank → 邻近扩展）。Agent 循环在证据不足时自动重新检索，所以多跳问题能一次跨多份文档得出结论。",
-                            "ja": "MinerU でレイアウト解析、BGE-M3 埋め込みと Qdrant のハイブリッド検索（RRF → rerank → 近傍拡張）。根拠不足をエージェントループが検知して再検索するので、多ホップの問いも一度に解ける。",
+                            "ja": "MinerU でレイアウトを解析し、BGE-M3 の埋め込みと Qdrant のハイブリッド検索（RRF → rerank → 近傍拡張）で探す。根拠が足りないことをエージェントが検知して検索し直すので、複数の文書にまたがる質問（マルチホップ）にも一度で答えられる。",
                             "en": "MinerU for layout parsing, BGE-M3 embeddings with Qdrant hybrid search (RRF → rerank → neighbour expansion). The agent loop re-queries when evidence falls short, so multi-hop questions resolve in one pass."
                   },
                   "role": {
@@ -394,14 +463,14 @@ export const projectsData = [
         "description":
             "An agentic RAG assistant that reaches across stamped scans, handwritten notes, flowchart photos and multi-page PDFs, and answers with inline citations. On top of MinerU layout parsing, BGE-M3 embeddings and Qdrant hybrid search (RRF → rerank → neighbour expansion), the agent loop (rewrite → retrieve → grade → answer → verify) re-queries whenever the evidence falls short, so multi-hop questions resolve across several documents at once.",
         "desc_zh": "可跨盖章扫描件、手写批注、流程图照片与多页PDF检索，并生成带引用回答的智能体RAG助手。在 MinerU 版面解析、BGE-M3 向量与 Qdrant 混合检索（RRF → rerank → 邻近扩展）之上，Agent 循环（改写 → 检索 → 相关性判定 → 回答 → 校验）会在证据不足时自动重新检索，因此多跳问题可以一次性跨多份文档得出结论。",
-        "desc_ja": "押印スキャン帳票・手書き注記・フロー図の写真・複数ページPDFまで横断検索し、引用付きで回答するエージェント型RAGアシスタント。MinerUのレイアウト解析、BGE-M3の埋め込み、Qdrantのハイブリッド検索（RRF → rerank → 近傍拡張）の上で、エージェントループ（書き換え → 検索 → 関連性判定 → 回答 → 検証）が根拠不足を検知して再検索するため、多ホップの問いも複数文書をまたいで解ける。",
+        "desc_ja": "押印のあるスキャン帳票、手書きの注記、フロー図の写真、複数ページのPDFまで横断して検索し、出典付きで回答する社内ナレッジアシスタント。根拠が足りなければエージェントが自分で検索し直すため、複数の文書にまたがる質問にも答えられる。",
         "tags": ["Agentic RAG", "LangGraph", "AI SDK", "OpenAI", "Claude", "Qdrant", "BGE-M3", "MinerU", "FastAPI", "Next.js"],
         "shots": [
             {
                 src: arag_answer_multihop,
                 caption: {
                     en: "Multi-hop root-cause analysis across five documents",
-                    ja: "多ホップ根因分析：5文書をまたぐ時系列",
+                    ja: "マルチホップの原因分析：5文書をまたぐ時系列",
                     zh: "多跳根因分析：跨五份文档的时间线",
                 },
             },
@@ -504,12 +573,12 @@ export const projectsData = [
         "caseStudy": {
                   "problem": {
                             "zh": "协商交期要人工在 ERP 里查未出库订单和即时库存，再对着交付周期表和工作日历算，算完还要解释依据。",
-                            "ja": "交渉用の納期を出すのに、ERP で未出荷注文と即時在庫を人手で調べ、リードタイム表と稼働カレンダーを突き合わせて計算し、根拠も説明する必要があった。",
+                            "ja": "交渉に使う納期を出すには、ERP で未出荷の受注と即時在庫を人手で調べ、リードタイム表と稼働カレンダーを突き合わせて計算し、根拠も説明する必要があった。",
                             "en": "Quoting a delivery date meant manually pulling open orders and live stock from the ERP, working it out against lead-time tables and the working calendar, then explaining the reasoning."
                   },
                   "decisions": {
                             "zh": "做成插件式能力包，从金蝶 ERP 取数后自动推算。逐字段展示测算依据，业务人员能核对每一个数字，确认后一键写回销售订单。",
-                            "ja": "プラグイン式の能力パックにし、Kingdee ERP から取得して自動で算出。項目ごとに根拠を出して担当者が数字を確認でき、確定すると受注に書き戻す。",
+                            "ja": "プラグインとして実装し、Kingdee（金蝶）ERP から取得したデータで納期を自動計算。項目ごとに根拠を示して担当者が数字を確かめられるようにし、確定すると受注伝票に書き戻す。",
                             "en": "Built as a plug-in capability pack that reads Kingdee ERP and computes the date. Every field shows its basis so staff can check each number, then write it back to the sales order in one step."
                   },
                   "role": {
@@ -529,7 +598,7 @@ export const projectsData = [
         "description":
             "Plug-in capability packages that turn the assistant into an agent operating the company's ERP (Kingdee). It pulls open orders and live stock, derives a negotiated delivery date from the production cycle table and the working calendar, shows the derivation field by field so a planner can check every number, and writes the agreed date back to the sales order.",
         "desc_zh": "将助手扩展为可操作业务系统的插件式能力包。从金蝶 ERP 取得未出库订单与即时库存，按交付周期表与工作日历推算协商交期；逐字段展示测算依据，业务人员可以核对每一个数字，确认后一键写回销售订单。",
-        "desc_ja": "アシスタントを業務システム操作エージェントに変えるプラグイン型の能力パッケージ。金蝶ERPから受注残と即時在庫を取得し、納期テーブルと稼働カレンダーで協議納期を算出する。根拠をフィールド単位で示すので担当者が数字を検証でき、確定した納期は受注伝票へ書き戻せる。",
+        "desc_ja": "ARag を、業務システムを操作できるエージェントへ拡張するプラグイン。Kingdee（金蝶）ERP から未出荷の受注と即時在庫を取得し、リードタイム表と稼働カレンダーから納期案を算出する。項目ごとに計算の根拠を示すので担当者が数字を確かめられ、確定した納期は受注伝票へ書き戻せる。",
         "tags": ["Business Agent", "Tool Use", "MCP", "Kingdee ERP", "Capability SDK", "AI SDK", "DeepSeek", "TypeScript", "Postgres", "Docker"],
         "shots": [
             {
@@ -595,11 +664,11 @@ export const projectsData = [
         },
         "title": "Contract Analyzer: Analyze contracts with AI",
         "title_zh": "AI合同分析：使用AI分析合同风险并提出修改建议",
-        "title_ja": "AI契約書分析：AIによる契約リスク分析と提案",
+        "title_ja": "AI契約書分析：契約リスクの分析と提案",
         "description":
             "This is a project that analyzes contracts with AI. It is a web application that allows users to upload a contract and analyze it with AI.",
         "desc_zh": "使用AI分析合同风险的Web应用程序。它允许用户上传合同并使用AI分析合同风险并提出修改建议。",
-        "desc_ja": "AIによる契約リスク分析のWebアプリケーションです。ユーザーは契約書をアップロードし、AIによって契約リスクを分析し、分析結果・提案をUIで表示。",
+        "desc_ja": "契約書をアップロードすると、AIが契約リスクを分析し、結果と提案を画面に表示するWebアプリケーション。",
         "tags": ["OpenAI", "GPT-5", "AI", "LLM",  "Prompt Engineering", "Web", "Python", "TypeScript", "Vercel"],
         "shots": [
             {
@@ -657,11 +726,11 @@ export const projectsData = [
         },
         "title": "Employee Management System: Manage employees with Google Calendar API",
         "title_zh": "员工管理系统：使用Google Calendar API实时查看管理员工的日程与目前状态",
-        "title_ja": "従業員管理システム：Google Calendar APIによる従業員の日程と状態をリアルタイムで確認",
+        "title_ja": "従業員管理システム：予定と状態をリアルタイムに確認",
         "description": "This is a project that manages employees with Google Calendar API. It is a web application that allows users to manage employees with Google Calendar API and check the schedule and status of employees in real time.",
         "desc_zh": "使用Google Calendar API管理员工的Web应用程序。它允许用户管理员工并使用Google Calendar API实时查看管理员工的日程与目前状态。",
-        "desc_ja": "Google Calendar APIを使用した従業員管理システムです。従業員の日程と状態をリアルタイムで確認できます。",
-        "tags": ["Google", "Calendar", "API", "WebSockets", "Clerk", "Next.js", "React", "TypeScript", "Tailwind", "Shadcn", "Vercel"],
+        "desc_ja": "Google Calendar API と連携し、従業員の予定と状態をリアルタイムに確認できるWebアプリケーション。",
+        "tags": ["Google Calendar API", "WebSockets", "Clerk", "Next.js", "React", "TypeScript", "Tailwind", "Shadcn", "Vercel"],
         "shots": [
             {
                 src: employee_manager_home,
@@ -826,7 +895,7 @@ export const skillsDataWithIcons = [
   },
   {
     id: "csharp",
-    name: "C sharp",
+    name: "C#",
     icon: React.createElement(TbBrandCSharp, { className: "text-xl" }),
     desc: {
       zh: "C#.net 开发",

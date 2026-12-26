@@ -47,6 +47,7 @@ The blog reads a Notion **database** ("Blog Posts") through the **official API**
 - [components/notion/NotionBlocks.tsx](components/notion/NotionBlocks.tsx) — server-side renderer for the block types; styles are the `n-*` classes under `.post-body` in `app/globals.css`. Code is highlighted server-side with Prism ([lib/notion/highlight.ts](lib/notion/highlight.ts)). Add new block types there.
 - Notion-hosted files have signed URLs that expire in 1 hour, so HTML points at [app/api/notion-asset/[kind]/[id]/route.ts](app/api/notion-asset/[kind]/[id]/route.ts), which re-signs and streams with CDN caching.
 - Caching: the list is ISR (`revalidate = 60`), posts `revalidate = 300`; [app/api/revalidate/route.ts](app/api/revalidate/route.ts) handles signed Notion webhooks to purge immediately. Pages call `setRequestLocale` so next-intl doesn't read headers (which would make them dynamic).
+- [app/[locale]/feed.xml/route.ts](app/[locale]/feed.xml/route.ts) is an RSS feed per language.
 - Post URLs are `/{locale}/blog/{notionPageId}`; links between posts inside Notion are rewritten to these, links to non-public Notion pages are dropped.
 
 ### Ask this site
@@ -63,6 +64,21 @@ A dialog (`/`, ⌘K, the hero bar, the floating button) that answers visitors' q
 - [lib/utils-server.ts](lib/utils-server.ts) is server-only (uses `fs`). It reads `public/images/photos/` at request time for `getRandomPhotos`. Do not import this from client components.
 - Section-scroll state lives in [context/action-section-context.tsx](context/action-section-context.tsx); theme state in [context/theme-context.tsx](context/theme-context.tsx) (an inline script in the locale layout applies the `dark` class before first paint). Both providers wrap the tree in the locale layout.
 - The home page ([app/[locale]/page.tsx](app/[locale]/page.tsx)) is a Server Component that hydrates `AboutArea` with a server-picked random photo set — images are selected per request, not per client.
+
+### Japanese typography and the résumé
+
+Japanese readers are the primary audience.
+
+- Wrap Japanese headings in [components/Phrase.tsx](components/Phrase.tsx) so they break between phrases (`word-break: auto-phrase` doesn't exist in Safari). Don't use it for body text.
+- Use the `label-mono` class for monospace labels, not the font's `className`: the font has no CJK glyphs, so the class adds the right Noto fallback and a readable size.
+- [app/[locale]/resume/page.tsx](app/[locale]/resume/page.tsx) is a printable 職務経歴書, Japanese only, built from `lib/data.ts`. Its summary and certifications are written in the page itself; update them when the career data changes.
+- The Japanese share image uses a font subset in [assets/og](assets/og); regenerate it when the text changes.
+
+### Photos and sounds
+
+- Photos in `public/images/photos/` are downloadable as they are. Run `node scripts/strip-photo-metadata.mjs` after adding any: camera and drone files carry GPS coordinates. Resize to about 2400px first.
+- Play sound effects with [hooks/use-lazy-sound.ts](hooks/use-lazy-sound.ts), which downloads nothing until the first play. Volume is baked into the files because iOS ignores `audio.volume`.
+- White text on the accent `#e9882a` fails contrast (2.6:1); use `text-gray-950`.
 
 ### Touch behaviour
 

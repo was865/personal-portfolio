@@ -6,8 +6,7 @@ import { useSectionInView } from "@/lib/hooks"
 import { motion } from "motion/react"
 import SectionHeading from "./SectionHeading"
 import { useLocale, useTranslations } from "next-intl"
-import useSound from "use-sound";
-import { fontSourceCodePro } from "@/config/fonts"
+import { useLazySound } from "@/hooks/use-lazy-sound";
 
 // 透明から始めると JS が動くまで消えているので、位置だけ動かす。
 const fadeInAnimationVariants = {
@@ -29,7 +28,7 @@ export default function Skills() {
   const activeLocale = useLocale()
   const sectionLan = useTranslations("SectionName")
   const groupLan = useTranslations("SkillsSection")
-  const [playPop] = useSound("/sounds/bubble.wav", { volume: 0.2 });
+  const playPop = useLazySound("/sounds/bubble.mp3");
 
   return (
     <section
@@ -51,7 +50,7 @@ export default function Skills() {
             className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-black/10 py-5 sm:grid-cols-[7.5rem_1fr] dark:border-white/10"
           >
             <h3
-              className={`${fontSourceCodePro.className} m-0 pt-2 text-[11px] font-normal tracking-[0.14em] text-gray-500 dark:text-white/45`}
+              className={`label-mono m-0 pt-2 text-[11px] font-normal tracking-[0.14em] text-gray-600 dark:text-white/55`}
             >
               {groupLan(group.key)}
             </h3>
@@ -82,7 +81,8 @@ export default function Skills() {
                     }}
                   >
                     <div className="flex items-center gap-2">
-                      {skill.icon}
+                      {/* 名前が隣にあるので、アイコンは読み上げない。 */}
+                      <span aria-hidden>{skill.icon}</span>
                       <span>{skill.name}</span>
                     </div>
 
