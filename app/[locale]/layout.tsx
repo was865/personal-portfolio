@@ -123,7 +123,7 @@ export default function LocaleLayout(
           <MotionConfig reducedMotion="user">
           <ThemeContextProvider>
             <ActionSectionContextProvider>
-              <div className="safe-top">
+              <div className="safe-top safe-x">
                 {children}
               </div>
               <Footer />

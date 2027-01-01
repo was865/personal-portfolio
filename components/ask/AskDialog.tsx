@@ -90,11 +90,11 @@ export default function AskDialog({ ai, onClose }: { ai: boolean; onClose: () =>
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={cn(
         "m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-gray-950 dark:text-gray-50",
-        "sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[80vh] sm:max-w-2xl sm:rounded-3xl",
+        "sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-h-[80vh] sm:max-w-[min(42rem,calc(100vw-2*max(var(--safe-left),var(--safe-right))-2rem))] sm:rounded-3xl",
         "backdrop:bg-black/45 backdrop:backdrop-blur-sm",
       )}
     >
-      <div className="flex h-full flex-col bg-[#fbf9f8] pt-[var(--safe-top)] sm:max-h-[80vh] sm:rounded-3xl sm:border sm:border-black/10 dark:bg-[#12171a] sm:dark:border-white/10">
+      <div className="flex h-full flex-col bg-[#fbf9f8] pl-[var(--safe-left)] pr-[var(--safe-right)] pt-[var(--safe-top)] sm:px-0 sm:max-h-[80vh] sm:rounded-3xl sm:border sm:border-black/10 dark:bg-[#12171a] sm:dark:border-white/10">
         <form
           onSubmit={(e) => {
             e.preventDefault()

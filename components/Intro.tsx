@@ -55,7 +55,7 @@ export default function Intro() {
   return (
     <section
       ref={ref}
-      className="mb-10 max-w-[50rem] text-center sm:mb-0 scroll-mt-28 pt-[7rem]"
+      className="mb-10 w-full max-w-[50rem] text-center sm:mb-0 scroll-mt-28 pt-[7rem]"
       id="home"
     >
       <div className="flex items-center justify-center">
@@ -118,7 +118,9 @@ export default function Intro() {
           initial={{ scale: 0.92 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="place-self-center text-center"
+          // 幅は中身に合わせない。Safari は和欧の間の空き（text-autospace）を入れる前の
+          // 長さで幅を決めるらしく、数 px 足りずに「AIエ／ンジニア」と折れていた。
+          className="w-full text-center"
         >
           {/* このページで最大の文字は名前。以前は下の職種のほうが大きく、
               最初に目に入るのが冗談のほうだった。解密の演出はそのまま。 */}
@@ -139,7 +141,7 @@ export default function Intro() {
           {/* 肩書きと、くるくる変わる職種を同じ行に落とす。
               打字机はそのまま回す（性格として残す）が、主役ではなくなる。 */}
           <p className="mt-3 text-center text-base font-medium text-gray-700 sm:text-lg dark:text-white/75">
-            {t("role")}
+            <Phrase>{t("role")}</Phrase>
 
             {/* 資格は行を1本使うほどのものではない。肩書きの後ろに小さな印を
                 置き、ホバー（とキーボードのフォーカス）で正式名称を出す。

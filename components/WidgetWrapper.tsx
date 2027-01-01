@@ -66,9 +66,9 @@ export default function WidgetWrapper({
       onFocusCapture={() => setHidden(false)}
       className={cn(
         "fixed z-[100] print:hidden flex flex-col items-center justify-between rounded-lg border border-white/40 bg-white/70 p-1 shadow-2xl backdrop-blur-[0.5rem] dark:border-slate-700 dark:bg-gray-950/50",
-        // 横向きだと右端が切り欠きや丸角に掛かる。セーフエリアと大きい方を取る。
-        "bottom-[calc(var(--safe-bottom)+1.25rem)] right-[max(0.75rem,var(--safe-right))]",
-        "sm:bottom-[calc(var(--safe-bottom)+3rem)] sm:right-[max(3rem,var(--safe-right))]",
+        // 右端からの距離は機種と開き方で変わる（globals.css の --widget-right）。
+        "bottom-[calc(var(--safe-bottom)+1.25rem)] right-[var(--widget-right)]",
+        "sm:bottom-[calc(var(--safe-bottom)+3rem)]",
         // Tailwind v4 の translate-y-* は transform ではなく translate プロパティを
         // 書く。transform を並べても位置は補間されず、カクッと飛ぶ。
         "transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none",

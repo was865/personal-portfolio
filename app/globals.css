@@ -49,6 +49,25 @@
        少し下まで滲むので、メニューの文字をそのぶん下へ逃がす。
        ヘッダーの帯の高さと文字の位置の両方がこれを見る。 */
     --nav-top-gap: 0.75rem;
+
+    /* 右下の浮いたボタン（幅 3.375rem）の右端からの距離。 */
+    --widget-right: max(0.75rem, var(--safe-right));
+  }
+  @media (min-width: 40rem) {
+    :root {
+      --widget-right: max(3rem, var(--safe-right));
+    }
+  }
+
+  /* iPhone Duo は時計と電池が画面の右端に縦に並び、その列がまるごと安全域になる
+     （外側の画面で約 84px）。列の下半分は空いているので、ホーム画面から開いたときは
+     ボタンをその中央に置き、本文には重ねない。Safari のタブでは同じ列にブラウザの
+     ボタンが来るので、安全域の内側のままにする。
+     高さの条件は、横向きの普通の iPhone（ノッチのぶん左右に安全域がある）を除くため。 */
+  @media (display-mode: standalone) and (min-height: 31rem) {
+    :root {
+      --widget-right: max(0.75rem, (var(--safe-right) - 3.375rem) / 2);
+    }
   }
 
   /* 既定の書体。next/font の className を body に付けるとレイヤー外の規則になり、
@@ -345,7 +364,7 @@ html[data-theme-transition]::view-transition-new(root) {
 
 @supports (padding-top: env(safe-area-inset-top)) {
   .safe-top {
-    padding-top: env(safe-area-inset-top);
+    padding-top: var(--safe-top);
   }
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
@@ -636,6 +655,12 @@ html[data-theme-transition]::view-transition-new(root) {
     /* 最後の行に 1〜2 文字だけ残るのを避ける。 */
     text-wrap: pretty;
   }
+}
+
+/* 本文を左右の安全域（ノッチ、iPhone Duo の状態バーの列）に入れない。背景は body にあり、端まで届く。 */
+.safe-x {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
 }
 
 /* <Phrase>：文節の切れ目（<wbr>）でだけ折り返す。 */

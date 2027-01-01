@@ -20,7 +20,7 @@ import IconCloud from "@/components/IconCloud";
 // import Actions from "@/components/actions";
 import { OpenBadge } from "@/components/OpenBadge";
 import { layouts, selectedCard } from "@/config/layout";
-import useWindowWidth from "@/hooks/use-window-width";
+import useElementWidth from "@/hooks/use-element-width";
 import Paper from "@/components/Paper";
 import SectionHeading from "@/components/SectionHeading";
 import { useTranslations } from "next-intl";
@@ -52,7 +52,7 @@ const AboutArea = ({
   paperUrl,
   openBadgeUrl
 }: HomeProps) => {
-  const width = useWindowWidth();
+  const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const [tabSelected, setTabSelected] = useState("all");
   const [animated, setAnimated] = useState(false);
   const sectionLan = useTranslations("SectionName");
@@ -95,15 +95,17 @@ const AboutArea = ({
     >
       <SectionHeading>{sectionLan("about")}</SectionHeading>
 
-      <div className="flex justify-center flex-col items-center w-full">
+      {/* 画面幅ではなくこの箱の幅で組む。左右に安全域がある機種では画面より狭い。 */}
+      <div ref={containerRef} className="@container flex justify-center flex-col items-center w-full">
         {/* グリッドは幅が分かってから描く。それまでの間も高さを確保しておかないと、
             下のセクションが一度上に詰まってから押し下げられる。
             値は config/layout.ts の行数 ×（rowHeight + margin）+ margin。
-            996px は rem で書く。px だと Tailwind が md（rem）より前に並べてしまい、
-            PC でも md の高さが勝って下に 800px の空白ができる。 */}
+            境目は下の breakpoints と同じ箱の幅（768px・996px）。
+            996px は rem で書く。px だと Tailwind が rem より前に並べてしまい、
+            PC でも狭い側の高さが勝って下に 800px の空白ができる。 */}
         <div
           ref={gridRef}
-          className="min-h-[1365px] md:min-h-[1665px] min-[62.25rem]:min-h-[840px]"
+          className="min-h-[1365px] @min-[48rem]:min-h-[1665px] @min-[62.25rem]:min-h-[840px]"
           style={{ width: width ? maxWidth : "100%", maxWidth: "100%" }}
         >
           {width !== undefined && (
