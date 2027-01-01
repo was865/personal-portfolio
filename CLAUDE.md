@@ -84,6 +84,7 @@ Japanese readers are the primary audience.
 
 - A vertical swipe must always scroll the page. `AboutArea` stops `touchstart`/`touchmove` in the capture phase on the grid wrapper, because `react-draggable` and TagCanvas both `preventDefault` them. Tiles can only be rearranged with a mouse; don't gate this on viewport width (iPads and landscape phones are touch too).
 - Draggable content inside a tile must drag horizontally (`drag="x"`), so the browser keeps vertical panning.
+- iPhone Duo puts the clock and battery in a column on the right, reported as `safe-area-inset-right` (about 84px on the outer screen). Page content is padded by `.safe-x` in the locale layout; fixed elements must use `--safe-left` / `--safe-right` themselves. Lay out by container width, not `window.innerWidth`.
 - Don't switch layouts by User-Agent; use CSS breakpoints.
 
 ### Other conventions
